@@ -18,7 +18,7 @@ Une boucle automatique peut livrer un bug avec un badge vert si les tests regard
 
 - Ta copie du comptoir équipé à partir d'[`exercices/EX-A`](../EX-A/), avec les tests, Cucumber, la CI et la boucle de correction en état de fonctionner.
 - Les fichiers réels `exercices/EX-A/features/retards.feature` et `exercices/EX-A/step_definitions/comptoir.ts`, copiés dans ton atelier sous `features/retards.feature` et `step_definitions/comptoir.ts`.
-- Les deux fichiers fournis ici, dans `exercices/EX-C/src/` : `domaine/remise.ts` (la version correcte) et `remise.test.ts` (le seul cas qui ne voit pas le bug). Copie-les dans ta copie de travail, aux mêmes chemins. Les *step definitions* sont celles du [chapitre 05](../../05-boucle-ci.md).
+- Les fichiers fournis ici : `src/domaine/remise.ts` (la version correcte), `src/remise.test.ts` (le seul cas qui ne voit pas le bug) et `features/remises.feature` (le contrat de la remise, que le chapitre 06 reprend). Copie-les dans ta copie de travail, aux mêmes chemins. Les *step definitions* sont celles du [chapitre 05](../../05-boucle-ci.md).
 - Node.js, npm, Vitest, Cucumber et GitHub CLI (`gh`) pour les commandes de l'énoncé.
 - Une branche jetable et un dépôt distant de travail sur lequel tu peux pousser ces expériences sans toucher au dépôt de cours.
 
