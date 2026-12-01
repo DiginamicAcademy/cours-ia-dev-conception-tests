@@ -30,45 +30,27 @@ footer: "![height:20px](https://raw.githubusercontent.com/DiginamicInternal/Publ
 
 L'environnement > le prompt.
 
-2 décembre · Robin Hotton · CFA Diginamic
-
 ---
-<!-- header: "Le déroulé de la journée" -->
+<!-- header: "Le programme de la journée" -->
+<!-- _header: "" -->
 
-## Le matin, de 09:00 à 12:30
+## Le programme de la journée
 
-| Créneau | Ce qui se joue | Min |
-|---|---|---|
-| 09:00 | Ouverture, thèse, débrief du positionnement | 10 |
-| 09:10 | Chapitre 01, retour de lecture : **EX-01** | 25 |
-| 09:35 | Chapitre 02 en **mode TD**, quatre étapes | 50 |
-| 10:25 | Pause | 15 |
-| 10:40 | Chapitre 03, les portes de qualité + **EX-03** | 25 |
-| 11:05 | Pause | 15 |
-| 11:20 | Marge annoncée | 15 |
-| 11:35 | **EX-A**, équiper le dépôt nu : l'atelier de la journée | 40 |
-| 12:15 | Reprise, débrief d'EX-A : ce qui a cassé, ce qui a marché | 15 |
+**Le matin**
 
-165 min de travail, 30 de pauses, 15 de marge.
+- Chapitre 01 - le modèle mental : on audite 5 sorties d'IA (EX-01)
+- Chapitre 02 - spec-first : Gherkin comme interface avec l'IA, en mode TD
+- Chapitre 03 - les portes de qualité : le panneau de capteurs (EX-03)
+- EX-A - équiper le dépôt nu : l'atelier de la journée, en binômes, débriefé à la reprise
 
----
-## L'après-midi, de 12:30 à 17:00
+**L'après-midi**
 
-| Créneau | Ce qui se joue | Min |
-|---|---|---|
-| 12:30 | Méridienne | 60 |
-| 13:30 | Chapitre 04, contexte + **EX-B** | 40 |
-| 14:10 | Chapitre 05, la boucle + démo guidée | 30 |
-| 14:40 | Pause | 15 |
-| 14:55 | **EX-C**, casser la boucle | 25 |
-| 15:20 | Chapitre 07, modèle de menace et laisse | 15 |
-| 15:35 | Pause | 10 |
-| 15:45 | Chapitre 09, panorama réglementaire | 20 |
-| 16:05 | Reprise, annonce du TP-01 (bonus, jamais pénalisant) | 20 |
-| 16:25 | **QCM sommatif : 20 questions, sans IA** | 20 |
-| 16:45 | Marge, pour absorber les finissants | 15 |
-
-170 min de travail, 25 de pauses, 60 de méridienne, 15 de marge.
+- Chapitre 04 - ingénierie du contexte : un `AGENTS.md` testé en session fraîche (EX-B)
+- Chapitre 05 - la CI qui autoboucle : la boucle, trois démos, puis EX-C
+- Chapitre 07 - les agents IA : modèle de menace, trois vecteurs, la laisse
+- Chapitre 09 - réglementation : AI Act, RGPD du prompt, licences
+- TP-01 - le comptoir de prêt : le bonus de la session, à J+15, jamais pénalisant
+- QCM sommatif : 20 questions sans IA, c'est la note du cours
 
 Hors salle : chapitres **01** et **06** lus avant, **08** (avec EX-08) et les « Vérifiez vos acquis » de 07 et 09 lus après.
 
