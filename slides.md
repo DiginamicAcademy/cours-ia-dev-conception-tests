@@ -367,7 +367,9 @@ Exercice : l'application de la quatrième étape, en individuel.
 ---
 <!-- _class: statement -->
 
-**Accroche :** « Quelle est la différence entre cette phrase d'un client et un bug ? »
+> « Quand quelqu'un rend un vélo en retard, il doit payer une pénalité. Mais le week-end, ça ne compte pas. Et on ne veut pas que ça explose. »
+
+Ce n'est pas encore une spécification : ni le montant, ni le point de départ du retard, ni le sens de « le week-end » n'y sont. Ce qui manque, ce sont autant de décisions que personne n'a prises - et chacune deviendra un bug si elle reste implicite.
 
 ---
 
