@@ -76,8 +76,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 
 ---
 
-## I. Vous et l'assistant IA
-
 **1. À quelle fréquence avez-vous déjà utilisé un assistant IA (ChatGPT, Copilot, Claude, Gemini…) pour écrire ou comprendre du code ?**
 
 - A. Jamais, ou presque.
@@ -88,8 +86,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 **Où ça vous place :** Aucune réponse ne change le programme. La journée ne part pas de votre habitude de l'IA, elle part de ce qu'elle ne sait pas dire (chapitre 01). Les D sont les plus exposés : c'est sur eux que le chapitre 06 casse les réflexes de prompt.
 
 ---
-
-## II. Vous et les tests automatisés
 
 **2. Où vous situez-vous avec les tests automatisés ?**
 
@@ -102,8 +98,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 
 ---
 
-## III. Vous, le terminal et Git
-
 **3. Votre aisance avec le terminal et Git ?**
 
 - A. Je galère : je copie des commandes sans toujours les comprendre.
@@ -114,8 +108,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 **Où ça vous place :** Les A tiennent la journée : toute commande tapée est écrite dans les supports, et l'atelier EX-A se fait en binôme pour cette raison. Les C et les D portent le binôme sur la frappe - la moitié qui compte est le jugement (chapitres 03 et 05).
 
 ---
-
-## IV. Vous et JavaScript ou TypeScript
 
 **4. Votre aisance avec JavaScript ou TypeScript (la stack du cours) ?**
 
@@ -128,8 +120,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 
 ---
 
-## V. Vous et les scénarios vérifiables
-
 **5. Avez-vous déjà formalisé un besoin en scénarios vérifiables (Gherkin / Given-When-Then, BDD, ou une spec écrite précise) ?**
 
 - A. Jamais.
@@ -140,8 +130,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 **Où ça vous place :** Gherkin et Given-When-Then, c'est le chapitre 02, et il ne présuppose rien : avoir écrit des critères d'acceptation en prose, c'est exactement la porte d'entrée. BDD, Behaviour-Driven Development : les scénarios s'écrivent avant le code, et ils décident de ce qui est fini. Ce que la journée y ajoute, c'est qu'ils deviennent exécutables.
 
 ---
-
-## VI. Vous et le code que l'IA vous donne
 
 **6. Quand une IA vous produit un bout de code, que faites-vous en général avant de l'accepter ?**
 
@@ -154,8 +142,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 
 ---
 
-## VII. Vous et un projet mené de bout en bout
-
 **7. Avez-vous déjà mené un projet technique de bout en bout - de l'idée jusqu'à un dépôt qui tourne, avec tests et CI ?**
 
 - A. Non, plutôt des exercices ou des morceaux.
@@ -166,8 +152,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 **Où ça vous place :** Les A font l'atelier complet, il est cadré poste par poste. Les D pousseront le TP en bonus à J+15, et trouveront leur limite au chapitre 09 : ce que la réglementation impose à un dépôt qui tourne.
 
 ---
-
-## VIII. Ce que vous attendez de la journée
 
 **8. Qu'attendez-vous principalement de cette journée ?**
 
@@ -180,7 +164,7 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 
 ---
 
-## IX. Le junior sans mémoire
+## I. Le junior sans mémoire
 
 Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augmentation. Mais :
 
@@ -192,7 +176,7 @@ Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augm
 
 ---
 
-## X. La thèse du cours
+## II. La thèse du cours
 
 > Tout ce cours tient dans une phrase : environnement > prompt.
 
