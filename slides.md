@@ -36,10 +36,10 @@ L'environnement > le prompt.
 
 ## Le programme de la journée
 
+- Chapitre 00 - ouverture : le junior sans mémoire, la thèse, le contrat d'évaluation
 - Chapitre 01 - le modèle mental : on audite 5 sorties d'IA (EX-01)
 - Chapitre 02 - spec-first : Gherkin comme interface avec l'IA, en mode TD
 - Chapitre 03 - les portes de qualité : le panneau de capteurs (EX-03)
-- EX-A - équiper le dépôt nu : l'atelier de la journée, en binômes
 - Chapitre 04 - ingénierie du contexte : un `AGENTS.md` testé en session fraîche (EX-B)
 - Chapitre 05 - la CI qui autoboucle : la boucle, trois démos, puis EX-C
 - Chapitre 06 - prompt engineering : réécrire, repérer l'abus de contexte, optimiser
@@ -94,13 +94,12 @@ On ne manage pas ce junior en espérant qu'il devienne senior. On le manage avec
 ---
 ## Ce qui se lit, ce qui s'évalue
 
-Un seul chapitre se lit **avant** la journée : le 01, le modèle mental - on s'en sert dès l'ouverture. Les neuf chapitres se déroulent en salle le 2 décembre, le 06 (prompts) et le 08 (tests et documentation) compris.
-
-Rien de ce qui est noté ne se lit à la maison. Deux exercices restent hors salle, et aucun des deux n'est noté : EX-06, et EX-08 - le test miroir, lui, est montré en démo.
-
-Les 54 « Vérifiez vos acquis » des ch. 01, 02 et 06 se font en Moodle : formatifs, non notés. Ils ne se projettent pas. Ceux des ch. 07 et 09 se font après la journée.
-
-Le QCM sommatif se passe en salle : 20 questions, sans IA, 20 minutes - c'est la note du cours. Ses objectifs O6 et O8 portent sur les chapitres 06 et 08, qui se font en salle.
+- Un seul chapitre se lit **avant** la journée : le 01, le modèle mental - on s'en sert dès l'ouverture.
+- Les neuf autres se déroulent en salle, les chapitres 06 et 08 compris.
+- Rien de ce qui est noté ne se lit à la maison.
+- **QCM sommatif en salle** : 20 questions, sans IA, 20 minutes - c'est la note du cours.
+- 54 « Vérifiez vos acquis » sur Moodle : formatifs, non notés, jamais projetés. Ch. 01, 02 et 06 avant la journée, ch. 07 et 09 après.
+- Deux exercices restent hors salle, aucun n'est noté : EX-06 et EX-08. Le test miroir, lui, se montre en salle.
 
 ---
 
