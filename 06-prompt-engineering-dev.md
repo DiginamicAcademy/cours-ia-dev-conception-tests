@@ -289,10 +289,6 @@ Puis pariez à voix haute : **combien d'itérations** votre duo (1) + (2) récl
 - [ ] Mon duo (③) contient une ligne d'environnement, pas seulement une plus belle phrase.
 - [ ] Je sais dire pourquoi « ne rien casser » n'est pas une contrainte, et ce qui la remplace.
 
-**Ce que tu en retires.**
-
-Le nombre d'itérations se pilote par le contexte initial et les capteurs, pas par une formule magique. Quand la même correction revient, le prochain livrable est souvent une règle d'environnement qui rend le prompt inutile.
-
 <details>
 <summary>Voir la correction</summary>
 
@@ -355,77 +351,6 @@ Le prix remisé qui va avec — `1999 - 400 = 1599` centimes, soit 15,99 € —
 À vérifier chez vous : `npx vitest run`, puis `git diff --stat` pour confirmer que seul `src/domaine/remise.ts` a bougé.
 
 **Sur le pari.** Une itération suffit, et ce n'est pas de la chance : le message portait la valeur attendue *et* la convention, et le test chiffré était déjà là pour dire quand on s'arrête. Le binôme qui gagne n'est pas celui qui a la plus belle phrase — c'est celui dont la ligne d'`AGENTS.md` rend la phrase inutile la prochaine fois. **Le nombre d'itérations se pilote par le contexte initial et les capteurs, pas par la chance.**
-
-</details>
-
----
-
-## Vérifiez vos acquis
-
-Six questions, non notées, à faire avec l'IA : elles servent à vous situer, pas à compter une note.
-
-**1. Dans le chapitre, la demande en cinq zones fait passer le test `remiseEnCents` au vert. Qu'est-ce qui a « vraiment » fait le travail, selon l'auteur ?**
-- A. La mise en page en majuscules : elle structure la demande et empêche le modèle de dévier.
-- B. Trois pièces qui existaient déjà : la convention écrite, le chemin du scénario, le log rouge.
-- C. La longueur de la demande : elle occupe la fenêtre de contexte et ferme les interprétations de trop.
-- D. Le ton posé par la zone rôle : il place le modèle en posture de développeur senior et corrige ses habitudes.
-
-**2. Le premier jet arrive, vous répondez « non, refais ». D'après le 6.2, que produit ce message ?**
-- A. Un correctif ciblé sur le point signalé : le fichier garde tout ce que vous aviez déjà validé.
-- B. Une question de clarification du modèle : il demande quelle partie précise de la réponse doit être reprise.
-- C. Une réécriture complète : vous perdez ce qui était bon et retombez sur une autre lecture plausible.
-- D. Une réponse plus courte et plus prudente : le modèle lit la critique comme un signal de surcharge.
-
-**3. Le message d'itération du chapitre se termine par « `src/domaine/remise.ts` uniquement ». À quoi sert `git diff --stat` dans ce duo ?**
-- A. À vérifier le calcul : il compare les valeurs rendues par `remiseEnCents()` avant et après le correctif.
-- B. À valider le passage au vert : il relance les tests sur les fichiers effectivement modifiés par la correction.
-- C. À journaliser la correction dans l'historique : le message de commit garde la trace de la reprise.
-- D. À vérifier le périmètre : il contrôle la dernière ligne du message à votre place, fichier par fichier.
-
-**4. « Ce que vous tapez dans chaque prompt doit migrer dans le dépôt. » À quel signe reconnaît-on un projet bien tenu, selon le 6.3 ?**
-- A. Le prompt raccourcit avec le temps, parce que tout ce qui est permanent a été déplacé dans le dépôt.
-- B. Le prompt s'allonge avec le temps, à mesure qu'on y consigne ce qui devrait vivre dans le dépôt.
-- C. Le prompt devient identique d'une session à l'autre, ce qui prouve la stabilité des habitudes de l'équipe.
-- D. Le prompt cède la place à un script de génération, qui évite de retaper la demande à chaque nouvelle tâche.
-
-**5. « Tu es un architecte senior avec 20 ans d'expérience. » Que change réellement ce persona, d'après la galerie des anti-patterns ?**
-- A. La justesse technique, le persona réactivant les exemples les plus fiables appris pendant l'entraînement.
-- B. La longueur de la sortie : le persona change le dosage des détails, et une réponse plus détaillée est donc plus utile.
-- C. Le ton de la réponse, pas son savoir : la zone rôle fixe une posture de rédaction, pas un diplôme.
-- D. La capacité à refuser une demande floue : l'expert signale ce qu'il ne peut pas trancher.
-
-**6. Le chapitre s'ouvre sur un sondage : « entre "ajoute les remises, fais-le bien" et la fonctionnalité qui marche, combien d'itérations ? » Quelle est la réponse de l'auteur ?**
-- A. Trois en moyenne : à condition de relancer la même demande sans la reformuler entre-temps.
-- B. Un nombre indéterminé : la demande ne fournit aucun critère d'arrêt, on sème quand ça ressemble.
-- C. Une seule : dès lors que le modèle choisi est assez fort pour une tâche aussi courante que celle-là.
-- D. Environ dix, ce qui correspond au coût réel d'une fonctionnalité de remise dans un projet neuf.
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-**1 — Réponse : B.** « Le prompt a été excellent parce qu'il a désigné des pièces qui existent déjà » : la convention « centimes entiers », le contrat fourni à l'exercice EX-05, le log rouge produit par le capteur du chapitre 03.
-
-Pourquoi pas les autres : l'auteur écarte explicitement « les mots en majuscules » ; la longueur, c'est la surcharge (6.4) ; le ton de la zone rôle, c'est le rôle-placebo (6.4).
-
-**2 — Réponse : C.** C'est le premier item du tableau du 6.2 : sans périmètre ni écart chiffré, tout est réécrit, et la machine retombe sur une autre lecture plausible. « C'est pas ça » produit une nouvelle interprétation — la sienne, pas la vôtre.
-
-Pourquoi pas les autres : rien dans le message ne borne la réécriture, et le modèle comble le vide au lieu de le signaler — il ne lève pas la main.
-
-**3 — Réponse : D.** C'est « le capteur du périmètre ». Leçon du chapitre 01 appliquée à l'itération : une consigne qu'aucun capteur ne vérifie est une consigne que la machine oublie.
-
-Pourquoi pas les autres : la valeur attendue est dite par le test chiffré (`npx vitest run`) ; `git diff --stat` ne lance aucun test et ne committe rien — il dit seulement qui a bougé.
-
-**4 — Réponse : A.** C'est le signe donné tel quel : la convention « centimes entiers » retapée trois fois a sa place dans `AGENTS.md` (chapitre 04). Le prompt est un flux, le dépôt est un réservoir.
-
-Pourquoi pas les autres : un prompt qui grossit recopie ce qui devrait vivre dans le dépôt ; la stabilité n'est pas le critère ; et le prompt one-shot reste l'outil qu'il faut quand le comportement n'a pas à tenir (6.5).
-
-**5 — Réponse : C.** Elle déplace la couleur de la réponse, pas sa justesse. Pire : un persona d'expert encourage la machine à parler comme quelqu'un qui sait, donc à inventer avec assurance — le piège des hallucinations du chapitre 01.
-
-Pourquoi pas les autres : ce qui change vraiment la sortie, c'est un fichier-modèle du projet, un scénario ou un log rouge ; la longueur relève de la surcharge ou d'une zone format absente, pas du costume.
-
-**6 — Réponse : B.** Vous semez quand la réponse *ressemble* à ce que vous aviez en tête, et vous appelez ça « c'est bon ». Avec l'environnement en place (contrat chiffré, capteurs, conventions écrites), le compte est d'une ou deux itérations, et le critère d'arrêt ne vous appartient plus : c'est le scénario.
-
-Pourquoi pas les autres : aucun chiffre ne s'attache à la demande vague — c'est l'absence de borne qui est le vrai coût ; changer de modèle ne crée pas le critère d'arrêt qui manque.
 
 </details>
 

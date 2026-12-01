@@ -72,7 +72,7 @@ L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-03** - **04** 
 
 **Un seul QCM, en fin de journée : 20 questions, 20 minutes, sans IA, sur Moodle. C'est la note du cours, pour tous.**
 
-**Aucun exercice n'est noté.** Ils servent à apprendre et à se tromper sans coût : vous pouvez casser, recommencer, demander. Les « Vérifiez vos acquis » en fin de chapitre sont des QCM formatifs, non notés, avec réponses dépliables.
+**Aucun exercice n'est noté.** Ils servent à apprendre et à se tromper sans coût : vous pouvez casser, recommencer, demander. Les QCM formatifs, non notés, sont sur Moodle : pour vous situer après la journée, avec leurs réponses.
 
 ## Le module d'extension - TP-01 « Le comptoir de prêt »
 

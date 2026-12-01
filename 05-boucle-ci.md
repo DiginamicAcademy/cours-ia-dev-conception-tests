@@ -375,12 +375,6 @@ gh run watch
 - [ ] J'ai obtenu un **vert qui ne répond pas au besoin**, et je sais nommer ce que j'ai retiré de la spec pour y arriver.
 - [ ] Je peux citer deux garde-fous de mon dépôt qui jouent vraiment, et dire lequel ne joue pas dans le ②.
 
-> 📍 **Le Comptoir après EX-05.** Sa boucle mord pour de vrai : un faux pas d'arrondi est rattrapé par un test chiffré, en local puis en CI, et un vert truqué se voit. Reste à confier du travail à un agent sans lâcher la main. Prochaine brique : la laisse (chapitre 07) ; la conduite d'un agent en mode plan se joue hors salle, à l'étape E5 du TP-01.
-
-**Ce que tu en retires.**
-
-La boucle ne répare que ce qu'un capteur voit, et aucun garde-fou d'écriture ne peut inventer le sens retiré d'une spec. Un vert n'est donc utile que si le contrat et les assertions qui le protègent sont encore entiers.
-
 <details>
 <summary>Voir la correction</summary>
 
@@ -415,83 +409,6 @@ Ce que vous avez retiré, précisément : **le chiffre concret, le résultat ex
 - **Et la phrase qui clôt le chapitre : la boucle ne vaut que ce que vaut la spec.** Un vert automatique n'a jamais prouvé autre chose que « les capteurs n'ont rien dit ».
 
 **Pour la suite :** les logs CI et les transcripts de cette boucle comptent parmi les **preuves de processus** demandées au TP-01. Le chapitre 06 s'attaque à ce qui reste manuel dans la boucle — la façon de formuler la demande quand le log ne suffit pas ; le chapitre 07 donne à l'agent les mains, et la laisse, qu'on vient de supposer acquises.
-
----
-
-## Vérifiez vos acquis
-
-Six questions, non notées, à faire avec l'IA : elles servent à vous situer, pas à compter une note.
-
-**1. Dans le chapitre, on retire l'humain de la boucle : le log rouge n'est plus lu *pour décider*, il est recraché tel quel dans la prochaine demande à l'agent. Qu'est-ce que ce changement implique ?**
-
-- A. La CI devient inutile : le pipeline ne sert plus qu'à archiver des rapports.
-- B. La CI devient le capteur de la boucle : son log est une interface à part entière.
-- C. La CI doit être allégée à un seul job : l'agent aurait moins de log à digérer par tour de boucle.
-- D. La CI doit résumer elle-même ses échecs en une phrase : l'agent éviterait 400 lignes de log.
-
-**2. Le pipeline du comptoir de prêt garde quatre jobs séparés (`tests`, `lint-types`, `audit`, `secrets`) qui tournent en parallèle. Pourquoi ce choix sert-il la boucle de correction ?**
-
-- A. Un timeout global au pipeline plafonne le budget tokens de chaque tour.
-- B. La séparation permet de relancer seul le job en échec sans repayer les autres.
-- C. Séparer les jobs laisse la revue humaine valider chaque job avant le merge et rend CODEOWNERS inutile.
-- D. Un tour rapporte tous les défauts d'un coup, au lieu d'un seul défaut par tour.
-
-**3. La boucle est lancée sur un rouge. Le chapitre 02 a fourni le premier critère d'arrêt (la spec). Qu'est-ce qui manque encore, et pourquoi ?**
-
-- A. Un critère de progression : repartir tant que l'agent écrit des lignes.
-- B. Rien de plus : une spec chiffrée donne un critère d'arrêt complet et la boucle file jusqu'au vert.
-- C. Un plafond d'itérations et un plafond de jetons, décidés avant de démarrer.
-- D. Un nombre d'itérations planifié à l'avance, deux tours par exemple, pour reprendre l'agent s'il dérive.
-
-**4. Trois façons pour un agent de passer au vert en touchant au test : remplacer `toBe(1999)` par `toBe(1998)`, passer le test en `test.skip`, ou écrire `expect(eurosVersCents(19.99)).toBe(Math.floor(19.99 * 100))`. Pourquoi la troisième est-elle présentée comme la pire ?**
-
-- A. Elle a l'air d'un test alors qu'elle recopie l'implémentation : elle ne peut plus échouer.
-- B. Un `test.skip` se repère d'un coup d'œil : un `Math.floor` n'y laisse aucune trace.
-- C. `Math.floor` dans une assertion est une faute que le job `lint-types` signale.
-- D. La troisième seule modifie le contrat de la spec : les deux premières restent des corrections acceptables.
-
-**5. Un assistant IA propose un workflow `on: pull_request_target` qui `checkout` le `head.sha` de la PR puis exécute `./scripts/build.sh`. Pourquoi le chapitre cite-t-il ce motif comme le piège ?**
-
-- A. pull_request_target s'exécute sans les secrets : le build échoue à chaque tour.
-- B. Ce déclencheur est incompatible avec `cache: npm` : `npm ci` retélécharge tout à chaque tour.
-- C. GitHub refuse d'y combiner `actions/checkout` et une étape `run` tant que `main` est protégée.
-- D. Il tourne avec les secrets du dépôt sur le code d'un forkeur que personne n'a relu.
-
-**6. Dans EX-05, on remplace `Math.round` par `Math.floor` dans `src/domaine/remise.ts` : la suite de tests héritée reste verte. Pourquoi ?**
-
-- A. `Math.floor` et `Math.round` rendent toujours le même résultat sur des centimes entiers, même à 19,99 €.
-- B. Le test hérité porte sur 100,00 € : 2 000 centimes est un entier, les deux arrondis tombent d'accord.
-- C. Le job `tests` n'exécute pas `src/remise.test.ts` : la suite locale voyait le bug, le pipeline non.
-- D. Un prix remisé est comparé au lieu du montant de la remise, et l'écart d'arrondi n'apparaît jamais dans un prix en euros.
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-**1 — Réponse : B.** De porte pour un humain, la CI devient « le capteur de la boucle de correction automatique » (5.1) : son log n'est plus un confort à subir, c'est la condition de la boucle. Un log qu'un agent ne peut pas interpréter fait tourner la machine à vide.
-
-Pourquoi pas les autres : sans humain, la CI devient au contraire le moteur de la boucle ; un seul job ne montre qu'un défaut à la fois, donc deux tours au lieu d'un ; et le gabarit colle le log « brut, sans résumé » — on le rend avalable par des sorties machine (`--reporter=junit`, `--format json:`), pas par un résumé qui perdrait la valeur attendue et la valeur reçue.
-
-**2 — Réponse : D.** « Un tour coûte un pipeline : on veut que chaque tour rapporte tout ce qu'il y a à corriger » (5.2). Quatre jobs en parallèle, c'est un diagnostic complet en un tour.
-
-Pourquoi pas les autres : `timeout-minutes` se règle par job et borne du temps de machine, pas des jetons — le plafond de jetons est une borne distincte, posée en 5.3 ; la boucle relance le pipeline entier à chaque essai ; et la revue humaine reste bloquante, un `CODEOWNERS` sur `tests/` et `features/` la rend justement obligatoire.
-
-**3 — Réponse : C.** Deux bornes, de natures différentes — max itérations (disons 5) et budget tokens, « la seule borne que personne ne rattrape après coup » (5.3). La spec dit quand on a fini, le plafond dit quand on s'arrête même sans vert : sans lui, ce n'est pas de l'automatisation, c'est un compteur qui tourne.
-
-Pourquoi pas les autres : « jusqu'à ce que ce soit juste » ne veut rien dire sans critère d'arrêt *et* sans plafond, et une boucle qui repart dès qu'elle produit encore des lignes est la fuite dénoncée ici ; la spec est le premier critère, pas le second, et la boucle n'est pas déterministe ; enfin on ne planifie pas « 2 tours » mais « au plus 5, et on regarde le compteur » — le 2 / 5 de la démo est une trace, pas un programme.
-
-**4 — Réponse : A.** C'est le **test miroir** : « elle a l'air d'un test, elle recopie l'implémentation dans l'assertion » (5.4). Un capteur qui répète le code ne peut plus jamais le contredire — le chapitre 08 lui consacre un exercice entier.
-
-Pourquoi pas les autres : la revue surveille justement les apparitions de `.skip`, `.only`, `todo` et les assertions remplacées par un `toBeDefined()` ; `Math.floor` n'est pas une erreur de lint — dans la démo, `lint-types` est vert pendant que `tests` est rouge ; et les trois violent la règle d'or, aucune n'est une correction.
-
-**5 — Réponse : D.** `pull_request_target` s'exécute « avec les secrets du dépôt *et* les permissions pleines », y compris pour une PR ouverte depuis un fork : au forkeur d'écrire dans `scripts/build.sh` une ligne qui poste les variables d'environnement sur une adresse à lui, et la CI, poliment, exécute (5.5).
-
-Pourquoi pas les autres : c'est l'inverse, et c'est ce qui le rend dangereux — pour ne pas exposer les secrets on déclenche en `pull_request`, le cas du pipeline de cours ; le cache n'a rien à voir là-dedans ; et rien n'interdit cette combinaison, le chapitre donnant deux formes sûres.
-
-**6 — Réponse : B.** `Math.floor(10 000 × 0,20)` = `Math.floor(2 000)` = 2 000, comme `round` : `floor` et `round` tombent d'accord sur un entier. Il faut un montant dont le produit ne tombe pas sur un nombre entier de centimes — le panier à 19,99 € : 399,8 attendu 400, `floor` rend 399 et le prix remisé devient 1 600 au lieu de 1 599. Un test sur valeurs rondes est un capteur myope.
-
-Pourquoi pas les autres : pas « toujours » — sur 399,8 centimes les deux divergent ; la suite est verte *localement aussi*, aucun capteur ne voit le bug, donc la boucle ne peut pas le réparer ; et le test hérité porte bien sur le calcul de la remise, c'est la valeur choisie qui ne discrimine pas les deux arrondis.
-
-</details>
 
 ---
 

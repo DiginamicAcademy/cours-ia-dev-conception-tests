@@ -2,9 +2,6 @@
 
 # Chapitre 01 — L'IA dans la chaîne de développement : modèle mental
 
-> **À lire avant la journée du 2 décembre.** Le cours magistral de ce chapitre ne se joue pas en salle : il se lit avant, sur votre temps.
-> En salle restent 25 minutes, tout entières tournées vers **EX-01** : l'audit des cinq sorties d'IA, puis sa correction. C'est là que le modèle mental se règle.
-
 > **Dans ce chapitre**, vous apprendrez à :
 > - Distinguer les trois familles d'outils d'IA pour développeurs — chat, assistant dans l'éditeur, agent en ligne de commande — et ce que chacune voit réellement de votre projet ;
 > - Déléguer large sur ce qu'un LLM fait bien, et vérifier ce qu'il fait mal ;
@@ -230,79 +227,6 @@ const ouverture = new Date(2026, 12, 1);
 - **③ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est le type de test où l'IA ne peut pas tricher.
 - **④ API inventée.** `joinAll` n'existe sur aucun tableau JavaScript - c'est `join`. Capteur : `npx tsc --noEmit`, qui répond `TS2339: Property 'joinAll' does not exist on type 'string[]'` (mesuré le 01/12/2026).
 - **⑤ Correctif faux mais plausible.** `new Date(2026, 12, 1)` ne lève rien : le mois se compte à partir de 0, donc 12 désigne janvier **2027**. La date est fausse d'un mois et rien ne bronche. Capteur : un test à date fixe, `expect(ouverture.getMonth() + 1).toBe(12)` répond 1.
-
-</details>
-
-**Ce que tu en retires.** Une réponse plausible n'est pas une preuve, et une suite verte n'est pas forcément un capteur. Le bon réflexe est de demander : "qu'est-ce qui peut contredire cette production, et qu'est-ce qui resterait muet si elle était fausse ?"
-
----
-
-## Vérifiez vos acquis
-
-Six questions, non notées, à faire avec l'IA : elles servent à vous situer, pas à compter une note.
-
-**1. Ce chapitre compare un LLM à `« un junior d'une énergie infinie et d'une mémoire de poisson rouge »`. Qu'est-ce que cette comparaison commande concrètement dans la façon de travailler avec lui ?**
-- A. Il reste un junior : sa production ne vaut qu'en brouillon et devra être réécrite à la main avant intégration.
-- B. On le manage comme un junior : spec claire, tests qui savent dire non, revue, pipeline qui vérifie à votre place.
-- C. Il montera en compétence sur votre projet à force de demandes répétées, à condition de rappeler les contraintes.
-- D. Il se conduit en senior pressé : la relecture humaine ligne à ligne suffit comme capteur, car son code est écrit pour être compris.
-
-**2. Vous laissez la même session d'agent tourner depuis deux heures, et le code repart sur une hypothèse abandonnée ce matin. Que dit le 1.3 du chapitre ?**
-- A. La fenêtre est pleine, donc le modèle devient probabiliste : relancez la consigne pour un tirage plus frais.
-- B. Le modèle a oublié le début de la conversation : demandez-lui un résumé de session, cela réactivera sa mémoire de long terme.
-- C. Il faut agrandir la fenêtre de contexte pour qu'il voie enfin les 2000 fichiers du dépôt, qu'il n'a jamais eus sur l'établi.
-- D. Les hypothèses périmées sont toujours sur l'établi : repartir d'une session propre est souvent le bon réflexe.
-
-**3. La même consigne, lancée deux fois, donne deux implémentations différentes, qui toutes deux « ont l'air bien ». D'après le 1.4, qu'est-ce qui décide laquelle on garde ?**
-- A. Ce que renvoie un capteur exécutable lancé par la CI : un test, un type, une règle de lint — pas l'impression à la lecture.
-- B. La plus courte des deux : à comportement égal, gardez la plus concise — le chapitre fait de la concision le critère de choix.
-- C. Un troisième tirage de la même consigne : entre les tirages, celle qui revient le plus souvent est la bonne.
-- D. L'avis d'un développeur senior de l'équipe, seul capable de juger la qualité réelle des deux implémentations produites.
-
-**4. Le TDD s'est toujours vu reprocher d'être lent. Que dit le 1.4 de ce reproche une fois l'IA dans le jeu, et que devient le test ?**
-- A. Il tombe, mais pour une autre raison : l'IA génère code et tests d'un seul coup, validés en fin de course.
-- B. Il tombe parce que les tests de l'IA découlent de la spec et sont donc justes : la revue du harnais s'en trouve allégée.
-- C. Il tombe : la machine écrit les tests en secondes. Écrits d'abord, ils deviennent le harnais qui dit quand on a fini.
-- D. Il tombe côté projet : la CI relance tout à chaque modification, l'écriture préalable devient facultative, le harnais c'est le pipeline.
-
-**5. Dans EX-01, la production ② passe au vert alors qu'elle n'assert rien. Pourquoi le chapitre la juge-t-elle plus dangereuse qu'un test rouge ?**
-- A. Il gonfle la couverture du module sans scénario utile et fausse le tableau de bord.
-- B. C'est un vert faux : la CI ment, alors qu'un rouge est au moins une information exploitable.
-- C. Il dépend du nom du constructeur `Panier` : il passera au rouge au premier refactor venu.
-- D. Il s'exécute plus lentement qu'une assertion sur une valeur, ce qui ralentit la boucle de correction.
-
-**6. L'IA propose `npm install react-icon-pack` pour ajouter des icônes. Quel geste le 1.5 prescrit-il, et pourquoi ?**
-- A. Installer puis lancer `npm audit` : les vulnérabilités publiées dénoncent le squat.
-- B. Demander au modèle de confirmer le nom exact : il connaît ses dépendances et se corrige de lui-même.
-- C. `npm install -g react-icon-pack` pour éprouver le paquet puis le désinstaller : le test local tranche plus vite qu'un doute.
-- D. `npm view react-icon-pack` avant d'installer : on ne vérifie pas un paquet en l'installant.
-
-<details>
-<summary>Vérifier ses réponses</summary>
-
-**1 — Réponse : B.** Le chapitre déplace l'effort du prompt vers le cadre — « environnement > prompt » : ce sont les outils que la profession a inventés pour les juniors depuis quarante ans, appliqués à une machine qui ne dit jamais « je ne sais pas ».
-
-Pourquoi pas les autres : la colonne « il fait bien » invite au contraire à déléguer large (A) ; répéter ne construit rien, la mémoire ne se forme pas à force de demandes (C) ; et la parade est de ne jamais avoir à lire tout seul — l'erreur crédible passe la relecture (D).
-
-**2 — Réponse : D.** C'est la conséquence 2 du 1.3, « une conversation qui traîne s'enfonce » : ce qui est posé sur l'établi contamine la suite, et on ne le retire pas en le mentionnant.
-
-Pourquoi pas les autres : le probabilisme n'est pas une saturation, c'est son fonctionnement normal (A) ; il n'a jamais eu ce qui n'était pas sur l'établi, il ne l'« oublie » pas (B) ; le chapitre ne promet pas une fenêtre plus grande, il prescrit d'injecter juste (C).
-
-**3 — Réponse : A.** « Ça a l'air bon » ne vaut rien : le compilateur est déterministe, le LLM probabiliste, et la seule autorité qui dise si le code est juste est le capteur — lancé par la CI (les portes des chapitres 03-04).
-
-Pourquoi pas les autres : rien ne fait de la concision un critère de choix, c'est une impression (B) ; le tirage le plus fréquent reconduit le même biais, il n'est pas plus juste (C) ; la revue garde toute sa place, mais pas comme arbitre de la justesse (D).
-
-**4 — Réponse : C.** Les tests coûtent presque gratis à la machine, donc on les écrit en premier ; le harnais est double — critère d'arrêt pour l'agent, et barrière contre les régressions de demain.
-
-Pourquoi pas les autres : c'est l'ordre inversé, le test ne doit pas être écrit d'après le code (A) ; un test venu de l'IA peut n'asserter quoi que ce soit de vérifiable (B) ; la CI lance le capteur, elle n'est pas le capteur (D).
-
-**5 — Réponse : B.** Le piège n'est pas l'erreur visible, c'est l'erreur crédible. Ici le seul capteur, c'est la revue, avec une question : ce test échouerait-il si le code était cassé ? Non, donc il ne protège rien.
-
-Pourquoi pas les autres : la couverture monte, certes, mais elle n'est pas le nombre d'assertions utiles (A) ; ce test ne cassera jamais, et c'est bien le problème (C) ; il passe très vite et très sûrement, sans rien vérifier du comportement du panier (D).
-
-**6 — Réponse : D.** La commande renvoie un E404 là où `npm view react-icons version` répond 5.7.0 (mesuré le 01/12/2026) : le registre npm est l'arbitre du nom, et il ne coûte qu'une ligne de commande.
-
-Pourquoi pas les autres : l'audit travaille sur ce qui est déjà installé, alors que le slopsquatting se joue avant (A) ; le modèle réaffirme son erreur avec la même assurance (B) ; c'est l'installation elle-même qui est le danger (C).
 
 </details>
 
