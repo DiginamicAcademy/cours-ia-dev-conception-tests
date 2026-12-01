@@ -6,6 +6,7 @@ style: |
   h1,h2,h3 {color: #8393f0}
   p,ul,li,td,th {color: #ccc}
   section table {font-size: 0.85em}
+  section .glossaire {position:absolute; left:27px; right:27px; bottom:46px; font-size:13px; color:#8f8f96}
   section table td {background-color: #121114}
   section table th {background-color: #272133; font-weight: bolder}
   pre {background-color: #17151a; color: #ccc}
@@ -68,8 +69,6 @@ Poser le cadre avant d'ouvrir un fichier
 
 ---
 
-## I. Un junior d'une énergie infinie et d'une mémoire de poisson rouge
-
 > Qui a déjà copié du code qu'il ne comprenait pas ? - aujourd'hui, c'est la même chose, mais industrialisé.
 
 - Le questionnaire d'auto-positionnement (8 questions, non noté) a calibré la journée.
@@ -77,7 +76,7 @@ Poser le cadre avant d'ouvrir un fichier
 
 ---
 
-## II. Le junior sans mémoire
+## I. Le junior sans mémoire
 
 Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augmentation. Mais :
 
@@ -89,7 +88,7 @@ Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augm
 
 ---
 
-## III. La thèse du cours
+## II. La thèse du cours
 
 > Tout ce cours tient dans une phrase : environnement > prompt.
 
@@ -104,7 +103,7 @@ On ne manage pas ce junior en espérant qu'il devienne senior. On le manage avec
 - un pipeline qui vérifie à votre place.
 
 ---
-## IV. Ce qui se lit, ce qui s'évalue
+## III. Ce qui se lit, ce qui s'évalue
 
 - Un seul chapitre se lit **avant** la journée : le 01, le modèle mental - on s'en sert dès l'ouverture.
 - Les neuf autres se déroulent en salle, les chapitres 06 et 08 compris.
@@ -115,7 +114,7 @@ On ne manage pas ce junior en espérant qu'il devienne senior. On le manage avec
 
 ---
 
-## V. En binôme, sur votre machine
+## IV. En binôme, sur votre machine
 
 - Binômes équilibrés : quelqu'un d'à l'aise avec quelqu'un qui l'est moins. C'est le questionnaire qui les a composés.
 - Chacun sa machine, chacun sa session : les commandes qu'on tape sont les vôtres.
@@ -177,17 +176,21 @@ Le TDD change alors de statut :
 - la machine écrit les tests en secondes, presque gratis : on les écrit en premier ;
 - ils deviennent le harnais : ils disent à l'agent *quand il a fini* et bloquent les régressions ;
 - le harnais ne protège que si les tests assertent vraiment - pas un `toBeDefined()` qui passe quoi qu'il arrive.
+<p class="glossaire">TDD (Test-Driven Development) : le test s'écrit avant le code, et il doit échouer d'abord.</p>
+
 
 ---
 
 ## III. Quatre familles de mensonges, et la commande qui démasque
 
-| Famille | Ce que l'IA propose | La commande qui démasque |
-|---|---|---|
-| L'API inventée | `_.flattenDeepSafe(menu)` : Lodash n'a que `flattenDeep` | `npx tsc --noEmit` (TS2551), en dix secondes |
-| La dépendance fantôme | `npm install react-icon-pack` : un caractère de `react-icons` | `npm view react-icon-pack` : 404, avant d'installer |
-| Le correctif faux mais plausible | `Math.floor(19.99 * 100)` donne 1998 | `npx vitest run` avec un chiffre concret : `toBe(1999)` |
-| Le test qui n'assert rien | `expect(p).toBeDefined()` sur un objet neuf | Aucune : la CI est verte ; le capteur, c'est la revue |
+- **L'API inventée.** `_.flattenDeepSafe(carte)` : Lodash n'a que `flattenDeep`.
+  `npx tsc --noEmit` répond `TS2551: Property 'flattenDeepSafe' does not exist. Did you mean 'flattenDeep'?` - dix secondes.
+- **La dépendance fantôme.** `npm install react-icon-pack` : à un caractère de `react-icons`.
+  `npm view react-icon-pack` répond `npm error code E404` - on vérifie avant d'installer, jamais en installant.
+- **Le correctif faux mais plausible.** `Math.floor(19.99 * 100)` rend `1998`, pas `1999`.
+  `npx vitest run` répond `AssertionError: expected 1998 to be 1999` - seul un chiffre concret l'attrape.
+- **Le test qui n'assert rien.** `expect(p).toBeDefined()` sur un objet tout juste construit : toujours vrai.
+  Aucune commande ne bronche, la CI est verte. Le capteur, c'est la revue - ou ce geste : vider `ajouter()` et voir que le test ne tombe pas.
 
 La machine ment avec assurance. La parade n'est pas de mieux lire, mais de ne jamais avoir à lire tout seul.
 
@@ -212,19 +215,18 @@ Cinq productions signées « IA », projetées juste après. Pour chacune :
 
 **①**
 ```ts
-const plats = _.flattenDeepSafe(carte);
+const premier = carte.removeAt(0);
 ```
 
 **②**
 ```bash
-npm install react-icon-pack   # proposé par l'IA pour mettre des icônes
+npm install lucide-react-icons   # proposé par l'IA pour mettre des icônes
 ```
 
 **③**
 ```ts
-function ttc(ht: number, taux = 0.2): number {
-  return Math.floor(ht * (1 + taux));
-}
+const lignes = [{ prix: 10 }, { prix: 20 }];
+const total = lignes.reduce((acc, l) => acc + l.prix, "");
 ```
 
 ---
@@ -237,7 +239,7 @@ function ttc(ht: number, taux = 0.2): number {
 test('le panier contient l article', () => {
   const p = new Panier();
   p.ajouter({ id: 1, prix: 10 });
-  expect(p).toBeDefined();
+  expect(p.lignes).toHaveLength(p.lignes.length);
 });
 ```
 
@@ -248,26 +250,26 @@ test('remise de 20 % sur 100 € = 80 €', () => {
 });
 ```
 
-Pour ④ comme pour ⑤ : est-ce que ce test échouerait si le code était cassé ?
+Pour ④ comme pour ⑤ : est-ce que ce test échouerait si le code était cassé ?
 
 ---
 <!-- _class: correction -->
 
 ## EX-01 - Correction : ① ② ③
 
-- **① API inventée.** `flattenDeepSafe` n'existe pas chez Lodash : c'est `flattenDeep`. Capteur : `npx tsc --noEmit`.
-- **② Dépendance fantôme.** Le paquet réel est `react-icons`, le nom proposé est voisin : `npm view react-icon-pack` renvoie un 404. On vérifie **avant** d'installer, jamais en installant.
-- **③ Correctif faux mais plausible.** `Math.floor` tronque au lieu d'arrondir : `ttc(19.99)` = **23**, alors qu'un TTC s'arrondit (23,99). Il faut `Math.round` - et un test chiffré (`npx vitest run`) pour le prouver.
+- **① API inventée.** `removeAt` n'existe sur aucun tableau JavaScript (c'est `splice`, ou `slice`). Capteur : `npx tsc --noEmit` - `TS2339: Property 'removeAt' does not exist`.
+- **② Dépendance fantôme.** Le paquet d'icônes s'appelle `lucide-react` ; le nom proposé est voisin et le registre le renvoie en `E404`. Capteur : `npm view lucide-react-icons`, quand `npm view lucide-react version` répond. On vérifie **avant** d'installer, jamais en installant.
+- **③ Correctif faux mais plausible.** Le `reduce` est amorcé avec `""`, pas avec `0` : `acc + l.prix` concatène au lieu d'additionner, et `total` vaut `"1020"` au lieu de `30`. `npx tsc --noEmit` ne dit mot - le code est bien typé, c'est la graine qui est fausse. Capteur : un test chiffré, `expect(total).toBe(30)` - `expected '1020' to be 30`.
 
 ---
 <!-- _class: correction -->
 
 ## EX-01 - Correction : ④ ⑤
 
-- **④ Test qui n'assert rien.** `toBeDefined()` sur un objet fraîchement construit est toujours vrai : le test passe sans vérifier le comportement. Le seul capteur ici, c'est la revue : ce test échouerait-il si le code était cassé ? Non - donc il ne protège rien.
-- **⑤ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est le type de test où l'IA ne peut pas tricher.
+- **④ Test qui n'assert rien.** `toHaveLength(p.lignes.length)` compare une valeur à elle-même : ce test ne peut pas échouer, quoi que fasse `ajouter()`. Le seul capteur ici, c'est la revue - vider `ajouter()`, le test reste vert.
+- **⑤ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est le type de test où l'IA ne peut pas tricher.
 
-> ④ est le plus dangereux des cinq : c'est un vert faux. La CI ment.
+> ④ est le plus dangereux des cinq : c'est un vert faux. La CI ment.
 
 ---
 
