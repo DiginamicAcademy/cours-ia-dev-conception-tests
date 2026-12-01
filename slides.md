@@ -1097,7 +1097,7 @@ Ensuite seulement : le fichier écrit sera **testé par une machine qui ne sait
 Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation reprenant le cours, aucun historique. Vous ne collez **que** la tâche, pas d'explication.
 
 - **T1** - écrivez `joursOuvresEntre(debut, fin)` dans `src/domaine/penalite.ts` (jours ouvrés lundi-vendredi, **bornes exclues**) et son test.
-- **T2** - réparez `eurosVersCents` (le bug `Math.floor` du chapitre 01) et écrivez le test chiffré qui l'attrape : `eurosVersCents(19.99)` doit rendre `1999`.
+- **T2** - réparez `eurosVersCents` (`Math.floor` tronque au lieu d'arrondir : 19,99 € donne 1998 au lieu de 1999) et écrivez le test chiffré qui l'attrape : `eurosVersCents(19.99)` doit rendre `1999`.
 
 - **Critère de réussite : l'agent y arrive sans aide humaine.**
 - Chaque intervention vous fait échouer - et c'est une information, pas une punition.
@@ -1247,7 +1247,7 @@ l'agent code et pousse → CI (4 jobs)
 
 ## V. Démo 1 - on pousse le rouge (2 min)
 
-Le même bug qu'au chapitre 01, le même test. Cette fois, on ne le corrige pas nous-mêmes.
+Un bug d'arrondi classique, le test déjà écrit. Cette fois, on ne le corrige pas nous-mêmes : on regarde la machine le faire.
 
 ```ts
 export function eurosVersCents(euros: number): number {
@@ -1473,7 +1473,7 @@ Cinq questions auxquelles la machine n'a pas accès toute seule. Pas une liturgi
 ```text
 RÔLE        Développeur TypeScript sur le comptoir de prêt (Node 24, TypeScript strict).
 CONTEXTE    Convention projet : tous les montants sont des CENTIMES ENTIERS, jamais de flottant.
-            Contrat : features/remises.feature, scénario « remise de 20 % sur 19,99 € ».
+            Contrat : features/remises.feature (EX-C), scénario « remise de 20 % sur 19,99 € ».
             Échec courant : FAIL attendu 400 · reçu 399 (src/remise.test.ts).
 TÂCHE       Corriger remiseEnCents() pour passer ce scénario, sans changer sa signature.
 CONTRAINTES Aucune dépendance nouvelle. Ne modifier que src/domaine/remise.ts.
@@ -1728,7 +1728,7 @@ PRET {
 }
 ```
 
-- `float penalite` : le bug `Math.floor(19.99 * 100) = 1998` du chapitre 01, promu colonne - donc persistant, donc partout.
+- `float penalite` : le bug `Math.floor(19.99 * 100) = 1998` du chapitre 05, promu colonne - donc persistant, donc partout.
 - `penalite` stockée alors qu'elle est calculée : deux sources de vérité, la règle et la colonne. Le jour où elles divergent, personne n'a raison.
 - Un prêt porte un vélo, or f2 prête du matériel ; et pas de table `CAUTION` alors que f2 lui donne une vie propre : l'IA a « simplifié », elle a oublié une exigence.
 - Le MCD manuel est laid, lent et juste : `PRET_LIGNE`, une entité `CAUTION` avec `montant_cents`, et `penalite` retirée. Une conception conduite, elle, a une mémoire.

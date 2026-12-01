@@ -88,13 +88,13 @@ erDiagram
 
 Net, propre, ça a l'air juste. **Cerclons cinq choses** — le travail que nous ferons en direct sur les captures de l'E0 :
 
-1. **`float penalite`** : de l'argent en flottant. Le bug `Math.floor(19.99 * 100) = 1998` du chapitre 01, promu colonne de base de données — donc persistant, donc partout.
+1. **`float penalite`** : de l'argent en flottant. Le bug `Math.floor(19.99 * 100) = 1998` du chapitre 05, promu colonne de base de données — donc persistant, donc partout.
 2. **`penalite` stockée alors qu'elle est calculée** : deux sources de vérité, la règle (1,50 €/jour ouvré, plafond 15 €) et la colonne. Le jour où elles divergent, personne n'a raison.
 3. **`PRET }o--|| VELO`** : un prêt porte **un** vélo. Or la f2 prête du matériel, et un sac de matériel, c'est plusieurs articles.
 4. **Pas de table `CAUTION`**, alors que la f2 en a une avec sa vie propre (30 € versés, retenue partielle, restitution conditionnée). L'IA a « simplifié » : elle a oublié une exigence.
 5. **`ADHERENT` au singulier** : inoffensif ici, moins quand le SQL généré écrira `adhérents` et le code `members`.
 
-Le MCD manuel est laid, lent, et juste : une table `PRET_LIGNE` (plusieurs articles par prêt), une entité `CAUTION` avec `montant_cents` et `date_restitution`, et `penalite` **retirée** — elle se calcule, elle ne se stocke pas. Des centimes en entier, pas des euros en flottant : un humain a pris cette décision *parce qu'il se souvenait du chapitre 01*. Voilà la différence entre une conception générée et une conception conduite : la seconde a une mémoire.
+Le MCD manuel est laid, lent, et juste : une table `PRET_LIGNE` (plusieurs articles par prêt), une entité `CAUTION` avec `montant_cents` et `date_restitution`, et `penalite` **retirée** — elle se calcule, elle ne se stocke pas. Des centimes en entier, pas des euros en flottant : un humain a pris cette décision *parce qu'il se souvenait du chapitre 05*. Voilà la différence entre une conception générée et une conception conduite : la seconde a une mémoire.
 
 ### 8.1.5 La maquette : objet d'étude critique
 
@@ -348,7 +348,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 
 **1. Dans le MCD que l'IA sort en trente secondes pour le comptoir, la ligne `float penalite` est cerclée en premier. Pourquoi ?**
 - A. Le flottant arrondit toujours à la hausse : le plafond de 15 € saute dès le second jour de retard.
-- B. C'est de l'argent en flottant : le bug du chapitre 01, mais écrit en base, donc durable et partout.
+- B. C'est de l'argent en flottant : le bug du chapitre 05, mais écrit en base, donc durable et partout.
 - C. Rien à redire sur le type : le seul défaut cerclé est que la pénalité soit stockée alors qu'elle se calcule.
 - D. Un flottant ne rend pas les décimales exactes en SQL : il fallait un DECIMAL pour coller au SGBD du comptoir.
 
@@ -385,7 +385,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 <details>
 <summary>Vérifier ses réponses</summary>
 
-**1 — Réponse : B.** `Math.floor(19.99 * 100)` donne 1998 (chapitre 01) : promu colonne, le bug devient persistant et se propage à toute la base. Le MCD manuel remet des centimes en entier.
+**1 — Réponse : B.** `Math.floor(19.99 * 100)` donne 1998 (chapitre 05) : promu colonne, le bug devient persistant et se propage à toute la base. Le MCD manuel remet des centimes en entier.
 
 Pourquoi pas les autres : `Math.floor` tronque, il n'arrondit jamais à la hausse — c'est la représentation binaire du nombre qui est approximative ; les deux défauts, le type et le stockage, sont cerclés séparément ; et le cours ne prescrit pas un type décimal mais une convention, des centimes en entier, la pénalité ne se stockant d'ailleurs pas du tout.
 

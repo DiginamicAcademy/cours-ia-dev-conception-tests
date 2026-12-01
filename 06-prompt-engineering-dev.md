@@ -52,7 +52,7 @@ export function remiseEnCents(prix: number, taux: number): number {
 }
 ```
 
-Le test du chapitre 02, lui, ne discute pas :
+Le test fourni à l'exercice EX-C, lui, ne discute pas :
 
 ```bash
 $ npx vitest run
@@ -60,14 +60,14 @@ FAIL  src/remise.test.ts > remise de 20 % sur 19,99 € rend 400 centimes de rem
       attendu 400 · reçu 399
 ```
 
-**C'est la faute du chapitre 01, transposée** : `Math.floor(19.99 × 100)` valait 1998 ; ici `Math.floor(1999 × 0,20)` vaut 399 pour 399,8. Dans les deux cas, `Math.floor` tranque là où il fallait arrondir. La machine n'a pas « deviné » que le contrat impose le centime le plus proche : elle a choisi une lecture plausible, comme toujours. Vous ne lui aviez rien dit.
+**C'est le bug du chapitre 05, transposé** : `Math.floor(19.99 × 100)` valait 1998 ; ici `Math.floor(1999 × 0,20)` vaut 399 pour 399,8. Dans les deux cas, `Math.floor` tranque là où il fallait arrondir. La machine n'a pas « deviné » que le contrat impose le centime le plus proche : elle a choisi une lecture plausible, comme toujours. Vous ne lui aviez rien dit.
 
 Maintenant la même demande, en cinq zones :
 
 ```text
 RÔLE        Développeur TypeScript sur le comptoir de prêt (Node 24, TypeScript strict).
 CONTEXTE    Convention projet : tous les montants sont des CENTIMES ENTIERS, jamais de flottant.
-            Contrat : features/remises.feature, scénario « remise de 20 % sur 19,99 € » —
+            Contrat : features/remises.feature (celui de l'exercice EX-C), scénario « remise de 20 % sur 19,99 € » —
             il énonce les deux montants : 400 centimes de remise, 1599 centimes à payer.
             Échec courant : FAIL attendu 400 · reçu 399 (src/remise.test.ts).
 TÂCHE       Corriger remiseEnCents() pour passer ce scénario, sans changer sa signature.
@@ -90,9 +90,9 @@ $ npx vitest run
 PASS  src/remise.test.ts > remise de 20 % sur 19,99 € rend 400 centimes de remise
 ```
 
-> **Les deux chiffres, et ce qu'ils désignent.** `remiseEnCents(1999, 0.20)` renvoie **400** : c'est le **montant de la remise**, en centimes. Le **prix remisé**, lui, n'est pas la sortie de la fonction — c'est ce qu'on en déduit : `1999 - 400 = 1599` centimes, soit **15,99 €**. Les deux valeurs sont justes et n'ont rien de contradictoire, à condition que chacune soit **nommée** : 400 est une remise, 1599 est un prix. Un contrat qui ne dit pas lequel la fonction renvoie laisse la porte ouverte à l'autre lecture plausible — et c'est exactement ce que le scénario, écrit au chapitre 02, ferme en énonçant les deux.
+> **Les deux chiffres, et ce qu'ils désignent.** `remiseEnCents(1999, 0.20)` renvoie **400** : c'est le **montant de la remise**, en centimes. Le **prix remisé**, lui, n'est pas la sortie de la fonction — c'est ce qu'on en déduit : `1999 - 400 = 1599` centimes, soit **15,99 €**. Les deux valeurs sont justes et n'ont rien de contradictoire, à condition que chacune soit **nommée** : 400 est une remise, 1599 est un prix. Un contrat qui ne dit pas lequel la fonction renvoie laisse la porte ouverte à l'autre lecture plausible — et c'est exactement ce que le scénario, fourni à l'exercice EX-C, ferme en énonçant les deux.
 
-Lisez maintenant ce qui a **vraiment** fait le travail dans la demande de droite. Ce ne sont pas les mots en majuscules, ni la précision de la phrase, ni le ton. Ce sont trois choses : **la convention « centimes entiers »**, qui vivait dans votre tête ; **le chemin du scénario**, écrit au chapitre 02 ; **le log rouge**, produit par le capteur du chapitre 03. Le prompt a été excellent parce qu'il a *désigné des pièces qui existent déjà*.
+Lisez maintenant ce qui a **vraiment** fait le travail dans la demande de droite. Ce ne sont pas les mots en majuscules, ni la précision de la phrase, ni le ton. Ce sont trois choses : **la convention « centimes entiers »**, qui vivait dans votre tête ; **le chemin du scénario**, fourni à l'exercice EX-C ; **le log rouge**, produit par le capteur du chapitre 03. Le prompt a été excellent parce qu'il a *désigné des pièces qui existent déjà*.
 
 Et c'est là que la thèse tient au lieu de se contredire : un prompt excellent dans un projet sans spec, sans convention écrite et sans test produit exactement le même résultat qu'un prompt vague. Il n'y a rien à brancher.
 
@@ -293,7 +293,7 @@ Puis pariez à voix haute : **combien d'itérations** votre duo (1) + (2) récl
 ```text
 RÔLE        Développeur TypeScript sur le comptoir de prêt (Node 24, TypeScript strict).
 CONTEXTE    Convention projet : montants en CENTIMES ENTIERS, jamais de flottant.
-            Contrat : features/remises.feature — scénario « remise de 20 % sur 19,99 € ».
+            Contrat : features/remises.feature (exercice EX-C) - scénario « remise de 20 % sur 19,99 € ».
             Test rouge : src/remise.test.ts attend 400 pour remiseEnCents(1999, 0.2).
 TÂCHE       Implémenter remiseEnCents(prix, taux) pour passer ce scénario.
 CONTRAINTES Aucune dépendance nouvelle. Ne créer/modifier que src/domaine/remise.ts.
@@ -395,7 +395,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 <details>
 <summary>Vérifier ses réponses</summary>
 
-**1 — Réponse : B.** « Le prompt a été excellent parce qu'il a désigné des pièces qui existent déjà » : la convention « centimes entiers », le contrat écrit au chapitre 02, le log rouge produit par le capteur du chapitre 03.
+**1 — Réponse : B.** « Le prompt a été excellent parce qu'il a désigné des pièces qui existent déjà » : la convention « centimes entiers », le contrat fourni à l'exercice EX-C, le log rouge produit par le capteur du chapitre 03.
 
 Pourquoi pas les autres : l'auteur écarte explicitement « les mots en majuscules » ; la longueur, c'est la surcharge (6.4) ; le ton de la zone rôle, c'est le rôle-placebo (6.4).
 

@@ -173,14 +173,7 @@ L'**ANSSI** (Agence nationale de la sécurité des systèmes d'information) publ
 
 **Déclarer l'usage de l'IA** — posé au **chapitre 07** : **déléguer n'est pas plagier**, à condition de le dire, en commit, en pull request ou en rapport. C'est ce qui rend un travail vérifiable, et ce qui vous distingue de quelqu'un qui fait passer la production d'une machine pour la sienne.
 
-```
-feat(comptoir): implémente le calcul de pénalité f1
-
-Spécification : features/retards.feature (scénarios 1 à 4).
-Implémentation proposée par opencode, revue ligne à ligne,
-corrigée sur le cas limite week-end (scénario 4).
-Tests : 4/4 verts en local et en CI.
-```
+Le commit complet est celui du chapitre 07 : il sépare ce qui vient de la machine de ce qui vient de vous, et il nomme le capteur qui a vérifié. Sa valeur, ici, est probante - un tiers peut refaire le trajet, de la spec au test qui a tourné.
 
 Vérifier que ces mentions existent vraiment dans un dépôt, ça se commande :
 

@@ -253,11 +253,11 @@ Un forkeur n'a qu'à écrire dans `scripts/build.sh` une ligne qui poste les var
 
 > **Prolongement** (hors chemin critique — ce cours n'est pas un cours DevSecOps) : générer un **SBOM** (Software Bill of Materials — l'inventaire signé de vos dépendances) à chaque build ; vérifier l'origine des paquets avec `npm audit signatures` (le slopsquatting du ch. 01 a une signature, ou plutôt pas la bonne) ; épingler les actions par leur SHA (`actions/checkout@<sha> # v4`) plutôt que par un tag que l'auteur peut déplacer.
 
-## Démo guidée — la boucle répare le bug du chapitre 01 (15 min)
+## Démo guidée — la boucle répare un bug d'arrondi (15 min)
 
 > En salle le 2 décembre, cette démo tient 15 min. Le test miroir du chapitre 08 s'y loge 3 minutes, projeté. Les minutes d'étapes ci-dessous sont des repères à chronométrer, pas des mesures.
 
-Le même bug, pas un nouveau. Au chapitre 01, on a vu l'IA proposer ce correctif « évident » :
+Un bug banal, pas un nouveau. Une IA propose ce correctif « évident » :
 
 ```ts
 export function eurosVersCents(euros: number): number {

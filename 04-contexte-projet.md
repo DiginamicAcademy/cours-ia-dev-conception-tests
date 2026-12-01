@@ -250,7 +250,7 @@ Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas
 **2. Validez en conditions réelles (15 min).** Ouvrez une session d'IA **fraîche** sur le dépôt — aucune conversation reprenant le cours, aucun historique. Vous ne collez **que** la tâche, pas d'explication. Tâche au choix :
 
 - **T1** — écrivez `joursOuvresEntre(debut, fin)` dans `src/domaine/penalite.ts` (jours ouvrés lundi-vendredi, **bornes exclues**) et son test.
-- **T2** — réparez `eurosVersCents` (le bug `Math.floor` du chapitre 01) et écrivez le test chiffré qui l'attrape : `eurosVersCents(19.99)` doit rendre `1999`.
+- **T2** — réparez `eurosVersCents`, dont `Math.floor` tronque au lieu d'arrondir (19,99 € donne 1998 centimes au lieu de 1999), et écrivez le test chiffré qui l'attrape : `eurosVersCents(19.99)` doit rendre `1999`.
 
 **Critère de réussite : l'agent y arrive sans aide humaine.** Chaque fois que vous intervenez, vous avez échoué — et c'est une information, pas une punition. Notez chaque dérapage : mauvaise commande, dépendance ajoutée, fichier hors périmètre touché, montant inventé, `any`, « c'est fini » sans lancer les portes.
 
