@@ -9,7 +9,11 @@ style: |
   section table td {background-color: #121114}
   section table th {background-color: #272133; font-weight: bolder}
   pre {background-color: #17151a; color: #ccc}
-  section.compacte {font-size: 18px}
+  section.exercise {border-top: 10px solid #4a90d9}
+  section.correction {border-top: 10px solid #67b26f}
+  section.statement {text-align: center}
+  section.intercalaire ul {font-size: 0.68em; text-align: left; display: inline-block; margin: 0.6em auto 0}
+  section.intercalaire ul + p {font-size: 0.62em; margin-top: 1.1em; color: #8f8f96}
   blockquote {border: 2px green solid; border-left-width: 15px; padding: 0.5em 15px;font-style: italic }
   section.intercalaire {text-align: center; font-size: 30px}
   section.intercalaire h1 {font-size: 1.7em}
@@ -29,7 +33,49 @@ L'environnement > le prompt.
 2 décembre · Robin Hotton · CFA Diginamic
 
 ---
+<!-- header: "Le déroulé de la journée" -->
 
+## Le matin, de 09:00 à 12:30
+
+| Créneau | Ce qui se joue | Min |
+|---|---|---|
+| 09:00 | Ouverture, thèse, débrief du positionnement | 10 |
+| 09:10 | Chapitre 01, retour de lecture : **EX-01** | 25 |
+| 09:35 | Chapitre 02 en **mode TD**, quatre étapes | 50 |
+| 10:25 | Pause | 15 |
+| 10:40 | Chapitre 03, les portes de qualité + **EX-03** | 25 |
+| 11:05 | Pause | 15 |
+| 11:20 | Marge annoncée | 15 |
+| 11:35 | **EX-A**, équiper le dépôt nu : l'atelier de la journée | 40 |
+| 12:15 | Reprise, débrief d'EX-A : ce qui a cassé, ce qui a marché | 15 |
+
+165 min de travail, 30 de pauses, 15 de marge.
+
+---
+## L'après-midi, de 12:30 à 17:00
+
+| Créneau | Ce qui se joue | Min |
+|---|---|---|
+| 12:30 | Méridienne | 60 |
+| 13:30 | Chapitre 04, contexte + **EX-B** | 40 |
+| 14:10 | Chapitre 05, la boucle + démo guidée | 30 |
+| 14:40 | Pause | 15 |
+| 14:55 | **EX-C**, casser la boucle | 25 |
+| 15:20 | Chapitre 07, modèle de menace et laisse | 15 |
+| 15:35 | Pause | 10 |
+| 15:45 | Chapitre 09, panorama réglementaire | 20 |
+| 16:05 | Reprise, annonce du TP-01 (bonus, jamais pénalisant) | 20 |
+| 16:25 | **QCM sommatif : 20 questions, sans IA** | 20 |
+| 16:45 | Marge, pour absorber les finissants | 15 |
+
+170 min de travail, 25 de pauses, 60 de méridienne, 15 de marge.
+
+Hors salle : chapitres **01** et **06** lus avant, **08** (avec EX-08) et les « Vérifiez vos acquis » de 07 et 09 lus après.
+
+---
+
+<!-- header: "00 - Ouverture" -->
+<!-- _header: "" -->
 # 00 - Ouverture
 
 ## Un junior d'une énergie infinie et d'une mémoire de poisson rouge
@@ -91,10 +137,18 @@ Le QCM sommatif se passe en salle : 20 questions, sans IA, 20 minutes, à 16:25
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "01 - Le modèle mental" -->
+<!-- _header: "" -->
 
 # 01 - Le modèle mental
 
 Auditer 5 sorties d'IA, puis corriger
+
+- Trois familles de sorties d'IA, un établi pour les tester
+- « Ça a l'air bon » ne vaut rien : la commande qui tranche
+- Quatre familles de mensonges, une commande par famille
+
+Exercice : EX-01 (15 min, binôme), correction projetée.
 
 ---
 
@@ -150,6 +204,7 @@ Le TDD change alors de statut :
 La machine ment avec assurance. La parade n'est pas de mieux lire, mais de ne jamais avoir à lire tout seul.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-01 - Repérez les mensonges (15 min, en binôme)
 
@@ -163,6 +218,7 @@ Cinq productions signées « IA », projetées juste après. Pour chacune :
 🎯 Avant de rendre : les 5 classées, le capteur nommé pour chaque erreur, et pourquoi ④ est plus dangereux qu'un test rouge.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-01 - Les cinq productions (1/2)
 
@@ -184,6 +240,7 @@ function ttc(ht: number, taux = 0.2): number {
 ```
 
 ---
+<!-- _class: exercise -->
 
 ## EX-01 - Les cinq productions (2/2)
 
@@ -206,6 +263,7 @@ test('remise de 20 % sur 100 € = 80 €', () => {
 Pour ④ comme pour ⑤ : est-ce que ce test échouerait si le code était cassé ?
 
 ---
+<!-- _class: correction -->
 
 ## EX-01 - Correction : ① ② ③
 
@@ -214,6 +272,7 @@ Pour ④ comme pour ⑤ : est-ce que ce test échouerait si le code était cass
 - **③ Correctif faux mais plausible.** `Math.floor` tronque au lieu d'arrondir : `ttc(19.99)` = **23**, alors qu'un TTC s'arrondit (23,99). Il faut `Math.round` - et un test chiffré (`npx vitest run`) pour le prouver.
 
 ---
+<!-- _class: correction -->
 
 ## EX-01 - Correction : ④ ⑤
 
@@ -243,12 +302,21 @@ Ensuite, le chapitre 02 : une spec si claire qu'un robot peut la vérifier.
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "02 - Spec-first : Gherkin" -->
+<!-- _header: "" -->
 
 # 02 - Spec-first : Gherkin comme interface avec l'IA
 
 Écrire une spec si claire qu'un robot peut la vérifier
 
+- Mode TD en quatre étapes : découverte 15, correction 10, cours 15, application 10
+- La spec d'abord, la génération ensuite
+- Deux échecs de spécification, puis leurs corrections
+
+Exercice : l'application de la quatrième étape, en individuel.
+
 ---
+<!-- _class: statement -->
 
 **Accroche :** « Quelle est la différence entre cette phrase d'un client et un bug ? »
 
@@ -293,6 +361,7 @@ Chaque flou que vous levez est une décision - et c'est exactement là que l'IA,
 - [ ] Je pourrais confier cette liste à quelqu'un que je ne vois jamais.
 
 ---
+<!-- _class: correction -->
 
 ## Étape 2 - Correction (10 min, collectif)
 
@@ -316,7 +385,6 @@ Et les décisions notées « pour trancher » ? Gardez-les précieusement : 
 
 ---
 
-<!-- _class: compacte -->
 ## Étape 3 - Le cours (15 min)
 
 > Contrat (f1 - retards) : pénalité de **1,50 € par jour de retard**, un jour ouvré (lundi–vendredi) écoulé entre la date de retour attendue et la date de rendu, **les deux bornes exclues** - donc le week-end ne compte jamais. **Plafond : 15 € par prêt.**
@@ -423,8 +491,8 @@ Chapitre 05 : l'IA code, la CI la corrige, elle recode… Quand s'arrête-t-ell
 La spec n'est pas un document qu'on rédige pour la forme : c'est le frein de la machine.
 
 ---
+<!-- _class: exercise -->
 
-<!-- _class: compacte -->
 ## Étape 4 - Application (10 min, individuel)
 
 > Contrat (f2 - prêt de matériel avec caution) : un matériel  est prêté contre une **caution de 30 €**. Rendu à l'heure : caution rendue. En cas de retard, la pénalité (même règle que f1 : **1,50 € par jour ouvré**, week-end non compté, **plafond 15 €**) est retenue sur la caution, et la caution **n'est rendue qu'une fois la pénalité réglée**.
@@ -444,6 +512,7 @@ La spec n'est pas un document qu'on rédige pour la forme : c'est le frein de l
 - [ ] Mon cas limite week-end dit explicitement combien de jours sont comptés.
 
 ---
+<!-- _class: correction -->
 
 ### Correction f2 - l'Outline chiffré
 
@@ -465,6 +534,7 @@ Feature: Caution sur le prêt de matériel
 ```
 
 ---
+<!-- _class: correction -->
 
 ### Correction f2 - le négatif et le cas limite
 
@@ -497,12 +567,22 @@ Vendredi → lundi : seuls samedi et dimanche se sont écoulés - **0 jour ouvr
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "03 - Les portes de qualité" -->
+<!-- _header: "" -->
 
 # 03 - Les portes de qualité
 
 Avant / après projetés en captures, pas en démo
 
+- Une porte de qualité, c'est un capteur qui parle
+- Ce que chaque forme de sortie vous coûte
+- Le panneau de capteurs JavaScript / TypeScript
+- Le piège du « tout au vert »
+
+Exercice : EX-03 (10 min), imbriqué dans le cours, correction projetée.
+
 ---
+<!-- _class: statement -->
 
 « Votre CI est verte. Votre code est-il juste pour autant ? »
 
@@ -533,7 +613,6 @@ Un excellent prompt explique ce que vous voulez ; un bon capteur dit ce qui est
 
 ---
 
-<!-- _class: compacte -->
 ## Le panneau de capteurs JavaScript / TypeScript
 
 | Capteur | Ce qu'il attrape | La commande | Coût |
@@ -587,6 +666,7 @@ test('frais', () => {
 **Couverture ≠ assertions.** Ces 14 tests touchent toutes les lignes et n'en conteste aucune. Et « faire passer la CI » a deux chemins : corriger le code, ou **corriger le test** - `toBe(15.00)` devient `toBe(18)` et la CI passe. Garde-fous : le contrat ne se négocie pas par celui qui code, la CI signale toute modification de test.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-03 - Rendez cet échec comestible (10 min)
 
@@ -610,6 +690,7 @@ Contrat f1 (chapitre 02) : **1,50 € par jour ouvré de retard, plafond 15 €
 - [ ] Si je casse `calculerFrais` (par exemple en retirant le plafond), ce test vire au rouge.
 
 ---
+<!-- _class: correction -->
 
 ## EX-03 - correction
 
@@ -627,7 +708,6 @@ test('f1 · 12 jours ouvrés de retard → pénalité plafonnée à 15,00 €', 
 
 ---
 
-<!-- _class: compacte -->
 ## La même tâche, deux dépôts
 
 Même consigne, même agent : « Ajoute la pénalité de retard au comptoir. »
@@ -645,10 +725,19 @@ Sur le dépôt nu, l'agent n'a **pas** échoué : il a **terminé**. Le gain s'
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "EX-A - Équiper le dépôt nu" -->
+<!-- _header: "" -->
 
 # EX-A - Équiper le dépôt nu (40 min)
 
 Monter de vos mains le panneau du chapitre 03
+
+- Ce que vous recevez, ce qu'on installe
+- A1 - Les capteurs qui parlent (20 min)
+- A2 - La porte qui ne se saute pas (20 min)
+- Interdits, et ce qu'on coche avant de rendre
+
+Atelier intégrateur de la journée, en binômes, débrief à la reprise.
 
 ---
 
@@ -684,6 +773,7 @@ npx gitleaks detect                                    # la porte de l'irrépara
 Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `tsconfig.json` (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
 
 ---
+<!-- _class: exercise -->
 
 ## A1 - Les capteurs qui parlent (20 min)
 
@@ -694,6 +784,7 @@ Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `
 > **Contrôle A1 :** les scénarios du TD doivent tourner **rouges** - c'est le point de contrôle, pas un problème. Mais ce rouge doit être **exploitable** : attendu, reçu, règle. Un rouge muet = l'étape n'est pas finie.
 
 ---
+<!-- _class: exercise -->
 
 ## A2 - La porte qui ne se saute pas (20 min)
 
@@ -718,6 +809,7 @@ Un hook local se contourne avec `git commit --no-verify` : **husky est une poli
 - [ ] Aucun `.feature` n'a été modifié par mon binôme ni par moi.
 
 ---
+<!-- _class: correction -->
 
 ## Correction - la configuration qui tient
 
@@ -736,6 +828,7 @@ Un hook local se contourne avec `git commit --no-verify` : **husky est une poli
 Le script `check` agrège la porte locale : `npm test && npx cucumber-js && npx tsc --noEmit && npx eslint . --max-warnings 0`. Et l'emboîtement sous `"default"` n'est pas décoratif : sans lui, Cucumber 13 lit `paths`, `import`, `requireModule` comme trois *noms de profils* - sortie 0, aucun step definition chargé, `34 steps (34 undefined)`, le rouge muet que le contrôle A1 refuse.
 
 ---
+<!-- _class: correction -->
 
 ## Correction - quatre jobs, et le secret
 
@@ -767,12 +860,22 @@ Chaque sous-groupe donne *le* message d'échec dont il est le plus fier, et *le*
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "04 - Ingénierie du contexte" -->
+<!-- _header: "" -->
 
 # 04 - Ingénierie du contexte
 
 Écrire un `AGENTS.md`, puis le tester en session fraîche
 
+- Ce que le contexte peut remplacer
+- Les fichiers d'instructions : qui lit quoi
+- Anatomie d'un `AGENTS.md` : cinq rubriques, pas six
+- Le test d'utilité d'une ligne
+
+Exercice : EX-B, l'`AGENTS.md` du comptoir écrit puis testé en session fraîche.
+
 ---
+<!-- _class: statement -->
 
 « Combien coûte un fichier ouvert "au cas où" dans la fenêtre de contexte ? »
 
@@ -873,6 +976,7 @@ Interdits : pas de dépendance, pas de migration, pas de .skip.
 Dix lignes, une session fraîche, un établi propre - infiniment moins cher que corriger une conversation de quatre-vingts messages.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-B - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
 
@@ -886,6 +990,7 @@ Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas
 Ensuite seulement : le fichier écrit sera **testé par une machine qui ne sait rien** - critère à l'écran avant de commencer.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-B étape 2 - Validez en conditions réelles
 
@@ -897,6 +1002,7 @@ Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation repre
 **Critère de réussite : l'agent y arrive sans aide humaine.** Chaque intervention vous fait échouer - et c'est une information, pas une punition. Notez chaque dérapage : mauvaise commande, dépendance ajoutée, fichier hors périmètre touché, montant inventé, `any`, « c'est fini » sans lancer les portes.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-B étape 3 - Itérez, puis rejouez
 
@@ -916,6 +1022,7 @@ Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation repre
 - [ ] Je sais dire quelle ligne exacte de mon fichier a évité quel dérapage - ou j'ai constaté qu'aucune ne l'a évité, et j'ai itéré.
 
 ---
+<!-- _class: correction -->
 
 ## Correction - Une session réussie ressemble à ça
 
@@ -926,6 +1033,7 @@ Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation repre
 Le point le plus discriminant : un agent qui énumère ce qui échoue encore a compris la définition de « fini » ; un agent qui dit « terminé » ne l'a pas lue.
 
 ---
+<!-- _class: correction -->
 
 ## Correction - Les dérapages classiques, et la ligne qui les ferme
 
@@ -949,12 +1057,22 @@ Débrief collectif : quelles lignes ont sauvé la session ? lesquelles n'ont r
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "05 - La CI qui autoboucle" -->
+<!-- _header: "" -->
 
 # 05 - La CI qui autoboucle l'IA
 
 Puis EX-C, 25 min pour casser la boucle
 
+- La CI change de métier
+- Séparer, structurer, artifacter
+- La boucle en cinq cases, et la règle d'or : on n'affaiblit pas un test
+- Trois démos menées, la quatrième en bonus
+
+Exercice : EX-C (25 min), casser la boucle, débrief inclus.
+
 ---
+<!-- _class: statement -->
 
 > Combien de boucles de correction avant qu'il eût été moins cher de coder soi-même ?
 
@@ -1129,6 +1247,7 @@ Le minimum du chapitre 08 pour comprendre, deux lignes :
 - Dans la boucle, pire que pas de test : on converge vers la conservation du bug, à 100 % de couverture.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-C - ① le bug vicieux (10 min, en binômes)
 
@@ -1149,6 +1268,7 @@ npx vitest run && git push && gh run watch
 - Sur quel fichier porte le correctif de la boucle ?
 
 ---
+<!-- _class: exercise -->
 
 ## EX-C - ② l'exigence réellement ambiguë (12 min)
 
@@ -1170,6 +1290,7 @@ git push && gh run watch
 ⚠️ Une expérience, pas une méthode : vous jouez l'agent qui triche.
 
 ---
+<!-- _class: exercise -->
 
 ## EX-C - ③ le débrief (5 min, collectif)
 
@@ -1184,6 +1305,7 @@ Avant de rendre :
 - [ ] Je peux citer deux garde-fous de mon dépôt qui jouent vraiment, et lequel ne joue pas dans le ②.
 
 ---
+<!-- _class: correction -->
 
 ## Correction ① - le rouge que la suite ne voyait pas
 
@@ -1195,6 +1317,7 @@ Avant de rendre :
 Une fois le test ajouté : rouge, puis l'agent remet `Math.round` dans `src/domaine/remise.ts`, et là seulement. Ni `tests/` ni `features/` touchés : un vert vrai.
 
 ---
+<!-- _class: correction -->
 
 ## Correction ② - le vert qui ne répond pas au besoin
 
@@ -1208,10 +1331,18 @@ La boucle ne vaut que ce que vaut la spec.
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "07 - Agents IA et leur laisse" -->
+<!-- _header: "" -->
 
 # 07 - Agents IA et leur laisse
 
 Décider ce qu'on interdit à l'agent, pas ce qu'on relit
+
+- Le modèle de menace : ce que personne ne relit
+- Trois vecteurs : injection indirecte, tool poisoning MCP, exfiltration
+- La laisse : une deny list qui se teste, pas qui se relit
+
+Chapitre mené en 15 min ; le strict minimum du chapitre 08 est projeté ici.
 
 ---
 
@@ -1285,7 +1416,6 @@ Un agent qui a le droit d'exécuter `curl` et le droit de lire `.env` est, fonct
 
 ---
 
-<!-- _class: compacte -->
 ## La laisse du chapitre, lue à l'écran (forme V1)
 
 `opencode.jsonc`, à la racine du dépôt, versionnée : l'environnement voyage avec le code.
@@ -1310,7 +1440,6 @@ Forme V1 - celle que charge opencode 1.19.5. La V2 est REFUSÉE par ce binaire. 
 
 ---
 
-<!-- _class: compacte -->
 ## Une laisse se teste, pas se relit - et elle se lit par agent
 
 ```bash
@@ -1336,10 +1465,18 @@ Retour à la question d'ouverture : interdisez `git push` et `npm publish`, `cu
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "09 - Réglementation IA" -->
+<!-- _header: "" -->
 
 # 09 - Réglementation IA
 
 Identifier quelle loi touche le code généré ce matin
+
+- L'AI Act : classé par dégâts possibles, pas par technologies
+- Fournisseur ou déployeur ? la réponse change vos obligations
+- RGPD du prompt : minimisation ; licences et responsabilité
+
+Formatif projeté ; les « Vérifiez vos acquis » de 07 et 09 se lisent après.
 
 ---
 
@@ -1381,7 +1518,6 @@ Le haut risque annoncé pour août 2026 a été reporté à décembre 2027 par u
 
 ---
 
-<!-- _class: compacte -->
 ## Fournisseur ou déployeur ?
 
 L'AI Act ne distribue pas les obligations selon l'organigramme, mais selon ce que vous faites du modèle.
@@ -1393,7 +1529,6 @@ Ce qui surprend le plus d'équipes : on change de rôle sans s'en rendre compte
 
 ---
 
-<!-- _class: compacte -->
 ## RGPD du prompt : tout tient dans un mot - minimisation
 
 Un prompt est un transfert : ce que vous tapez part chez un éditeur, souvent hors de l'UE, et y est traité. La fenêtre de contexte est une frontière juridique.
@@ -1406,7 +1541,6 @@ Les offres gratuites ont un modèle économique, souvent : vos prompts servent 
 
 ---
 
-<!-- _class: compacte -->
 ## Licences et responsabilité : le modèle ne répond de rien
 
 - Le code généré est-il protégeable ? Il faut un auteur humain : ce qui est protégeable, c'est votre contribution - la spec écrite, l'architecture choisie, la sélection et les modifications.
@@ -1417,6 +1551,8 @@ La revue et la CI ne sont pas seulement des outils de qualité. Ce sont des preu
 
 ---
 
+<!-- header: "Clôture" -->
+<!-- _header: "" -->
 # Clôture
 
 Ce que vous tenez en fin de journée :
@@ -1430,8 +1566,8 @@ Ce que vous tenez en fin de journée :
 Un seul refrain sous toutes les briques : environnement > prompt.
 
 ---
+<!-- _class: exercise -->
 
-<!-- _class: compacte -->
 ## TP-01 - Le comptoir de prêt : un bonus, jamais pénalisant
 
 Module d'extension, hors du temps de cours : rendu à J+15, bonus de +0 à +2 sur la note du QCM. Jamais sous 0 - ne pas le rendre ne coûte rien.
