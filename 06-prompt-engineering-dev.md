@@ -2,7 +2,7 @@
 
 # Chapitre 06 — Prompt engineering pour le développement
 
-> **Chapitre lu AVANT la journée du 2 décembre** — EX-06 est hors salle ; le challenge du minimum d'itérations est coupé, la leçon est prise en charge par le TD du chapitre 02 et EX-B.
+> **Chapitre déroulé en salle le 2 décembre** (20 min). Seul son exercice reste hors salle : EX-06, non noté. Le challenge du minimum d'itérations reste coupé, sa leçon est prise en charge par le TD du chapitre 02 et par EX-B.
 
 > **Dans ce chapitre**, vous apprendrez à :
 > - Structurer une demande en cinq zones : rôle, contexte, tâche, contraintes, format ;

@@ -36,23 +36,20 @@ L'environnement > le prompt.
 
 ## Le programme de la journée
 
-**Le matin**
-
 - Chapitre 01 - le modèle mental : on audite 5 sorties d'IA (EX-01)
 - Chapitre 02 - spec-first : Gherkin comme interface avec l'IA, en mode TD
 - Chapitre 03 - les portes de qualité : le panneau de capteurs (EX-03)
-- EX-A - équiper le dépôt nu : l'atelier de la journée, en binômes, débriefé à la reprise
-
-**L'après-midi**
-
+- EX-A - équiper le dépôt nu : l'atelier de la journée, en binômes
 - Chapitre 04 - ingénierie du contexte : un `AGENTS.md` testé en session fraîche (EX-B)
 - Chapitre 05 - la CI qui autoboucle : la boucle, trois démos, puis EX-C
+- Chapitre 06 - prompt engineering : réécrire, repérer l'abus de contexte, optimiser
 - Chapitre 07 - les agents IA : modèle de menace, trois vecteurs, la laisse
+- Chapitre 08 - conception, tests, documentation : le test miroir, Stryker, la doc générée
 - Chapitre 09 - réglementation : AI Act, RGPD du prompt, licences
-- TP-01 - le comptoir de prêt : le bonus de la session, à J+15, jamais pénalisant
-- QCM sommatif : 20 questions sans IA, c'est la note du cours
 
-Hors salle : chapitres **01** et **06** lus avant, **08** (avec EX-08) et les « Vérifiez vos acquis » de 07 et 09 lus après.
+**QCM sommatif : 20 questions sans IA, 20 minutes - c'est la note du cours**
+
+*TP-01 - le comptoir de prêt : optionnel, en bonus, à rendre à J+15 - jamais pénalisant*
 
 ---
 
@@ -95,17 +92,15 @@ On ne manage pas ce junior en espérant qu'il devienne senior. On le manage avec
 - un pipeline qui vérifie à votre place.
 
 ---
-
 ## Ce qui se lit, ce qui s'évalue
 
-Deux chapitres se lisent **avant** la journée, et ils sont évalués - c'est dit ici, une fois :
+Un seul chapitre se lit **avant** la journée : le 01, le modèle mental - on s'en sert dès l'ouverture. Les neuf chapitres se déroulent en salle le 2 décembre, le 06 (prompts) et le 08 (tests et documentation) compris.
 
-- chapitre 01 (le CM lu, celui dont on se sert tout de suite) et chapitre 06 ;
-- chapitre 08, EX-08 et les « Vérifiez vos acquis » des ch. 07 et 09 se lisent **après**.
+Rien de ce qui est noté ne se lit à la maison. Deux exercices restent hors salle, et aucun des deux n'est noté : EX-06, et EX-08 - le test miroir, lui, est montré en démo.
 
-Les 54 « Vérifiez vos acquis » des ch. 01, 02 et 06 se font en Moodle : formatifs, non notés. Ils ne se projettent pas.
+Les 54 « Vérifiez vos acquis » des ch. 01, 02 et 06 se font en Moodle : formatifs, non notés. Ils ne se projettent pas. Ceux des ch. 07 et 09 se font après la journée.
 
-Le QCM sommatif se passe en salle : 20 questions, sans IA, 20 minutes, à 16:25 - c'est la note du cours. Ses objectifs O6 et O8 portent sur les chapitres lus.
+Le QCM sommatif se passe en salle : 20 questions, sans IA, 20 minutes - c'est la note du cours. Ses objectifs O6 et O8 portent sur les chapitres 06 et 08, qui se font en salle.
 
 ---
 
@@ -1568,19 +1563,18 @@ Ce que le bonus exige - le livrable n'est pas « un dépôt qui compile », c'
 Un livrable sans traces n'est pas noté bonus - il est juste un exercice.
 
 ---
-
 ## Consignes de remise
 
-Le QCM sommatif : 20 questions, sans IA, 20 min, sur Moodle - c'est la note du cours. Ni ses questions, ni sa correction ne se projettent à l'écran.
+Le QCM sommatif : 20 questions, sans IA, 20 min, sur Moodle - c'est la note du cours. Ni ses questions, ni sa correction ne se projettent à l'écran.
 
-Le TP-01 : dépôt + rapport d'usage sur le canal indiqué par le formateur (Moodle / dépôt privé), rendu à J+15.
+Le TP-01 : **optionnel, en bonus**. Dépôt + rapport d'usage sur le canal indiqué par le formateur, rendu à J+15. Jamais pénalisant : il ne peut que monter la note.
 
-Ce qui se lit après la journée :
+Ce qui se lit après la journée :
 
-- le chapitre 08 en entier - son exercice se fait hors salle ;
-- les « Vérifiez vos acquis » des chapitres 07 et 09, en Moodle, avec l'IA ouverte : pour vous situer, pas pour compter.
+- les « Vérifiez vos acquis » des chapitres 07 et 09, en Moodle, avec l'IA ouverte : pour vous situer, pas pour compter ;
+- EX-06 et EX-08, les deux exercices restés hors salle - non notés.
 
-Règle du cours, rappelée au chapitre 07 : ce qui est noté au sommatif se passe sans IA - ce qui est noté là doit rester votre geste.
+Règle du cours, rappelée au chapitre 07 : ce qui est noté au sommatif se passe sans IA - ce qui est noté là doit rester votre geste.
 
 ---
 

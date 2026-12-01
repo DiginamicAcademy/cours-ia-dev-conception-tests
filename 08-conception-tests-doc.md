@@ -2,7 +2,7 @@
 
 # Chapitre 08 — L'IA pour la conception, les tests et la documentation
 
-> **Chapitre lu après la journée.** Rien de celui-ci ne se déroule en salle le 2 décembre : il se lit après, EX-08 compris (hors salle). Seule pièce montrée en direct : le test miroir (8.2), 3 min durant la démo du chapitre 05.
+> **Chapitre déroulé en salle le 2 décembre** (25 min). Seul son exercice reste hors salle : EX-08, non noté. Le test miroir (8.2) est montré 3 min durant la démo du chapitre 05.
 
 > **Dans ce chapitre**, vous apprendrez à :
 > - **Faire produire plusieurs options** à l'IA et trancher sur des critères écrits, pas sur son assurance ;
