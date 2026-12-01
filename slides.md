@@ -395,15 +395,12 @@ Les mains d'abord, le vocabulaire ensuite.
 
 ## III. Étape 1 - Découverte : le client a parlé (15 min, en binômes, sans le cours)
 
-Comptoir de prêt municipal (vélos et matériel), la demande du responsable, telle qu'elle est arrivée :
-
-> « Quand quelqu'un rend un vélo en retard, il doit payer une pénalité. Mais le week-end, ça ne compte pas. Et on ne veut pas que ça explose. »
-
-Votre tâche : écrire la liste des étapes qu'un ordinateur pourrait exécuter, sans vous relancer, pour vérifier ce comportement - assez précises pour les confier à une machine.
+**Le TD est dans le fichier td/TD-02-spec-gherkin.md**, à l'étape 1 : quinze minutes, en binômes, sans ouvrir le chapitre. La correction commence à la diapositive suivante.
 
 ---
+<!-- _class: correction -->
 
-### A. Bloquez-vous sur chaque mot flou
+### Correction de l'étape 1 - les quatre flous de la phrase
 
 - « En retard » : retard par rapport à quoi, à partir de quelle heure ?
 - « Une pénalité » : combien ?
@@ -411,14 +408,6 @@ Votre tâche : écrire la liste des étapes qu'un ordinateur pourrait exécuter
 - « Que ça explose » : à partir de combien, c'est « trop » ?
 
 Chaque flou que vous levez est une décision - et c'est exactement là que l'IA, elle, ne vous demandera rien.
-
----
-
-### B. 🎯 Avant de rendre
-
-- [ ] Ma liste se lit sans avoir à me reposer une question.
-- [ ] J'ai noté, à côté, les décisions que j'ai prises « pour trancher » (et que le client devrait confirmer).
-- [ ] Je pourrais confier cette liste à quelqu'un que je ne vois jamais.
 
 ---
 <!-- _class: correction -->
@@ -437,7 +426,7 @@ Vos listes se ressemblent, et pour cause : elles contiennent trois sortes de li
 
 ---
 
-### C. Vous venez d'écrire du Given / When / Then sans le savoir
+### A. Vous venez d'écrire du Given / When / Then sans le savoir
 
 Ce n'est pas une syntaxe qu'on vous tombe dessus : c'est la forme naturelle d'une vérification, celle que vous avez produite à l'étape 1.
 
@@ -565,24 +554,7 @@ La spec n'est pas un document qu'on rédige pour la forme : c'est le frein de l
 
 ## Étape 4 - Application (10 min, individuel)
 
-> Contrat (f2 - prêt de matériel avec caution) :
-> - un matériel est prêté contre une **caution de 30 €** ; rendu à l'heure, caution rendue ;
-> - en cas de retard, la pénalité (même règle que f1 : **1,50 € par jour ouvré**, week-end non compté, **plafond 15 €**) est retenue sur la caution ;
-> - la caution **n'est rendue qu'une fois la pénalité réglée**.
-
-À écrire :
-
-1. un **Scenario Outline chiffré** : le montant retenu selon les jours de retard ouvré (au moins 0, 1, 4, et un cas qui touche le plafond) ;
-2. un **scénario négatif** : retard non réglé → caution non rendue ;
-3. le **cas limite** : matériel dû le vendredi 2026-11-06, rendu le lundi 2026-11-09 - seul le week-end s'est écoulé.
-
----
-
-### F. 🎯 Avant de rendre
-
-- [ ] Mon Outline a des montants calculés depuis le contrat, pas inventés.
-- [ ] J'ai au moins un scénario négatif (un « ne doit pas »).
-- [ ] Mon cas limite week-end dit explicitement combien de jours sont comptés.
+**Le TD est dans le fichier td/TD-02-spec-gherkin.md**, à l'étape 4 : dix minutes, seul. Le contrat f2 et la liste des trois scénarios à écrire y sont, et on corrige ici juste après.
 
 ---
 <!-- _class: correction -->

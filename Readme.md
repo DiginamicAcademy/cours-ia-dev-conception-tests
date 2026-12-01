@@ -46,7 +46,7 @@ L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-A** - **04** -
 | # | Chapitre | Repère | Ce qu'on y fait |
 |---|---|---|---|
 | [01](01-modele-mental.md) | Modèle mental | 25 min | capacités/limites du LLM, fenêtre de contexte, hallucinations, « environnement > prompt » |
-| [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable (mode TD : 15 - 10 - 15 - 10) |
+| [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable ; en TD, [énoncé complet](td/TD-02-spec-gherkin.md) en quatre étapes (15 - 10 - 15 - 10) |
 | [03](03-portes-de-qualite.md) | Les portes de qualité | 25 min | les capteurs qui parlent le langage de l'IA, puis **EX-A** (40 min) : équiper le dépôt nu, l'atelier intégrateur de la journée |
 | [04](04-contexte-projet.md) | Ingénierie du contexte | 40 min | AGENTS.md et consorts : rendre le projet lisible |
 
