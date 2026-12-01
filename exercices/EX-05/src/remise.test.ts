@@ -1,4 +1,4 @@
-// src/remise.test.ts - le seul cas fourni au départ de l'exercice EX-C.
+// src/remise.test.ts - le seul cas fourni au départ de l'exercice EX-05.
 // Il passe avec Math.round comme avec Math.floor : c'est précisément le problème.
 // L'étape 1 de l'exercice ajoute le cas du panier à 19,99 €, qui les distingue.
 import { describe, expect, it } from 'vitest';

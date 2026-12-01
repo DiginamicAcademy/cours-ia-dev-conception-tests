@@ -46,7 +46,7 @@ La journée se termine par **un QCM**, puis par la présentation d'un module d'e
 >
 > **Avant la journée :** un [auto-questionnaire de positionnement](00-positionnement.md) (non noté, cinq minutes) sert à composer les binômes et à calibrer le rythme de la journée.
 
-L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-A** - **04** - **05** - **06** - **07** - **08** - **09**, puis le QCM.
+L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-03** - **04** - **05** - **06** - **07** - **08** - **09**, puis le QCM.
 
 ### D'abord - Construire un environnement où l'IA travaille bien
 
@@ -54,14 +54,14 @@ L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-A** - **04** -
 |---|---|---|---|
 | [01](01-modele-mental.md) | Modèle mental | 25 min | capacités/limites du LLM, fenêtre de contexte, hallucinations, « environnement > prompt » |
 | [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable ; en TD, [énoncé complet](exercices/TD-02/README.md) en quatre étapes (15 - 10 - 15 - 10) |
-| [03](03-portes-de-qualite.md) | Les portes de qualité | 25 min | les capteurs qui parlent le langage de l'IA, puis **EX-A** (40 min) : équiper le dépôt nu, l'atelier intégrateur de la journée |
+| [03](03-portes-de-qualite.md) | Les portes de qualité | 25 min | les capteurs qui parlent le langage de l'IA, puis **EX-03** (40 min) : équiper le dépôt nu, l'atelier intégrateur de la journée |
 | [04](04-contexte-projet.md) | Ingénierie du contexte | 40 min | AGENTS.md et consorts : rendre le projet lisible |
 
 ### Ensuite - La boucle : CI, agents, prompt, réglementation
 
 | # | Chapitre | Repère | Ce qu'on y fait |
 |---|---|---|---|
-| [05](05-boucle-ci.md) | La CI qui autoboucle l'IA | 30 + 25 min | le log d'échec comme prompt suivant, les garde-fous ; puis on casse la boucle (EX-C) |
+| [05](05-boucle-ci.md) | La CI qui autoboucle l'IA | 30 + 25 min | le log d'échec comme prompt suivant, les garde-fous ; puis on casse la boucle (EX-05) |
 | [06](06-prompt-engineering-dev.md) | Prompt engineering pour le dev | 20 min | structure d'une demande, anti-patterns, prompt vs spec |
 | [07](07-agents-et-leur-laisse.md) | Agents IA et leur laisse | 15 min | modes, mode plan, modèle de menace (injection, MCP), déclarer l'usage |
 | [08](08-conception-tests-doc.md) | Conception, tests & documentation | 25 min | l'IA propose, l'humain ou un capteur dispose ; le test miroir |
@@ -92,10 +92,10 @@ Dans l'ordre où ils arrivent :
 |---|---|---|
 | [EX-01](exercices/EX-01/README.md) | Cinq productions d'IA à classer | l'œil qui repère une sortie fausse |
 | [TD-02](exercices/TD-02/README.md) | La spec du comptoir en Gherkin | une phrase floue devenue contrat |
-| [EX-03](exercices/EX-03/README.md) | Un échec rendu comestible | un capteur qui dit la règle et les montants |
-| [EX-A](exercices/EX-A/README.md) | Équiper le dépôt nu | le panneau de capteurs, monté à la main |
-| [EX-B](exercices/EX-B/README.md) | L'`AGENTS.md` du comptoir | vos règles données à l'agent |
-| [EX-C](exercices/EX-C/README.md) | Casser la boucle | ce que la CI attrape, et ce qu'elle ne voit pas |
+| [EX-02](exercices/EX-02/README.md) | Un échec rendu comestible | un capteur qui dit la règle et les montants |
+| [EX-03](exercices/EX-03/README.md) | Équiper le dépôt nu | le panneau de capteurs, monté à la main |
+| [EX-04](exercices/EX-04/README.md) | L'`AGENTS.md` du comptoir | vos règles données à l'agent |
+| [EX-05](exercices/EX-05/README.md) | Casser la boucle | ce que la CI attrape, et ce qu'elle ne voit pas |
 
 Et deux exercices restés hors salle, non notés : [EX-06](exercices/EX-06/README.md) et [EX-08](exercices/EX-08/README.md).
 

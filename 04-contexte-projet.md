@@ -2,7 +2,7 @@
 
 # Chapitre 04 — Ingénierie du contexte : rendre le projet lisible par l'IA
 
-> **En salle le 2 décembre : 40 min** — cours 15, puis EX-B 25 : l'`AGENTS.md` est écrit puis testé en session fraîche.
+> **En salle le 2 décembre : 40 min** — cours 15, puis EX-04 25 : l'`AGENTS.md` est écrit puis testé en session fraîche.
 
 > **Dans ce chapitre**, vous apprendrez à :
 > - Écrire un fichier d'instructions `AGENTS.md` d'une page, en cinq rubriques ;
@@ -123,7 +123,7 @@ $ gitleaks detect
 ● no leaks found in the current directory        # un AGENTS.md ne contient jamais de clé
 ```
 
-**Comment on teste un `AGENTS.md` ?** Pas en le relisant — en ouvrant une session fraîche et en donnant une vraie tâche. C'est la démo 4.6, et c'est l'exercice EX-B.
+**Comment on teste un `AGENTS.md` ?** Pas en le relisant — en ouvrant une session fraîche et en donnant une vraie tâche. C'est la démo 4.6, et c'est l'exercice EX-04.
 
 ## 4.3 Progressive disclosure : le fichier est une carte, pas le territoire
 
@@ -239,11 +239,11 @@ Et c'est pour ça qu'un `AGENTS.md` d'une page est la seule exception à la règ
 
 ---
 
-### EX-B — L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
+### EX-04 — L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
 
 > En salle le 2 décembre, ce bloc tient 25 min. Les minutes d'étapes ci-dessous sont des repères à chronométrer, pas des mesures.
 
-Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas encore vos règles. Vous allez écrire son `AGENTS.md`, puis **le faire valider par une machine qui ne sait rien**.
+Votre dépôt est équipé depuis EX-03 (les portes tournent). Il ne connaît pas encore vos règles. Vous allez écrire son `AGENTS.md`, puis **le faire valider par une machine qui ne sait rien**.
 
 **1. Rédigez le fichier (15 min).** Les cinq rubriques de 4.2, une page maximum. Vous pouvez vous inspirer de l'exemple de 4.2, mais pas le recopier : il doit décrire *votre* dépôt, celui que vous avez équipé.
 
@@ -267,7 +267,7 @@ Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas
 
 **Débrief (5 min, collectif) :** quelles lignes ont sauvé la session, lesquelles n'ont rien changé, et lesquelles on coupe.
 
-> 📍 **Le Comptoir après EX-B.** Il sait lire ses propres règles : l'`AGENTS.md` tient sur une page, et une session d'IA fraîche y obéit sans aide. Les portes et le contrat sont en place ; il reste à voir s'ils tiennent sous la pression d'une vraie boucle. Prochaine brique : **EX-C** (chapitre 05), la CI qui mord.
+> 📍 **Le Comptoir après EX-04.** Il sait lire ses propres règles : l'`AGENTS.md` tient sur une page, et une session d'IA fraîche y obéit sans aide. Les portes et le contrat sont en place ; il reste à voir s'ils tiennent sous la pression d'une vraie boucle. Prochaine brique : **EX-05** (chapitre 05), la CI qui mord.
 
 <details>
 <summary>Voir la correction</summary>
@@ -291,7 +291,7 @@ Les dérapages classiques, et la ligne qui les ferme :
 
 ---
 
-**Cross-refs.** Le chapitre 01 (l'établi, la fenêtre de contexte) ; le chapitre 03 (les portes que le fichier donne à lancer — sans elles, le fichier est une affiche) ; le chapitre 05 (la boucle, dont l'itération d'EX-B est le même geste) ; le chapitre 07 (la laisse, seule vraie protection contre la lecture d'un fichier ignoré par git) ; le chapitre 09 (RGPD, dès qu'une donnée personnelle approche une session). Le fichier que vous écrivez à EX-B est celui qui servira au module d'extension TP-01.
+**Cross-refs.** Le chapitre 01 (l'établi, la fenêtre de contexte) ; le chapitre 03 (les portes que le fichier donne à lancer — sans elles, le fichier est une affiche) ; le chapitre 05 (la boucle, dont l'itération d'EX-04 est le même geste) ; le chapitre 07 (la laisse, seule vraie protection contre la lecture d'un fichier ignoré par git) ; le chapitre 09 (RGPD, dès qu'une donnée personnelle approche une session). Le fichier que vous écrivez à EX-04 est celui qui servira au module d'extension TP-01.
 
 ---
 

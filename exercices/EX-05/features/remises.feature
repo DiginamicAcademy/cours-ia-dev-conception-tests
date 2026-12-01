@@ -1,4 +1,4 @@
-# features/remises.feature - le contrat de la remise, fourni pour l'exercice EX-C.
+# features/remises.feature - le contrat de la remise, fourni pour l'exercice EX-05.
 # Il sert de référence au test Vitest (src/remise.test.ts) et aux exemples de prompt
 # du chapitre 06, qui citent ces deux montants. Il n'est volontairement pas câblé en
 # step definitions dans cet exercice : c'est le contrat lu par l'humain et par l'IA,

@@ -19,7 +19,7 @@ Un bon prompt ne rend pas l'IA plus intelligente : il la branche sur des fichier
 - Les demandes et extraits reproduits ci-dessous : ils suffisent pour écrire toutes les réponses sans projet exécutable.
 - Le [chapitre 06](../../06-prompt-engineering-dev.md), sections 6.1 et 6.2, pour revoir les cinq zones et les quatre lignes d'une itération.
 - Le contrat réel [`exemples/comptoir-pret/features/retards.feature`](../../exemples/comptoir-pret/features/retards.feature), pour vérifier la règle f1 utilisée dans la deuxième manche.
-- Ton `AGENTS.md` écrit à [EX-B](../EX-B/), si tu as déjà fait cet exercice : la dernière manche peut proposer d'y ajouter une ligne.
+- Ton `AGENTS.md` écrit à [EX-04](../EX-04/), si tu as déjà fait cet exercice : la dernière manche peut proposer d'y ajouter une ligne.
 - Facultatif : ta copie de travail avec Node.js, npm et Vitest si elle contient déjà `src/domaine/remise.ts` et `src/remise.test.ts`, pour lancer réellement la troisième manche.
 
 Les chemins `features/remises.feature`, `src/domaine/remise.ts` et `src/remise.test.ts` cités dans les extraits appartiennent au scénario pédagogique du chapitre. Ils ne sont pas tous fournis dans `exemples/comptoir-pret` : ne déduis pas un résultat d'exécution si tu ne peux pas lancer le test.

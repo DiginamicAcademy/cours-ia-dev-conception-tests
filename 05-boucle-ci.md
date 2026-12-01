@@ -2,7 +2,7 @@
 
 # Chapitre 05 — La CI qui autoboucle l'IA
 
-> **En salle le 2 décembre** — la boucle tient la journée : cours 15 + démo guidée 15 (bug, rouge, log, vert), puis EX-C 25 ; le test miroir du chapitre 08 s'y loge 3 minutes.
+> **En salle le 2 décembre** — la boucle tient la journée : cours 15 + démo guidée 15 (bug, rouge, log, vert), puis EX-05 25 ; le test miroir du chapitre 08 s'y loge 3 minutes.
 
 > **Dans ce chapitre**, vous apprendrez à :
 > - Reconnaître le changement de métier de la CI : de porte pour un humain, elle devient le capteur de la boucle de correction ;
@@ -319,7 +319,7 @@ Deux remarques honnêtes, à ne pas garder pour soi pendant la démo :
 
 ---
 
-### EX-C — Casser la boucle pour de vrai (25 min, en binômes, débrief 5 min)
+### EX-05 — Casser la boucle pour de vrai (25 min, en binômes, débrief 5 min)
 
 Deux manipulations : la première doit vous rassurer, la seconde doit vous inquiéter. Vous jouez deux rôles, l'humain qui configure la boucle et l'agent qui la subit.
 
@@ -371,7 +371,7 @@ gh run watch
 - [ ] J'ai obtenu un **vert qui ne répond pas au besoin**, et je sais nommer ce que j'ai retiré de la spec pour y arriver.
 - [ ] Je peux citer deux garde-fous de mon dépôt qui jouent vraiment, et dire lequel ne joue pas dans le ②.
 
-> 📍 **Le Comptoir après EX-C.** Sa boucle mord pour de vrai : un faux pas d'arrondi est rattrapé par un test chiffré, en local puis en CI, et un vert truqué se voit. Reste à confier du travail à un agent sans lâcher la main. Prochaine brique : la laisse (chapitre 07) ; la conduite d'un agent en mode plan se joue hors salle, à l'étape E5 du TP-01.
+> 📍 **Le Comptoir après EX-05.** Sa boucle mord pour de vrai : un faux pas d'arrondi est rattrapé par un test chiffré, en local puis en CI, et un vert truqué se voit. Reste à confier du travail à un agent sans lâcher la main. Prochaine brique : la laisse (chapitre 07) ; la conduite d'un agent en mode plan se joue hors salle, à l'étape E5 du TP-01.
 
 <details>
 <summary>Voir la correction</summary>
@@ -449,7 +449,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 - C. GitHub refuse d'y combiner `actions/checkout` et une étape `run` tant que `main` est protégée.
 - D. Il tourne avec les secrets du dépôt sur le code d'un forkeur que personne n'a relu.
 
-**6. Dans EX-C, on remplace `Math.round` par `Math.floor` dans `src/domaine/remise.ts` : la suite de tests héritée reste verte. Pourquoi ?**
+**6. Dans EX-05, on remplace `Math.round` par `Math.floor` dans `src/domaine/remise.ts` : la suite de tests héritée reste verte. Pourquoi ?**
 
 - A. `Math.floor` et `Math.round` rendent toujours le même résultat sur des centimes entiers, même à 19,99 €.
 - B. Le test hérité porte sur 100,00 € : 2 000 centimes est un entier, les deux arrondis tombent d'accord.

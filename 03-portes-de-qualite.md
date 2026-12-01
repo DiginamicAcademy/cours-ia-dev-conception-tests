@@ -2,7 +2,7 @@
 
 # Chapitre 03 — Les portes de qualité : les capteurs de l'IA
 
-> **25 minutes en salle pour ce chapitre** : le panneau des capteurs, et **EX-03** (10 minutes) imbriquée dans ce même créneau.
+> **25 minutes en salle pour ce chapitre** : le panneau des capteurs, et **EX-02** (10 minutes) imbriquée dans ce même créneau.
 > La démo « la même tâche, deux dépôts » — l'avant/après du dépôt — ne se joue pas en direct : elle se montre en captures.
 
 > **Dans ce chapitre**, vous apprendrez à :
@@ -347,7 +347,7 @@ AssertionError: plafond f1 : 15,00 € — expected 18 to be 15
 
 Écrivez ce texte comme vous écririez une consigne à un junior : court, chiffré, sans ambiguïté. À partir du chapitre 05, **ce texte est le prompt de la prochaine itération.**
 
-### EX-03 — Rendez cet échec comestible (10 min)
+### EX-02 — Rendez cet échec comestible (10 min)
 
 Le test suivant est passé par toutes les CI du monde. Voilà ce qu'il produit :
 
@@ -473,7 +473,7 @@ Le détail qui fâche, sur le dépôt nu : l'agent n'a **pas** échoué. Il a *
 
 C'est la démonstration la plus rentable de la journée. Le gain ne s'achète pas dans la formulation du prompt : il s'achète dans les vingt minutes de réglage du dépôt. **Environnement > prompt.**
 
-### EX-A — Équiper le dépôt nu (45 min, binômes en sous-groupes)
+### EX-03 — Équiper le dépôt nu (45 min, binômes en sous-groupes)
 
 Vous recevez le dépôt « Comptoir de prêt » **livré nu** : service Node/TypeScript (Node 24), couche SQLite **fournie** (`db.ts`, `schema.sql`, connexion `:memory:`), les `.feature` du chapitre 02 dans `features/`. Aucun test, aucune config, aucun pipeline. Et **un secret planqué** quelque part.
 
@@ -506,7 +506,7 @@ Le but n'est pas d'écrire le métier : c'est de monter le panneau de capteurs 
 
 **Débrief (5 min, en reprise de pause) :** chaque sous-groupe donne *le* message d'échec dont il est le plus fier, et *le* muet qu'il n'a pas su corriger.
 
-> 📍 **Le Comptoir après EX-A.** Il est *équipé* : les portes parlent (Vitest, Cucumber, ESLint, Prettier, `tsc`), gitleaks a débusqué le secret planqué, husky et la CI à 4 jobs veillent au grain. Le métier, lui, n'est pas écrit — et c'est voulu. Prochaine brique : **EX-B** (chapitre 04), vos règles dans un `AGENTS.md`.
+> 📍 **Le Comptoir après EX-03.** Il est *équipé* : les portes parlent (Vitest, Cucumber, ESLint, Prettier, `tsc`), gitleaks a débusqué le secret planqué, husky et la CI à 4 jobs veillent au grain. Le métier, lui, n'est pas écrit — et c'est voulu. Prochaine brique : **EX-04** (chapitre 04), vos règles dans un `AGENTS.md`.
 
 <details>
 <summary>Voir la correction</summary>

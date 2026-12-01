@@ -156,7 +156,7 @@ Chaque question avait quatre réponses. Reprenez vos huit lignes : elles ne dise
 
 - **Tendance A, les bases.** Vous découvrez, ou presque. On commence par ce que l'IA fait bien et ce qu'elle invente (chapitre 01), puis vous écrivez la première spec (02).
 - **Tendance B, la méthode.** Vous bricolez sans cadre. Vous repartez avec un cadre : spec-first, portes de qualité, revue de ce que l'IA produit (02, 03, 04).
-- **Tendance C, la pratique.** Vous codez, vous testez, le terminal ne vous fait pas peur. Votre journée, c'est l'atelier EX-A et la boucle qui rend la CI parlante (05).
+- **Tendance C, la pratique.** Vous codez, vous testez, le terminal ne vous fait pas peur. Votre journée, c'est l'atelier EX-03 et la boucle qui rend la CI parlante (05).
 - **Tendance D, la rigueur.** C'est déjà votre quotidien. Vous venez chercher la laisse : agents sous contrôle (07), documentation et réglementation (08, 09).
 
 Un profil mélangé est le cas le plus courant, et c'est prévu : le binôme met justement un A avec un D.
@@ -635,7 +635,7 @@ Feature: Caution sur le prêt de matériel
 
 Confier la vérification à une commande, pas à votre œil
 
-Exercice : EX-03 (10 min), imbriqué dans le cours, correction projetée.
+Exercice : EX-02 (10 min), imbriqué dans le cours, correction projetée.
 
 ---
 <!-- _class: statement -->
@@ -726,9 +726,9 @@ test('frais', () => {
 ---
 <!-- _class: exercise -->
 
-## EX-03 - Rendez cet échec comestible (10 min)
+## EX-02 - Rendez cet échec comestible (10 min)
 
-Énoncé accompagné : `exercices/EX-03/`.
+Énoncé accompagné : `exercices/EX-02/`.
 
 ```text
 // src/frais.test.ts - tel que livré par l'IA
@@ -774,7 +774,7 @@ test('________________________________', () => {
 ---
 <!-- _class: correction -->
 
-## EX-03 - correction
+## EX-02 - correction
 
 La bonne sortie, c'est **B** : elle nomme la règle, donne l'attendu et le reçu. A ne dit même pas quelle règle a échoué ; C ne dit pas ce qui était attendu.
 
@@ -808,10 +808,10 @@ Sur le dépôt nu, l'agent n'a **pas** échoué : il a **terminé**. Le gain s'
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "EX-A - Équiper le dépôt nu" -->
+<!-- header: "EX-03 - Équiper le dépôt nu" -->
 <!-- _header: "" -->
 
-# EX-A - Équiper le dépôt nu (40 min)
+# EX-03 - Équiper le dépôt nu (40 min)
 
 Monter de vos mains le panneau du chapitre 03
 
@@ -833,7 +833,7 @@ Atelier intégrateur de la journée, en binômes, débrief à la reprise.
 
 ## Ce que vous recevez
 
-**Le dépôt nu est dans `exercices/EX-A/`** - et il ne contient que ce qui suit.
+**Le dépôt nu est dans `exercices/EX-03/`** - et il ne contient que ce qui suit.
 
 Le dépôt « Comptoir de prêt » **livré nu** :
 
@@ -947,7 +947,7 @@ Chaque sous-groupe donne *le* message d'échec dont il est le plus fier, et *le*
 - Ce qui a marché : le rouge qui nomme une règle, un attendu, un reçu - et les quatre pastilles de la CI.
 - Ce qui a cassé : les rouges muets, les hooks sautés, la clé qu'on croit avoir tuée en supprimant la ligne.
 - Le Comptoir est maintenant *équipé* : les portes parlent, gitleaks a débusqué le secret, husky et la CI à 4 jobs veillent. Le métier, lui, n'est pas écrit - et c'est voulu.
-- Prochaine brique : **EX-B** (chapitre 04), vos règles dans un `AGENTS.md`.
+- Prochaine brique : **EX-04** (chapitre 04), vos règles dans un `AGENTS.md`.
 
 ---
 
@@ -964,7 +964,7 @@ Chaque sous-groupe donne *le* message d'échec dont il est le plus fier, et *le*
 - Anatomie d'un `AGENTS.md` : cinq rubriques, pas six
 - Le test d'utilité d'une ligne
 
-Exercice : EX-B, l'`AGENTS.md` du comptoir écrit puis testé en session fraîche.
+Exercice : EX-04, l'`AGENTS.md` du comptoir écrit puis testé en session fraîche.
 
 ---
 <!-- _class: statement -->
@@ -1076,11 +1076,11 @@ Dix lignes, une session fraîche, un établi propre - infiniment moins cher que 
 ---
 <!-- _class: exercise -->
 
-## EX-B - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
+## EX-04 - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
 
-Énoncé accompagné : `exercices/EX-B/`.
+Énoncé accompagné : `exercices/EX-04/`.
 
-Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas encore vos règles.
+Votre dépôt est équipé depuis EX-03 (les portes tournent). Il ne connaît pas encore vos règles.
 
 Étape 1 - Rédigez le fichier :
 
@@ -1092,7 +1092,7 @@ Ensuite seulement : le fichier écrit sera **testé par une machine qui ne sait
 ---
 <!-- _class: exercise -->
 
-## EX-B étape 2 - Validez en conditions réelles
+## EX-04 étape 2 - Validez en conditions réelles
 
 Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation reprenant le cours, aucun historique. Vous ne collez **que** la tâche, pas d'explication.
 
@@ -1106,7 +1106,7 @@ Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation repre
 ---
 <!-- _class: exercise -->
 
-## EX-B étape 3 - Itérez, puis rejouez
+## EX-04 étape 3 - Itérez, puis rejouez
 
 - Corrigez le fichier : une ligne de plus, une ligne coupée, une ligne reformulée en interdit.
 - **Rejouez la même tâche dans une autre session fraîche.** Le fichier qui a fait la différence entre les deux sessions, c'est celui que vous cherchiez.
@@ -1152,7 +1152,7 @@ Le point le plus discriminant : un agent qui énumère ce qui échoue encore a 
 ## VIII. La vraie leçon : un fichier écrit du premier coup ne marche pas
 
 - On ne peut pas prévoir ce qu'un agent va rater ; on peut seulement le constater, écrire la ligne, et revérifier.
-- C'est exactement le geste de la boucle du chapitre 05, appliqué au contexte au lieu du code - voilà pourquoi EX-B fait ouvrir **deux** sessions, pas une.
+- C'est exactement le geste de la boucle du chapitre 05, appliqué au contexte au lieu du code - voilà pourquoi EX-04 fait ouvrir **deux** sessions, pas une.
 
 Débrief collectif : quelles lignes ont sauvé la session ? lesquelles n'ont rien changé ? lesquelles on coupe ?
 
@@ -1164,14 +1164,14 @@ Débrief collectif : quelles lignes ont sauvé la session ? lesquelles n'ont r
 
 # 05 - La CI qui autoboucle l'IA
 
-Puis EX-C, 25 min pour casser la boucle
+Puis EX-05, 25 min pour casser la boucle
 
 - La CI change de métier
 - Séparer, structurer, artifacter
 - La boucle en cinq cases, et la règle d'or : on n'affaiblit pas un test
 - Trois démos menées, la quatrième en bonus
 
-Exercice : EX-C (25 min), casser la boucle, débrief inclus.
+Exercice : EX-05 (25 min), casser la boucle, débrief inclus.
 
 ---
 <!-- _class: statement -->
@@ -1351,9 +1351,9 @@ Ce qu'il faut en retenir - le chapitre 08 y consacre un bloc :
 ---
 <!-- _class: exercise -->
 
-## EX-C - ① le bug vicieux (10 min, en binômes)
+## EX-05 - ① le bug vicieux (10 min, en binômes)
 
-Énoncé accompagné : `exercices/EX-C/`.
+Énoncé accompagné : `exercices/EX-05/`.
 
 `src/domaine/remise.ts` renvoie le MONTANT de la remise en centimes :
 `Math.round(prix * taux)`. Remplacez-le par `Math.floor`.
@@ -1374,7 +1374,7 @@ npx vitest run && git push && gh run watch
 ---
 <!-- _class: exercise -->
 
-## EX-C - ② l'exigence réellement ambiguë (12 min)
+## EX-05 - ② l'exigence réellement ambiguë (12 min)
 
 Dans `features/retards.feature` (ch. 02), enlevez ce qui la rendait précise :
 
@@ -1396,7 +1396,7 @@ git push && gh run watch
 ---
 <!-- _class: exercise -->
 
-## EX-C - ③ le débrief (5 min, collectif)
+## EX-05 - ③ le débrief (5 min, collectif)
 
 - Qu'est-ce qui a attrapé le bug du ① ?
 - Qu'est-ce qui a attrapé l'ambiguïté du ② ?
@@ -1473,7 +1473,7 @@ Cinq questions auxquelles la machine n'a pas accès toute seule. Pas une liturgi
 ```text
 RÔLE        Développeur TypeScript sur le comptoir de prêt (Node 24, TypeScript strict).
 CONTEXTE    Convention projet : tous les montants sont des CENTIMES ENTIERS, jamais de flottant.
-            Contrat : features/remises.feature (EX-C), scénario « remise de 20 % sur 19,99 € ».
+            Contrat : features/remises.feature (EX-05), scénario « remise de 20 % sur 19,99 € ».
             Échec courant : FAIL attendu 400 · reçu 399 (src/remise.test.ts).
 TÂCHE       Corriger remiseEnCents() pour passer ce scénario, sans changer sa signature.
 CONTRAINTES Aucune dépendance nouvelle. Ne modifier que src/domaine/remise.ts.

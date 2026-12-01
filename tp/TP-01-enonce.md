@@ -14,9 +14,9 @@ Ce dépôt, vous l'avez déjà monté brique par brique au fil de la journée :
 
 | Exercice | Chapitre | La brique posée sur le Comptoir |
 |---|---|---|
-| **EX-A** | 03 | Les portes : Vitest, Cucumber, ESLint, Prettier, `tsc`, gitleaks, husky, CI à 4 jobs |
-| **EX-B** | 04 | L'`AGENTS.md` — une page que l'IA lit et respecte |
-| **EX-C** | 05 | La boucle qui mord : un bug d'arrondi rattrapé par un test chiffré |
+| **EX-03** | 03 | Les portes : Vitest, Cucumber, ESLint, Prettier, `tsc`, gitleaks, husky, CI à 4 jobs |
+| **EX-04** | 04 | L'`AGENTS.md` — une page que l'IA lit et respecte |
+| **EX-05** | 05 | La boucle qui mord : un bug d'arrondi rattrapé par un test chiffré |
 | **EX-D** | 07 | La conduite d'un agent en mode plan, jusqu'au vert sur la f1 |
 
 Le TP-01 n'est **pas** une reprise de ces exercices guidés. C'est le **même** Comptoir de prêt, mais **en autonomie**, de bout en bout, sur **votre** dépôt : vous repartez du Comptoir — le dépôt nu si vous n'avez pas fait les exercices, le vôtre déjà équipé sinon — et vous menez f1, f2 et f3 jusqu'au livrable, sans filet. Ce que les exercices vous ont fait faire un geste à la fois, le TP vous demande de l'enchaîner seul — c'est là que le cours devient votre façon de travailler.
@@ -57,7 +57,7 @@ Vous clonez le dépôt de départ fourni par le formateur. À l'ouverture, il re
 comptoir/
 ├─ package.json          # nu : pas de script "test", pas de lint, pas de couverture
 ├─ tsconfig.json         # TypeScript strict
-├─ .gitignore            # sans .env — l'ajouter fait partie de la leçon EX-A
+├─ .gitignore            # sans .env — l'ajouter fait partie de la leçon EX-03
 ├─ src/
 │  ├─ index.ts           # le service, démarre et affiche l'état du comptoir
 │  ├─ domaine/monnaie.ts # eurosVersCents() — correcte en apparence
@@ -71,19 +71,19 @@ comptoir/
 └─ .env                  # un secret planqué — une porte doit le choper
 ```
 
-Il n'y a **ni `features/`, ni tests, ni lint, ni CI** : c'est voulu. Vous allez équiper, spec-ifier, puis conduire. Le contrat f1, lui, est déjà là : sans lui, l'EX-A ne pourrait pas produire le rouge qu'on vous demande d'observer. Les binômes qui ont fait EX-A à EX-C en salle partent de **leur** dépôt déjà équipé ; les autres repartent de cette archive et reprennent E2 à E5 chez eux, hors salle.
+Il n'y a **ni `features/`, ni tests, ni lint, ni CI** : c'est voulu. Vous allez équiper, spec-ifier, puis conduire. Le contrat f1, lui, est déjà là : sans lui, l'EX-03 ne pourrait pas produire le rouge qu'on vous demande d'observer. Les binômes qui ont fait EX-03 à EX-05 en salle partent de **leur** dépôt déjà équipé ; les autres repartent de cette archive et reprennent E2 à E5 chez eux, hors salle.
 
 ## Le ruban E0 → E6
 
-Vous avancez sur ce ruban. Trois étapes (E2, E3, E4) ont été **vécues en direct** pendant la journée (les exercices EX-A à EX-C) ; E5 se joue ici, hors salle : vous les reprenez ou les complétez. Trois autres (E0, E1, E6) sont **propres au module**.
+Vous avancez sur ce ruban. Trois étapes (E2, E3, E4) ont été **vécues en direct** pendant la journée (les exercices EX-03 à EX-05) ; E5 se joue ici, hors salle : vous les reprenez ou les complétez. Trois autres (E0, E1, E6) sont **propres au module**.
 
 | Étape | Ce que vous produisez | Statut |
 |---|---|---|
 | **E0** | Un **MCD** (Mermaid `erDiagram`) et une **maquette** générés par l'IA, **comparés à votre conception manuelle** ; vous listez les incohérences que l'IA a laissées passer. | module |
 | **E1** | La **spec Gherkin complète** : 3 features (f1, f2, f3), au moins un `Scenario Outline` chiffré, au moins un scénario négatif, et le **cas limite week-end × semaine** de f1. | module (amorcée par le TD-02) |
-| **E2** | **Équiper le dépôt** : Vitest + `@cucumber/cucumber`, ESLint + Prettier, `tsc --noEmit` strict, gitleaks, CI. | fait en direct (EX-A) |
-| **E3** | Un **`AGENTS.md`** validé en conditions réelles : session IA fraîche, zéro connaissance du projet, tâche réelle, réussite sans aide humaine. | fait en direct (EX-B) |
-| **E4** | **La boucle CI** : réparer un bug injecté et trancher une spec ambiguë, en boucle jusqu'au vert — ou jusqu'à votre borne. | fait en direct (EX-C) |
+| **E2** | **Équiper le dépôt** : Vitest + `@cucumber/cucumber`, ESLint + Prettier, `tsc --noEmit` strict, gitleaks, CI. | fait en direct (EX-03) |
+| **E3** | Un **`AGENTS.md`** validé en conditions réelles : session IA fraîche, zéro connaissance du projet, tâche réelle, réussite sans aide humaine. | fait en direct (EX-04) |
+| **E4** | **La boucle CI** : réparer un bug injecté et trancher une spec ambiguë, en boucle jusqu'au vert — ou jusqu'à votre borne. | fait en direct (EX-05) |
 | **E5** | Générer `schema.sql` **depuis votre MCD corrigé**, puis implémenter **f1 en mode plan** (l'agent propose, vous validez, vous ne touchez pas au clavier). | se joue ici, hors salle, sur le MCD de référence (la conduite en mode plan du chapitre 07) |
 | **E6** | **Le livrable** : implémenter **f2 et f3** par boucle jusqu'au vert CI, générer la documentation **puis la vérifier ligne à ligne**, et rédiger le **rapport d'usage**. | module — **rendu à J+15** |
 

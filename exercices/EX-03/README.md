@@ -1,92 +1,84 @@
-# EX-03 - Rendez cet échec comestible
+# EX-03 - Équiper le dépôt nu (40 min, en binômes)
 
-**Chapitre 03 - Les portes de qualité : les capteurs de l'IA**  
-**Durée : 10 min.**
+Chapitre 03, atelier intégrateur de la journée.
 
-## Pourquoi cet exercice
+## Pourquoi cet atelier
 
-Dans une boucle de correction, le message d'échec devient la prochaine consigne donnée à l'IA. Un booléen et un « expected false to be true » signalent un rouge, mais ne disent ni la règle cassée ni l'écart à réparer : tu vas transformer ce rouge muet en diagnostic exploitable.
+Le chapitre 03 a dit ce qu'est une porte de qualité : un capteur exécutable, plus un message d'échec lisible. Ici, on la monte **de ses mains**, une fois, pour savoir ce qu'elle coûte et ce qu'elle rapporte. Le dépôt est livré sans aucun outillage : c'est vous qui décidez ce qui vérifie quoi, et c'est vous qui le branchez.
+
+Le métier n'est pas le sujet. Il est volontairement non écrit, pour que les scénarios soient rouges : votre travail, c'est de rendre ce rouge **lisible** et **opposable**, pas de faire du code métier.
 
 ## Ce que tu sauras faire à la fin
 
-- Repérer les trois informations d'un échec utile : la règle, la valeur attendue et la valeur reçue.
-- Réécrire le nom d'un test pour qu'il porte le cas métier vérifié.
-- Remplacer une assertion de confort par une assertion sur une valeur métier.
-- Vérifier qu'un test sait rougir quand on casse volontairement la règle qu'il protège.
+- Installer et brancher Vitest pour un comportement chiffré, et Cucumber pour un contrat métier.
+- Faire tourner le trio de lecture : ESLint, Prettier, `tsc --noEmit` en mode strict.
+- Trouver un secret avec gitleaks, et dire quoi faire quand on en trouve un.
+- Poser une boucle locale (husky + lint-staged) et un pipeline CI en quatre jobs dont les noms disent ce qui a cassé.
+- Expliquer pourquoi un hook local se contourne, et pourquoi la CI ne se contourne pas.
 
 ## Ce qu'il te faut
 
-- Le test et sa sortie reproduits ci-dessous, ainsi que le contrat f1 rappelé dans l'énoncé. Ils suffisent pour répondre sans exécuter de code.
-- Le [chapitre 03](../../03-portes-de-qualite.md), section 3.4, pour revoir la forme d'un message qui nourrit la boucle.
-- Le contrat exécutable [`exemples/comptoir-pret/features/retards.feature`](../../exemples/comptoir-pret/features/retards.feature), pour vérifier les montants du contrat f1.
-- Facultatif : ta copie de travail du comptoir avec Node.js, npm et Vitest si elle contient déjà `calculerFrais`, pour rejouer le test et le sabotage.
+- Node ≥ 24 : `node --version`. Sous Node 20, la couche SQLite fournie ne démarre pas.
+- opencode 1.19.5 : `opencode --version`, la version que le cours installe.
+- Un binôme : les deux moitiés de l'atelier se partagent, la lecture se fait à deux.
 
-Le chemin `src/frais.test.ts` et la fonction `calculerFrais` sont des extraits pédagogiques du chapitre : ils ne sont pas fournis tels quels dans `exemples/comptoir-pret`. Ne conclus pas que ton dépôt est incomplet si tu ne les y trouves pas.
+## Ce que tu reçois
 
-## Ce que tu fais, étape par étape
+Un service Node / TypeScript, et **rien d'autre** : pas de tests, pas de `tsconfig.json`, pas de pipeline, pas de dépendance installée.
 
-### 1. Lis le test livré et ce qu'il raconte
+| Chemin | Ce que c'est |
+|---|---|
+| `features/` | les deux contrats du chapitre 02, en clair |
+| `step_definitions/comptoir.ts` | la traduction des phrases en appels de code |
+| `src/domaine/penalite.ts` | le calcul métier, **non écrit** : c'est pour ça que tout est rouge |
+| `src/db.ts` et `src/schema.sql` | la couche SQLite fournie, en mémoire - on n'y touche pas |
+| `src/config.ts` | les paramètres, avec **une clé fictive plantée** pour l'atelier A2 |
+| `cucumber.mjs` | la seule configuration fournie : le chargement TypeScript des scénarios |
+| `package.json` | seulement ce qui lit les scénarios (cucumber, tsx) : le reste est à toi |
 
-```ts
-// src/frais.test.ts - tel que livré par l'IA
-test('frais', () => {
-  const f = calculerFrais({ type: 'velo', joursOuvres: 12 });
-  expect(f.ok).toBe(true);
-});
-```
+## A1 - Les capteurs qui parlent (20 min)
 
-```bash
-$ npx vitest run
- FAIL  src/frais.test.ts > frais
-AssertionError: expected false to be true
-```
+Le but : que chaque forme de sortie ait un capteur, et que chaque capteur dise quelque chose d'exploitable.
 
-Rappel du contrat f1 : **1,50 € par jour ouvré de retard, plafond 15 € par prêt.** `calculerFrais` renvoie un objet contenant notamment `penalite`, le montant dû en euros, et `ok`.
+1. **Vitest.** Installe `vitest` et `@vitest/coverage-v8`, ajoute un script `test`, puis écris **un** test chiffré sur la pénalité (contrat f1 : 1,50 € par jour ouvré, plafond 15 €). Vérifie : `npx vitest run`. *Pourquoi :* c'est le capteur du comportement chiffré - un montant, pas une impression.
+2. **Cucumber.** Installe `@cucumber/cucumber@^12.9.0` et `tsx`. La configuration de chargement est fournie. Vérifie : `npm run bdd`. *Pourquoi :* c'est le capteur du contrat, celui qui parle la langue du client. *Pourquoi la version épinglée :* cucumber 13 exige Node 22 ou plus ; la 12.9 accepte `20 || 22 || >=24`, donc elle tourne partout, y compris sur un poste pas encore à jour.
+3. **Le trio de lecture.** ESLint, Prettier, `tsc --noEmit` avec `strict`, `noUncheckedIndexedAccess` et `exactOptionalPropertyTypes`. Vérifie : `npx eslint .`, `npx prettier --check .`, `npx tsc --noEmit`. *Pourquoi :* c'est le capteur des formes - il attrape ce qui compile mal avant que ça ne devienne un bug.
+   Ajoute enfin un script `check` qui enchaîne les portes : `"check": "npm test && npm run bdd && npx tsc --noEmit && npx eslint . --max-warnings 0"`.
+   *Pourquoi :* c'est la commande unique que l'agent et la CI lanceront, et celle que ton `AGENTS.md` déclarera à l'exercice EX-04.
 
-Avant de réécrire quoi que ce soit, repère ce que tu ne peux pas apprendre de cette sortie : elle dit que quelque chose est faux, mais elle ne nomme ni le contrat ni le montant en cause.
+> **Contrôle A1**
+>
+> - Les scénarios du TD tournent **rouges** : c'est le point de contrôle, pas un problème.
+> - Ce rouge doit être **exploitable** : attendu, reçu, règle. Un rouge muet signifie que l'étape n'est pas finie.
 
-### 2. Choisis la sortie qui permet de repartir sans question
+## A2 - La porte qui ne se saute pas (20 min)
 
-Trois façons de raconter le même échec :
+Le but : que ces capteurs ne dépendent plus de la bonne volonté de celui qui commit.
 
-- **A.** `FAIL frais - expected false to be true`
-- **B.** `FAIL f1 · 12 jours ouvrés → pénalité plafonnée à 15,00 € - attendu 15.00, reçu 18.00`
-- **C.** `FAIL f1 - reçu 18.00`
+4. **gitleaks.** Ce n'est pas un paquet npm, c'est un binaire à part : installe-le une fois (`winget install Gitleaks.Gitleaks` sous Windows, `brew install gitleaks` sous macOS), puis lance `gitleaks detect`. La clé trouvée est fictive : dis **quel fichier, quelle ligne**, et ce qu'on fait d'une clé trouvée dans un dépôt. *Pourquoi :* c'est la seule porte de l'irréparable - un test se corrige, un secret publié ne se dépublie pas.
+5. **La boucle locale.** Installe `husky` et `lint-staged`, crée le hook `pre-commit` qui lance `lint-staged`. *Pourquoi :* rattraper au plus tôt, avant même que le commit n'existe.
+6. **Le pipeline.** Crée `.github/workflows/ci.yml` avec **quatre jobs séparés** : `tests`, `lint-types`, `audit`, `secrets`, aux noms explicites. *Pourquoi :* sur un job rouge, on doit voir quelle famille a cassé sans ouvrir le log.
 
-Laquelle permet à un agent de repartir sans te poser une seule question ? Écris en une phrase ce qu'elle contient et ce qui manque aux deux autres.
+> **Contrôle A2**
+>
+> - La CI passe, **sauf** les scénarios non implémentés, listés comme « dette » dans le job.
+> - Sur un job rouge, tu sais dire en un coup d'œil quelle famille a cassé.
 
-Le raisonnement à mener est simple : pour corriger, il faut savoir **quelle règle** appliquer, **quel résultat** viser et **quel écart** combler. Une information qui ne fait pas avancer l'une de ces trois questions reste du bruit.
+Retiens la différence : un hook local se contourne avec `git commit --no-verify`. **husky est une politesse, la CI est une loi.**
 
-### 3. Réécris le test en ne remplissant que trois trous
+## Interdits
 
-Garde exactement la même entrée que dans le test livré. Ne change rien d'autre et n'introduis aucun chiffre absent de l'énoncé.
+- Ne pas réécrire la plomberie SQLite fournie (`src/db.ts`, `src/schema.sql`).
+- Ne modifier **aucun** `.feature` : le contrat ne se négocie pas par celui qui code.
 
-```ts
-test('________________________________', () => {
-  const { penalite } = calculerFrais({ type: 'velo', joursOuvres: 12 });
-  expect(penalite).toBe(______);
-});
-```
+## Avant de rendre, cochez
 
-Les trois trous sont le nom complet du test, le montant attendu et, mentalement, la règle qui justifie ce montant. Le nom doit porter la règle et le cas : c'est lui qui apparaîtra dans le `FAIL`.
-
-Réponds ensuite sans code : **pourquoi lit-on `penalite` plutôt que `ok` ?** Pense à ce qu'un booléen peut raconter, et à ce qu'un montant permet de comparer.
-
-### 4. Si tu peux exécuter, prouve que le test n'est pas décoratif
-
-Dans une copie de travail déjà équipée, lance `npx vitest run`. Retire ensuite temporairement le plafond dans `calculerFrais`, relance le même test, puis restaure le code.
-
-Le test doit passer au rouge quand le plafond disparaît. Sinon, il ne protège pas la règle, même s'il était vert avant le sabotage. Note la sortie réelle et remets ton dépôt dans son état initial.
-
-## Avant de rendre
-
-- [ ] J'ai choisi une sortie et expliqué ce qu'elle contient de plus que les deux autres.
-- [ ] Le nom de mon test porte la règle et le cas, pas seulement « frais ».
-- [ ] La sortie contient à la fois le montant attendu et le montant reçu.
-- [ ] Un collègue qui n'a pas lu le code peut dire ce qui est cassé.
-- [ ] Je sais expliquer pourquoi l'assertion porte sur `penalite` plutôt que sur `ok`.
-- [ ] Si je casse `calculerFrais`, par exemple en retirant le plafond, ce test vire au rouge.
+- [ ] A1 : `npm run bdd` affiche au moins un rouge avec attendu / reçu.
+- [ ] A1 : `npx tsc --noEmit` et `npx eslint .` sortent propres, ou avec une liste que je sais expliquer.
+- [ ] A2 : je sais dire où était le secret, et pourquoi gitleaks l'a vu même si le code ne s'en sert plus.
+- [ ] A2 : je peux nommer les quatre jobs et dire ce que chacun attrape.
+- [ ] Aucun `.feature` n'a été modifié par mon binôme ni par moi.
 
 ## Ce que tu en retires
 
-Un bon échec est déjà une consigne de correction : règle, attendu, reçu. Et un test n'est un capteur que s'il peut redevenir rouge quand la règle qu'il protège est cassée.
+Un dépôt qui se vérifie tout seul, et la certitude de savoir le remonter : tu as installé chaque capteur à la main, donc tu sais ce qu'il coûte, ce qu'il attrape, et ce qu'il ne voit pas. C'est le même panneau que tu monteras sur le TP - et c'est lui qui permettra, au chapitre 05, de laisser une IA coder en boucle sans relire chaque ligne.

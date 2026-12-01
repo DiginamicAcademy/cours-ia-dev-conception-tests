@@ -2,7 +2,7 @@
   "name": "comptoir-pret-atelier",
   "private": true,
   "type": "module",
-  "description": "EX-A : le comptoir livré nu. Le but n'est pas d'écrire le métier, c'est de monter le panneau de capteurs autour.",
+  "description": "EX-03 : le comptoir livré nu. Le but n'est pas d'écrire le métier, c'est de monter le panneau de capteurs autour.",
   "scripts": {
     "bdd": "node --import tsx node_modules/@cucumber/cucumber/bin/cucumber.js"
   },

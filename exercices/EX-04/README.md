@@ -1,4 +1,4 @@
-# EX-B - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai
+# EX-04 - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai
 
 **Chapitre 04 - Ingénierie du contexte : rendre le projet lisible par l'IA**  
 **Durée : 25 min, en binômes, puis 5 min de débrief.**
@@ -16,8 +16,8 @@ Un `AGENTS.md` n'est utile que s'il change réellement le comportement d'un agen
 
 ## Ce qu'il te faut
 
-- Ta propre copie de travail du comptoir équipé à partir d'[`exercices/EX-A`](../EX-A/), avec ses portes de qualité. Travaille dans cette copie, pas dans le dossier de cet énoncé.
-- Les fichiers réels du dépôt pour inventorier ce que l'agent doit respecter : `exercices/EX-A/package.json`, `exercices/EX-A/features/retards.feature`, `exercices/EX-A/src/penalite.ts` et `exercices/EX-A/step_definitions/comptoir.ts`.
+- Ta propre copie de travail du comptoir équipé à partir d'[`exercices/EX-03`](../EX-03/), avec ses portes de qualité. Travaille dans cette copie, pas dans le dossier de cet énoncé.
+- Les fichiers réels du dépôt pour inventorier ce que l'agent doit respecter : `exercices/EX-03/package.json`, `exercices/EX-03/features/retards.feature`, `exercices/EX-03/src/penalite.ts` et `exercices/EX-03/step_definitions/comptoir.ts`.
 - Le [chapitre 04](../../04-contexte-projet.md), sections 4.2 et 4.6 : l'exemple sert de repère, pas de texte à recopier.
 - Node.js, npm et git pour vérifier ce que l'agent a réellement laissé. `gitleaks detect` complète le contrôle des secrets si cette porte est installée dans ta copie.
 - Un outil d'IA capable d'ouvrir deux sessions réellement fraîches sur le même dépôt, sans reprendre l'historique du cours.
