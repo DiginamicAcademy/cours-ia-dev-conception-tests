@@ -2,7 +2,7 @@
 
 # Chapitre 02 — Spec-first : Gherkin comme interface avec l'IA
 
-> **Le TD du chapitre** - quatre étapes, 50 minutes en salle : [énoncé complet](td/TD-02-spec-gherkin.md). Le fichier porte les consignes, la projection porte la correction.
+> **Le TD du chapitre** - quatre étapes, 50 minutes en salle : [énoncé complet](exercices/TD-02/README.md). Le fichier porte les consignes, la projection porte la correction.
 
 > **Dans ce chapitre**, vous apprendrez à :
 >

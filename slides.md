@@ -280,6 +280,8 @@ Cinq productions signées « IA », projetées juste après. Pour chacune :
 <!-- _class: exercise -->
 
 ## EX-01 - Les cinq productions (1/2)
+
+Énoncé accompagné : `exercices/EX-01/`.
 **①**
 ```bash
 npm install chalk-colors   # « pour colorer la sortie du CLI », proposé par l'IA
@@ -395,7 +397,7 @@ Les mains d'abord, le vocabulaire ensuite.
 
 ## III. Étape 1 - Découverte : le client a parlé (15 min, en binômes, sans le cours)
 
-**Le TD est dans le fichier td/TD-02-spec-gherkin.md**, à l'étape 1 : quinze minutes, en binômes, sans ouvrir le chapitre. La correction commence à la diapositive suivante.
+**Le TD est dans le dossier exercices/TD-02/**, à l'étape 1 : quinze minutes, en binômes, sans ouvrir le chapitre. La correction commence à la diapositive suivante.
 
 ---
 <!-- _class: correction -->
@@ -567,7 +569,7 @@ La spec n'est pas un document qu'on rédige pour la forme : c'est le frein de l
 
 ## Étape 4 - Application (10 min, individuel)
 
-**Le TD est dans le fichier td/TD-02-spec-gherkin.md**, à l'étape 4 : dix minutes, seul. Le contrat f2 et la liste des trois scénarios à écrire y sont, et on corrige ici juste après.
+**Le TD est dans le dossier exercices/TD-02/**, à l'étape 4 : dix minutes, seul. Le contrat f2 et la liste des trois scénarios à écrire y sont, et on corrige ici juste après.
 
 ---
 <!-- _class: correction -->
@@ -676,7 +678,7 @@ Un excellent prompt explique ce que vous voulez ; un bon capteur dit ce qui est
 | Prettier | le formatage, donc le bruit dans les diffs | `npx prettier --check .` | secondes |
 | Vitest | le comportement chiffré | `npx vitest run` | secondes |
 | `@cucumber/cucumber` | le contrat métier (f1, f2) | `npx cucumber-js` | secondes |
-| gitleaks | une clé qui s'apprête à partir dans le dépôt | `npx gitleaks detect` | secondes |
+| gitleaks | une clé qui s'apprête à partir dans le dépôt | `gitleaks detect` | secondes |
 | `npm audit` + Semgrep | dépendance vulnérable ; faille dans *votre* code | `npm audit` · `semgrep --config p/default` | minutes |
 
 ---
@@ -726,6 +728,8 @@ test('frais', () => {
 
 ## EX-03 - Rendez cet échec comestible (10 min)
 
+Énoncé accompagné : `exercices/EX-03/`.
+
 ```text
 // src/frais.test.ts - tel que livré par l'IA
 test('frais', () => {
@@ -766,7 +770,6 @@ test('________________________________', () => {
 
 - Même entrée que le test livré, rien d'autre ne change, aucun chiffre que l'énoncé ne contient.
 - Pourquoi lit-on `penalite` plutôt que `ok` ?
-- 🎯 Avant de rendre : je sais dire ce qui est cassé sans relire le code, et si je retire le plafond du calcul, ce test vire au rouge.
 
 ---
 <!-- _class: correction -->
@@ -830,6 +833,8 @@ Atelier intégrateur de la journée, en binômes, débrief à la reprise.
 
 ## Ce que vous recevez
 
+**Le dépôt nu est dans `exercices/EX-A/`** - et il ne contient que ce qui suit.
+
 Le dépôt « Comptoir de prêt » **livré nu** :
 
 - service Node / TypeScript, couche SQLite **fournie** : `db.ts`, `schema.sql`, connexion `:memory:` ;
@@ -848,7 +853,7 @@ npm install --save-dev @cucumber/cucumber tsx          # le contrat métier
 npm install --save-dev husky lint-staged               # la boucle locale
 npx husky init ; echo "npx lint-staged" > .husky/pre-commit
 npx prettier --check . ; npx eslint . ; npx tsc --noEmit   # le trio de lecture
-npx gitleaks detect                                    # la porte de l'irréparable
+gitleaks detect                                    # la porte de l'irréparable
 ```
 
 Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `tsconfig.json` (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
@@ -859,7 +864,7 @@ Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `
 ## A1 - Les capteurs qui parlent (20 min)
 
 1. Vitest : un script `test`, puis **un** test chiffré sur la pénalité (f1). Vérifiez : `npx vitest run`.
-2. Cucumber : la config de chargement TypeScript est fournie. Vérifiez : `npx cucumber-js`.
+2. Cucumber : la config de chargement TypeScript est fournie. Vérifiez : `npm test`.
 3. Le trio de lecture : ESLint, Prettier, `tsc --noEmit` en strict. Vérifiez : `npx eslint .`, `npx prettier --check .`, `npx tsc --noEmit`.
 
 > **Contrôle A1 :**
@@ -871,7 +876,7 @@ Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `
 
 ## A2 - La porte qui ne se saute pas (20 min)
 
-4. gitleaks : `npx gitleaks detect`. La clé trouvée est fictive. Dites **quel fichier, quelle ligne**, et ce qu'on fait d'une clé trouvée.
+4. gitleaks : `gitleaks detect`. La clé trouvée est fictive. Dites **quel fichier, quelle ligne**, et ce qu'on fait d'une clé trouvée. (binaire à part : `winget install Gitleaks.Gitleaks` sous Windows, `brew install gitleaks` sous macOS)
 5. Boucle locale : hook `pre-commit` qui passe par lint-staged.
 6. Pipeline GitHub Actions : **4 jobs séparés** - `tests`, `lint-types`, `audit`, `secrets` - aux noms explicites.
 
@@ -887,7 +892,7 @@ Un hook local se contourne avec `git commit --no-verify` : **husky est une poli
 
 **Interdits :** ne pas réécrire la plomberie SQLite fournie ; ne modifier **aucun** `.feature` - le contrat ne se négocie pas par celui qui code.
 
-- [ ] A1 : `npx cucumber-js` affiche au moins un rouge avec attendu / reçu.
+- [ ] A1 : `npm test` affiche au moins un rouge avec attendu / reçu.
 - [ ] A1 : `npx tsc --noEmit` et `npx eslint .` sortent propres, ou avec une liste que je sais expliquer.
 - [ ] A2 : je sais dire où était le secret, et pourquoi gitleaks l'a vu même si le code ne s'en sert plus.
 - [ ] A2 : je peux nommer les 4 jobs et dire ce que chacun attrape.
@@ -899,7 +904,7 @@ Un hook local se contourne avec `git commit --no-verify` : **husky est une poli
 ## Correction - la configuration qui tient
 
 ```json
-{ "scripts": { "test": "vitest run", "bdd": "cucumber-js", "prepare": "husky" },
+{ "scripts": { "test": "vitest run", "bdd": "node --import tsx node_modules/@cucumber/cucumber/bin/cucumber.js", "prepare": "husky" },
   "lint-staged": { "*.{ts,tsx}": ["eslint --fix", "prettier --write",
                                   "vitest related --run"] } }
 ```
@@ -1036,7 +1041,7 @@ strict, SQLite via `node:sqlite` : ne pas ajouter de dépendance SQLite.
 
 ## Commandes
 npm test · npx cucumber-js · npx tsc --noEmit
-npx eslint . --max-warnings 0 · npx gitleaks detect
+npx eslint . --max-warnings 0 · gitleaks detect
 npm run check      # les portes d'un coup : avant de dire « fini »
 
 ## Interdits
@@ -1046,7 +1051,7 @@ npm run check      # les portes d'un coup : avant de dire « fini »
 - Ne pas lire `data/` ni `.env`.
 
 ## Definition of done
-`npm run check` vert et `npx gitleaks detect` sans remontée ;
+`npm run check` vert et `gitleaks detect` sans remontée ;
 les scénarios encore rouges listés à la fin, avec la raison de chacun.
 ```
 
@@ -1072,6 +1077,8 @@ Dix lignes, une session fraîche, un établi propre - infiniment moins cher que 
 <!-- _class: exercise -->
 
 ## EX-B - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
+
+Énoncé accompagné : `exercices/EX-B/`.
 
 Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas encore vos règles.
 
@@ -1104,7 +1111,7 @@ Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation repre
 - Corrigez le fichier : une ligne de plus, une ligne coupée, une ligne reformulée en interdit.
 - **Rejouez la même tâche dans une autre session fraîche.** Le fichier qui a fait la différence entre les deux sessions, c'est celui que vous cherchiez.
 
-🔧 Pour trancher ce que l'agent a laissé derrière lui : `npm run check` · `npx gitleaks detect` · `git status --short`
+🔧 Pour trancher ce que l'agent a laissé derrière lui : `npm run check` · `gitleaks detect` · `git status --short`
 
 ---
 
@@ -1345,6 +1352,8 @@ Ce qu'il faut en retenir - le chapitre 08 y consacre un bloc :
 <!-- _class: exercise -->
 
 ## EX-C - ① le bug vicieux (10 min, en binômes)
+
+Énoncé accompagné : `exercices/EX-C/`.
 
 `src/domaine/remise.ts` renvoie le MONTANT de la remise en centimes :
 `Math.round(prix * taux)`. Remplacez-le par `Math.floor`.

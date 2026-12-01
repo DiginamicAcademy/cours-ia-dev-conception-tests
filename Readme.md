@@ -46,7 +46,7 @@ L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-A** - **04** -
 | # | Chapitre | Repère | Ce qu'on y fait |
 |---|---|---|---|
 | [01](01-modele-mental.md) | Modèle mental | 25 min | capacités/limites du LLM, fenêtre de contexte, hallucinations, « environnement > prompt » |
-| [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable ; en TD, [énoncé complet](td/TD-02-spec-gherkin.md) en quatre étapes (15 - 10 - 15 - 10) |
+| [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable ; en TD, [énoncé complet](exercices/TD-02/README.md) en quatre étapes (15 - 10 - 15 - 10) |
 | [03](03-portes-de-qualite.md) | Les portes de qualité | 25 min | les capteurs qui parlent le langage de l'IA, puis **EX-A** (40 min) : équiper le dépôt nu, l'atelier intégrateur de la journée |
 | [04](04-contexte-projet.md) | Ingénierie du contexte | 40 min | AGENTS.md et consorts : rendre le projet lisible |
 
@@ -74,3 +74,22 @@ Un projet intégrateur **hors du temps de cours** : voir [tp/](tp/README.md). I
 ## Organisation de ce dépôt
 
 Chapitres à la racine (assemblés en PDF par le workflow), positionnement dans `00-positionnement.md`, structure de diapositives dans `slides.md` (une structure, pas un livrable : le support de cours est le PDF assemblé depuis les chapitres), visuels dans `assets/slides/`, module d'extension dans `tp/`. Les QCM formatifs sont intégrés en fin de chapitre (« Vérifiez vos acquis »). La conception, les corrigés et les évaluations notées (dont le QCM sommatif importable dans Moodle) vivent dans le dépôt privé [`cours-ia-dev-conception-tests-Peda`](https://github.com/DiginamicAcademy/cours-ia-dev-conception-tests-Peda).
+
+## Les exercices, dossier par dossier
+
+Chaque exercice a son dossier, avec l'énoncé, le pourquoi, les étapes et la checklist. On n'a besoin d'aucune diapositive pour les faire : la projection sert à la correction.
+
+Dans l'ordre où ils arrivent :
+
+| Dossier | Exercice | Ce qu'on y construit |
+|---|---|---|
+| [EX-01](exercices/EX-01/README.md) | Cinq productions d'IA à classer | l'œil qui repère une sortie fausse |
+| [TD-02](exercices/TD-02/README.md) | La spec du comptoir en Gherkin | une phrase floue devenue contrat |
+| [EX-03](exercices/EX-03/README.md) | Un échec rendu comestible | un capteur qui dit la règle et les montants |
+| [EX-A](exercices/EX-A/README.md) | Équiper le dépôt nu | le panneau de capteurs, monté à la main |
+| [EX-B](exercices/EX-B/README.md) | L'`AGENTS.md` du comptoir | vos règles données à l'agent |
+| [EX-C](exercices/EX-C/README.md) | Casser la boucle | ce que la CI attrape, et ce qu'elle ne voit pas |
+
+Et deux exercices restés hors salle, non notés : [EX-06](exercices/EX-06/README.md) et [EX-08](exercices/EX-08/README.md).
+
+Le comptoir des démonstrations, lui, vit dans [`exemples/comptoir-pret`](exemples/comptoir-pret/) : c'est le même fil, d'un autre côté - celui qu'on regarde tourner plutôt que celui qu'on construit.
