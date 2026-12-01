@@ -1,0 +1,15 @@
+{
+  "name": "comptoir-pret",
+  "private": true,
+  "type": "module",
+  "description": "Le comptoir de prêt municipal du chapitre 02 : les scénarios Gherkin du cours, exécutables.",
+  "scripts": {
+    "test": "node --import tsx node_modules/@cucumber/cucumber/bin/cucumber.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

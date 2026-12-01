@@ -495,20 +495,21 @@ Un scénario qui répète la même forme avec des chiffres différents devient u
 Un `.feature` n'est pas un document : c'est un **programme**. Le chaînon entre la phrase lisible et le code qui calcule, c'est la *step definition*.
 
 - `features/retards.feature` - ce que lit le client
-- `step_definitions/retards.ts` - ce que lit la machine (l'accroche)
+- `step_definitions/comptoir.ts` - ce que lit la machine (l'accroche)
 - `src/penalite.ts` - le code qui calcule (ce que l'IA va écrire)
 
 ```ts
-// step_definitions/retards.ts
+// step_definitions/comptoir.ts
 Then('la pénalité est de {float} €', (attendu: number) => {
   assert.equal(penalite(), attendu);
 });
 ```
 
 ```bash
-$ npx cucumber-js
-1 scenario (1 failed)
-expected 1.5 but got undefined      # rouge : src/penalite.ts n'existe pas encore
+$ npm test
+9 scenarios (9 failed)
+32 steps (9 failed, 5 skipped, 18 passed)
+undefined !== 1                     # rouge : src/penalite.ts ne renvoie encore rien
 ```
 
 **Ce rouge est normal, et voulu** : la machine sait dire « non » avant que l'IA n'arrive, et « oui » seulement quand c'est vrai.

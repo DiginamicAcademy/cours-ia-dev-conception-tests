@@ -17,6 +17,8 @@
 
 Un **comptoir de prêt municipal** prête des vélos et du matériel. Le responsable vous envoie sa règle de retard en trois phrases, sans avoir rien décidé de précis. Tout le TD se fait sur ce comptoir, et vous n'avez besoin d'aucun autre document.
 
+Le comptoir existe aussi en code : le dossier [`exemples/comptoir-pret`](../exemples/comptoir-pret/README.md) porte les deux contrats en `.feature`, leurs *step definitions*, et le calcul laissé à écrire. `npm install` puis `npm test` : on voit rouge avant de voir vert.
+
 ---
 
 ## Étape 1 - Découverte (15 min, en binômes, sans ouvrir le chapitre)
