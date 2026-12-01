@@ -30,7 +30,7 @@ Un service Node / TypeScript, et **rien d'autre** : pas de tests, pas de `tsconf
 |---|---|
 | `features/` | les deux contrats du chapitre 02, en clair |
 | `step_definitions/comptoir.ts` | la traduction des phrases en appels de code |
-| `src/penalite.ts` | le calcul métier, **non écrit** : c'est pour ça que tout est rouge |
+| `src/domaine/penalite.ts` | le calcul métier, **non écrit** : c'est pour ça que tout est rouge |
 | `src/db.ts` et `src/schema.sql` | la couche SQLite fournie, en mémoire - on n'y touche pas |
 | `src/config.ts` | les paramètres, avec **une clé fictive plantée** pour l'atelier A2 |
 | `cucumber.mjs` | la seule configuration fournie : le chargement TypeScript des scénarios |

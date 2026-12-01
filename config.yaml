@@ -6,7 +6,7 @@
 # - credits : qui signe le cours, et avec quels comptes GitHub. Reprise par le
 #   support de cours, elle reste dans ce dépôt.
 course:
-  name: "Exploiter l'IA pour le développement, la conception et les tests"
+  name: "Comprendre et exploiter correctement l'IA"
   RNCP:     ## titres RNCP dans lesquels ce cours entre.
     ## Cours conçu hors référentiel (« préparer les devs à la pratique assistée
     ## par IA »). Rattaché ici nominalement au titre EISI, sans bloc revendiqué,

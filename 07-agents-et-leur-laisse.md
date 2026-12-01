@@ -367,7 +367,7 @@ visible, mais jamais joint.
 Et pour la fuite qui aurait quand même eu lieu, la porte du chapitre 03 reste là, en filet :
 
 ```bash
-npx gitleaks detect
+gitleaks detect
 ```
 
 ## 7.4 Déclarer l'usage de l'IA

@@ -19,7 +19,7 @@ style: |
   section.intercalaire {text-align: center; font-size: 30px}
   section.intercalaire h1 {font-size: 1.7em}
 paginate: true
-header: "Exploiter l'IA pour le développement, la conception et les tests"
+header: "Comprendre et exploiter correctement l'IA"
 footer: "![height:20px](https://raw.githubusercontent.com/DiginamicInternal/PublicAssets/refs/heads/main/Logo-diginamic-color-blk.png)"
 ---
 
@@ -27,7 +27,7 @@ footer: "![height:20px](https://raw.githubusercontent.com/DiginamicInternal/Publ
 <!-- _header: "" -->
 <!-- _paginate: false -->
 
-# IA : Claude Code & prompt engineering
+# Comprendre et exploiter correctement l'IA
 
 L'environnement > le prompt.
 
@@ -48,9 +48,9 @@ L'environnement > le prompt.
 - Chapitre 08 - conception, tests, documentation
 - Chapitre 09 - réglementation
 
-**QCM sommatif : 20 questions sans IA, 20 minutes - c'est la note du cours**
+**QCM de fin de journée : 20 questions, sans IA, 20 minutes - c'est la note du cours. Aucun exercice n'est noté.**
 
-*TP-01 - le comptoir de prêt : optionnel, en bonus, à rendre à J+15 - jamais pénalisant*
+*TP-01 - le comptoir de prêt : facultatif, non noté, hors du temps de cours*
 
 ---
 
@@ -1919,13 +1919,13 @@ Un seul refrain sous toutes les briques : environnement > prompt.
 ---
 <!-- _class: exercise -->
 
-## TP-01 - Le comptoir de prêt : un bonus, jamais pénalisant
+## TP-01 - Le comptoir de prêt : facultatif, non noté
 
-Module d'extension, hors du temps de cours : rendu à J+15, bonus de +0 à +2 sur la note du QCM. Jamais sous 0 - ne pas le rendre ne coûte rien.
+Module d'extension, hors du temps de cours, **non noté** : pour refaire tout le cours en autonomie, sur votre machine.
 
 Le même comptoir, en autonomie de bout en bout : f1 les retards, f2 la caution, f3 les remises.
 
-Ce que le bonus exige - le livrable n'est pas « un dépôt qui compile », c'est la preuve que vous avez mené l'IA :
+Ce qu'on y soigne - le livrable n'est pas « un dépôt qui compile », c'est la preuve que vous avez mené l'IA :
 
 1. le dépôt, avec un historique de commits lisible (pas un commit unique « final ») ;
 2. la spec Gherkin couvrant f1, f2, f3, avec le cas limite week-end × semaine ;
@@ -1934,21 +1934,21 @@ Ce que le bonus exige - le livrable n'est pas « un dépôt qui compile », c'
 5. la documentation générée, puis vérifiée ligne à ligne ;
 6. le rapport d'usage, une page.
 
-Un livrable sans traces n'est pas noté bonus - il est juste un exercice.
+Un livrable sans traces ne dit rien : ce qui compte, c’est le cadre que vous avez construit autour de l’IA.
 
 ---
 ## Consignes de remise
 
-Le QCM sommatif : 20 questions, sans IA, 20 min, sur Moodle - c'est la note du cours. Ni ses questions, ni sa correction ne se projettent à l'écran.
+Le QCM de fin de journée : 20 questions, sans IA, 20 min, sur Moodle - c'est la note du cours. Ni ses questions, ni sa correction ne se projettent à l'écran.
 
-Le TP-01 : **optionnel, en bonus**. Dépôt + rapport d'usage sur le canal indiqué par le formateur, rendu à J+15. Jamais pénalisant : il ne peut que monter la note.
+Le TP-01 : **facultatif, non noté**. La grille d'auto-évaluation est dans l'énoncé ; le formateur peut relire un rendu si vous le lui envoyez.
 
 Ce qui se lit après la journée :
 
 - les « Vérifiez vos acquis » des chapitres 07 et 09, en Moodle, avec l'IA ouverte : pour vous situer, pas pour compter ;
 - EX-06 et EX-08, les deux exercices restés hors salle - non notés.
 
-Règle du cours, rappelée au chapitre 07 : ce qui est noté au sommatif se passe sans IA - ce qui est noté là doit rester votre geste.
+Règle du cours, rappelée au chapitre 07 : ce qui est noté au QCM se passe sans IA - ce qui est noté là doit rester votre geste.
 
 ---
 

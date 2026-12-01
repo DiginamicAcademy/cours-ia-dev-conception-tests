@@ -108,7 +108,7 @@ export const casReel = {
 Le capteur secrets du cours l'attrape — la clé, pas le nom :
 
 ```bash
-$ npx gitleaks detect
+$ gitleaks detect
 ● Detecting secrets in repository…
   secret: cleApiPartenaire   rule: generic-api-key   file: tests/fixtures/adherents.ts
 ```
@@ -218,7 +218,7 @@ Six questions ici, non notées, à faire avec l'IA : elles servent à vous situ
 - C. Vous restez déployeur : le rôle ne bascule que si vous vendez le service, et un assistant gratuit sur le site d'une collectivité n'est pas une vente.
 - D. Vous devenez fournisseur, mais seulement si le modèle a été hébergé chez vous ou ajusté sur vos données, sinon l'éditeur répond du système entier.
 
-**3. Dans `tests/fixtures/adherents.ts` du comptoir de prêt, un « cas réel » contient un nom, un e-mail et une clé API de partenaire récupérée sur la prod. `npx gitleaks detect` ne signale que la clé. Qu'en conclure ?**
+**3. Dans `tests/fixtures/adherents.ts` du comptoir de prêt, un « cas réel » contient un nom, un e-mail et une clé API de partenaire récupérée sur la prod. `gitleaks detect` ne signale que la clé. Qu'en conclure ?**
 - A. Gitleaks est mal réglé : un scan plus profond de l'historique, avec 2 ou 3 règles de plus, lui ferait voir le nom et l'e-mail dans le même fichier.
 - B. Que le nom et l'e-mail ne sont pas des données personnelles (pas de numéro de sécurité sociale, pas d'adresse postale dans le fichier), donc rien à signaler côté RGPD.
 - C. Qu'un capteur protège ce pour quoi on l'a réglé : il faut une règle dédiée (Semgrep, vu au chapitre 03) et un humain qui demande d'où vient le fixture.

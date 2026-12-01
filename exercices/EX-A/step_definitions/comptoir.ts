@@ -5,13 +5,13 @@
  * code, et c'est `assert` qui juge. C'est ce fichier qui fait du `.feature` un programme.
  *
  * Tout ce qui est métier (le calcul des jours ouvrés, la pénalité, la caution) vit dans
- * `src/penalite.ts` et n'est pas écrit au départ : c'est l'exercice de la démonstration.
+ * `src/domaine/penalite.ts` et n'est pas écrit au départ : c'est l'exercice de la démonstration.
  */
 
 import { Before, Given, Then, When } from '@cucumber/cucumber';
 import assert from 'node:assert/strict';
 
-import { CAUTION, joursOuvresEntre, penalite, retenueCaution } from '../src/penalite.js';
+import { CAUTION, joursOuvresEntre, penalite, retenueCaution } from '../src/domaine/penalite.js';
 
 /** Ce qu'un scénario accumule d'une phrase à l'autre. Remis à zéro avant chacun. */
 type Etat = {

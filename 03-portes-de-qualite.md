@@ -63,7 +63,7 @@ Sept capteurs, un ordre. Le tableau d'abord — on le reprend un par un, avec **
 | Prettier | le formatage, donc le bruit dans les diffs | `npx prettier --check .` | secondes |
 | Vitest | le comportement chiffré | `npx vitest run` | secondes |
 | `@cucumber/cucumber` | le contrat métier (f1, f2) | `npx cucumber-js` | secondes |
-| gitleaks | une clé qui s'apprête à partir dans le dépôt | `npx gitleaks detect` | secondes |
+| gitleaks | une clé qui s'apprête à partir dans le dépôt | `gitleaks detect` | secondes |
 | `npm audit` + Semgrep | dépendance vulnérable ; faille dans *votre* code | `npm audit` · `semgrep --config p/default src/` | minutes |
 
 Semgrep fait de l'**analyse statique applicative** (SAST, *static application security testing*) : il lit la source sans l'exécuter, et cherche des formes dangereuses — un `eval`, une commande shell construite avec une entrée utilisateur, une requête SQL concaténée.
@@ -199,7 +199,7 @@ En mode souple, le compilateur hausse les épaules et vous payerez cette ligne �
 ### 3.2.5 gitleaks : la porte qui vous évite l'irréparable
 
 ```bash
-$ npx gitleaks detect
+$ gitleaks detect
 1 commits scanned.
 1 leaks found (1 unique)
 
@@ -489,7 +489,7 @@ Le but n'est pas d'écrire le métier : c'est de monter le panneau de capteurs 
 
 **Checkpoint A2 — la porte qui ne se saute pas (20 min)**
 
-4. gitleaks : `npx gitleaks detect`. Le dépôt nu contient une clé API planquée (elle est fictive). Trouvez **quel fichier, quelle ligne**, et dites ce qu'on fait d'une clé trouvée.
+4. gitleaks : `gitleaks detect`. Le dépôt nu contient une clé API planquée (elle est fictive). Trouvez **quel fichier, quelle ligne**, et dites ce qu'on fait d'une clé trouvée.
 5. Boucle locale : `npm install --save-dev husky lint-staged`, `npx husky init`, hook `pre-commit` qui passe par lint-staged.
 6. Pipeline GitHub Actions : `.github/workflows/ci.yml` avec **4 jobs séparés** — `tests`, `lint-types`, `audit`, `secrets` — aux noms explicites.
 

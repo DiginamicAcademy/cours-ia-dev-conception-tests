@@ -74,7 +74,7 @@ inventer jamais. Si un chiffre manque, demande-le.
     npx eslint . --max-warnings 0
     npm run fmt                  # prettier --check . (le --write est appliqué
                                  # au commit par le hook lint-staged)
-    npx gitleaks detect          # secrets
+    gitleaks detect          # secrets
     npm run check                # les portes d'un coup : à lancer avant de dire « fini »
 
 ## Conventions
@@ -103,7 +103,7 @@ inventer jamais. Si un chiffre manque, demande-le.
 - Ne pas lire `data/` ni `.env`.
 
 ## Definition of done
-`npm run check` vert et `npx gitleaks detect` sans remontée.
+`npm run check` vert et `gitleaks detect` sans remontée.
 Aucun fichier hors du périmètre demandé n'est modifié.
 Les scénarios encore rouges sont listés à la fin, avec la raison de chacun.
 ```
@@ -119,7 +119,7 @@ Le script agrégé qu'il invoque se déclare une fois dans `package.json` :
 Et la commande qui vérifie que le fichier lui-même ne salit pas le dépôt :
 
 ```bash
-$ npx gitleaks detect
+$ gitleaks detect
 ● no leaks found in the current directory        # un AGENTS.md ne contient jamais de clé
 ```
 
@@ -256,7 +256,7 @@ Votre dépôt est équipé depuis EX-A (les portes tournent). Il ne connaît pas
 
 **3. Itérez.** Corrigez le fichier — une ligne de plus, une ligne coupée, une ligne reformulée en interdit. Puis **rejouez la même tâche dans une autre session fraîche**. Le fichier qui a fait la différence entre les deux sessions, c'est celui que vous cherchiez.
 
-🔧 Pour trancher ce que l'agent a laissé derrière lui : `npm run check`, `npx gitleaks detect`, `git status --short`.
+🔧 Pour trancher ce que l'agent a laissé derrière lui : `npm run check`, `gitleaks detect`, `git status --short`.
 
 🎯 **Avant de rendre, cochez :**
 - [ ] Mon fichier tient sur une page (sinon j'ai coupé, ou pointé vers `docs/`).

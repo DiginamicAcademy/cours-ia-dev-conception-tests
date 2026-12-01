@@ -1,6 +1,6 @@
 # TP-01 — Le comptoir de prêt (énoncé)
 
-> **Module d'extension, hors du temps de cours.** Il est **annoncé en fin de journée, à tous** ; **un seul rendu, à J+15**, sur le canal indiqué par le formateur. **Jamais pénalisant** : s'il est réalisé et rendu, il compte comme **bonus de +0 à +2** sur la note du QCM. Rien dans la journée ne dépend de lui.
+> **Module d'extension, facultatif et non noté, hors du temps de cours.** Il est présenté en fin de journée à ceux qui veulent aller plus loin. Rien dans la journée n'en dépend, et il ne modifie aucune note : la seule note du cours est le QCM de fin de journée.
 
 ## Ce que c'est, en une phrase
 
@@ -94,7 +94,7 @@ npm ci                 # installer exactement les versions épinglées
 npx vitest run         # les tests unitaires (remise, pénalité…)
 npx cucumber-js        # la spec Gherkin exécutable
 npx tsc --noEmit       # les types, en strict
-npx gitleaks detect    # la porte qui débusque le secret du .env
+gitleaks detect    # la porte qui débusque le secret du .env
 ```
 
 **La règle d'or du chapitre 05 s'applique intégralement : ne jamais affaiblir un test pour passer au vert.** Si un test gêne, c'est soit le code qui est faux, soit la spec qui est fausse — jamais le test qu'il faut rogner.
@@ -110,7 +110,7 @@ Le livrable n'est pas « un dépôt qui compile ». C'est **la preuve que vous
 5. **La documentation générée, puis vérifiée** : la doc, et la trace de votre relecture (ce que vous avez corrigé dedans).
 6. **Le rapport d'usage**, une page (modèle ci-dessous).
 
-> **Un livrable sans traces n'est pas noté bonus — il est juste un exercice.** C'est délibéré : le cours enseigne que la valeur n'est pas dans le code tapé par l'IA mais dans le cadre que vous avez construit autour. Le TP évalue ce cadre.
+> **Un livrable sans traces ne dit rien sur votre façon de travailler.** C'est délibéré : le cours enseigne que la valeur n'est pas dans le code tapé par l'IA mais dans le cadre que vous avez construit autour. La grille ci-dessous vous sert à vérifier ce cadre.
 
 ### Modèle de rapport d'usage (1 page)
 
@@ -142,9 +142,9 @@ Le livrable n'est pas « un dépôt qui compile ». C'est **la preuve que vous
 - [ ] Ma documentation générée a été vérifiée ligne à ligne.
 - [ ] Mon rapport d'usage dit ce que l'IA a réellement apporté — et ce que j'ai repris.
 
-## Comment c'est noté (bonus, jamais pénalisant)
+## Comment vous auto-évaluer
 
-Grille /100, convertie en **bonus de +0 à +2** sur la note du QCM :
+Grille /100, à utiliser pour vous relire. **Elle ne donne lieu à aucune note** : elle sert à repérer ce qui vous manque, pas à vous classer.
 
 | Critère | Points |
 |---|---|
@@ -153,12 +153,12 @@ Grille /100, convertie en **bonus de +0 à +2** sur la note du QCM :
 | Conduite de boucle (logs, garde-fous, tests non affaiblis) | /30 |
 | Rapport d'usage et vérification de la doc | /20 |
 
-Un bonus ne descend jamais sous 0 : ne pas rendre le TP ne coûte rien. Le rendre bien peut rapporter jusqu'à +2.
+Aucun point n'est en jeu : la seule note du cours est le QCM de fin de journée. Si vous voulez un retour, envoyez votre dépôt et votre rapport au formateur.
 
-## Comment rendre
+## Pour un retour du formateur
 
-Dépôt + rapport, **rendu à J+15** sur le canal indiqué par le formateur (Moodle / dépôt privé). Le détail de la grille et le corrigé (f2-f3, MCD de référence, dépôt « avec pièges ») vivent côté formateur.
+Dépôt + rapport, sur le canal indiqué par le formateur (Moodle / dépôt privé), si vous souhaitez une relecture. Le détail de la grille et le corrigé (f2-f3, MCD de référence, dépôt « avec pièges ») vivent côté formateur.
 
 ---
 
-*Bon courage. Le but n'est pas de faire faire le travail à l'IA — c'est de montrer que vous savez lui tenir la laisse.*
+*Bon courage. Le but n'est pas de faire faire le travail à l'IA - c'est de montrer que vous savez lui tenir la laisse.*
