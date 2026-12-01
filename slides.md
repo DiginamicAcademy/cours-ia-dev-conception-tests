@@ -36,16 +36,16 @@ L'environnement > le prompt.
 
 ## Le programme de la journée
 
-- Chapitre 00 - ouverture : le junior sans mémoire, la thèse, le contrat d'évaluation
-- Chapitre 01 - le modèle mental : on audite 5 sorties d'IA (EX-01)
-- Chapitre 02 - spec-first : Gherkin comme interface avec l'IA, en mode TD
-- Chapitre 03 - les portes de qualité : le panneau de capteurs (EX-03)
-- Chapitre 04 - ingénierie du contexte : un `AGENTS.md` testé en session fraîche (EX-B)
-- Chapitre 05 - la CI qui autoboucle : la boucle, trois démos, puis EX-C
-- Chapitre 06 - prompt engineering : réécrire, repérer l'abus de contexte, optimiser
-- Chapitre 07 - les agents IA : modèle de menace, trois vecteurs, la laisse
-- Chapitre 08 - conception, tests, documentation : le test miroir, Stryker, la doc générée
-- Chapitre 09 - réglementation : AI Act, RGPD du prompt, licences
+- Chapitre 00 - introduction
+- Chapitre 01 - le modèle mental
+- Chapitre 02 - spec-first
+- Chapitre 03 - les portes de qualité
+- Chapitre 04 - ingénierie du contexte
+- Chapitre 05 - la CI qui autoboucle
+- Chapitre 06 - prompt engineering
+- Chapitre 07 - les agents IA
+- Chapitre 08 - conception, tests, documentation
+- Chapitre 09 - réglementation
 
 **QCM sommatif : 20 questions sans IA, 20 minutes - c'est la note du cours**
 
@@ -53,9 +53,20 @@ L'environnement > le prompt.
 
 ---
 
-<!-- header: "00 - Ouverture" -->
+<!-- _class: intercalaire -->
+<!-- header: "00 - Introduction" -->
 <!-- _header: "" -->
-# 00 - Ouverture
+
+# 00 - Introduction
+
+Poser le cadre avant d'ouvrir un fichier
+
+- Le junior sans mémoire : ce qu'il fait bien, ce qu'il invente
+- La thèse du cours : environnement > prompt
+- En binôme, sur votre machine
+- Ce qui se lit avant, ce qui se passe en salle, ce qui s'évalue
+
+---
 
 ## Un junior d'une énergie infinie et d'une mémoire de poisson rouge
 
@@ -1307,6 +1318,111 @@ La boucle ne vaut que ce que vaut la spec.
 ---
 
 <!-- _class: intercalaire -->
+<!-- header: "06 - Prompt engineering" -->
+<!-- _header: "" -->
+
+# 06 - Prompt engineering pour le développement
+
+Le prompt est la pièce la moins chère de l'environnement
+
+- Les cinq zones d'une demande, et ce qui a vraiment fait le travail
+- Itérer juste : quatre lignes, et le capteur du périmètre
+- Optimiser le contexte en puisant dans le dépôt
+- La galerie des anti-patterns, puis prompt ou spec
+
+Exercice EX-06 - hors salle, non noté.
+
+---
+
+## Les cinq zones d'une demande
+
+Cinq questions auxquelles la machine n'a pas accès toute seule. Pas une liturgie.
+
+| Zone | Ce qu'elle fixe | Ce qu'elle évite |
+|---|---|---|
+| Rôle | la posture de rédaction | une réponse en mode tutoriel |
+| Contexte | les fichiers, la spec qui fait foi, le log rouge | l'invention d'API et d'architecture |
+| Tâche | une chose : verbe + objet | la réponse-pavé qui échoue sur six fronts |
+| Contraintes | conventions du projet, périmètre | le correctif qui touche trois fichiers |
+| Format | un diff, une fonction | 200 lignes de prose |
+
+- « ajoute les remises, fais-le bien, et fais gaffe aux arrondis » : la demande vague d'un mardi matin.
+- Elle revient avec `Math.floor(prix * taux)`, et le test du chapitre 02 ne discute pas : attendu 400 · reçu 399.
+
+---
+
+## La même demande, en cinq zones
+
+```text
+RÔLE        Développeur TypeScript sur le comptoir de prêt (Node 24, TypeScript strict).
+CONTEXTE    Convention projet : tous les montants sont des CENTIMES ENTIERS, jamais de flottant.
+            Contrat : features/remises.feature, scénario « remise de 20 % sur 19,99 € ».
+            Échec courant : FAIL attendu 400 · reçu 399 (src/remise.test.ts).
+TÂCHE       Corriger remiseEnCents() pour passer ce scénario, sans changer sa signature.
+CONTRAINTES Aucune dépendance nouvelle. Ne modifier que src/domaine/remise.ts.
+FORMAT      Le diff de src/domaine/remise.ts, puis la sortie de npx vitest run.
+```
+
+Ce qui a fait le travail n'est pas la phrase en majuscules : trois pièces qui existent déjà - la convention écrite, le chemin du scénario, le log rouge.
+
+---
+
+## Itérer juste : quatre lignes
+
+« non, refais » produit une réécriture complète : on perd ce qui était bon et on retombe sur une autre lecture plausible.
+
+```text
+CE QUI EST BON   signature, emplacement, nom : garde-les tels quels.
+L'ÉCART          remiseEnCents(1999, 0.20) renvoie 399 ; le scénario attend 400 centimes de remise.
+CONTRAINT        montants en centimes entiers, arrondi avec Math.round, pas de flottant.
+PÉRIMÈTRE        src/domaine/remise.ts uniquement ; ne touche ni au test ni aux autres fichiers.
+```
+
+- `git diff --stat` est le capteur du périmètre : il vérifie la dernière ligne du message à votre place.
+- Une consigne qu'aucun capteur ne vérifie est une consigne que la machine oublie - poliment, à la troisième demande.
+
+---
+
+## Optimiser le contexte
+
+- Le few-shot, c'est votre dépôt : « écris-le comme `src/penalite.ts` » - une ligne, et la réponse revient dans le style de la maison.
+- Des extraits courts : la fonction et son test, pas le dossier entier ; les 15 lignes du log rouge, pas les 400 lignes du log de la CI.
+- Des sous-contextes : une session par préoccupation, parce que les hypothèses périmées d'une conversation qui traîne contaminent la suite.
+
+> Ce que vous tapez dans chaque prompt doit migrer dans le dépôt.
+
+Un projet bien tenu se reconnaît à un signe : le prompt raccourcit avec le temps, parce que tout ce qui est permanent a été déplacé ailleurs.
+
+---
+
+## La galerie des anti-patterns
+
+| Tic | Ce que ça donne | Ce qui le remplace |
+|---|---|---|
+| Le paveau - 40 lignes, 6 questions | vous ne savez pas laquelle a échoué | une tâche par prompt |
+| Le négatif - « ne touche pas au reste » | une négation ne se vérifie pas | un périmètre positif, vu par `git diff --stat` |
+| La surcharge - 800 lignes « au cas où » | moins de signal, plus de coût | l'extrait qui contient l'écart |
+| Le rôle-placebo - « architecte senior » | change le ton, pas le savoir | un fichier-modèle, un scénario, un log |
+| Le devine-l'archi - « ajoute la remise » | 5 fichiers touchés, une architecture subie | nommer le fichier et l'étage |
+
+Le devine-l'archi est le plus dangereux : rien n'est faux au sens du compilateur, et c'est une architecture que vous n'avez pas choisie, passée au vert.
+
+---
+
+## Prompt ou spec : quand arrêter de prompter
+
+- Troisième itération sur le même écart → une règle jamais écrite : `AGENTS.md` (ch. 04).
+- « ça a l'air bon » comme seul critère → un capteur : un test chiffré (ch. 03).
+- La machine hésite entre deux lectures → un cas chiffré : un scénario Gherkin (ch. 02).
+- Vous relisez à l'œil pour trouver l'écart → un arbitre : la CI (ch. 05).
+
+> Un prompt qu'on doit répéter n'est pas un mauvais prompt : c'est une spec qui demande à naître, ou un capteur qui manque.
+
+Combien d'itérations avec « ajoute les remises, fais-le bien » ? Un nombre indéterminé : la demande ne fournit aucun critère d'arrêt.
+
+---
+
+<!-- _class: intercalaire -->
 <!-- header: "07 - Agents IA et leur laisse" -->
 <!-- _header: "" -->
 
@@ -1317,8 +1433,6 @@ Décider ce qu'on interdit à l'agent, pas ce qu'on relit
 - Le modèle de menace : ce que personne ne relit
 - Trois vecteurs : injection indirecte, tool poisoning MCP, exfiltration
 - La laisse : une deny list qui se teste, pas qui se relit
-
-Chapitre mené en 15 min ; le strict minimum du chapitre 08 est projeté ici.
 
 ---
 
@@ -1437,6 +1551,111 @@ build  edit  src/**                  allow   ← agent.build.permission : la der
 - La vérification de bout en bout (`opencode run` sur `.env`) engage un compte de modèle : le cours ne la projette pas 
 
 Retour à la question d'ouverture : interdisez `git push` et `npm publish`, `curl`, `wget` et `ssh`, et la lecture de ce qui contient des droits (`.env`, `~/.ssh`). Tout le reste peut demander un `ask` - il vous rend la main.
+
+---
+
+<!-- _class: intercalaire -->
+<!-- header: "08 - Conception, tests, doc" -->
+<!-- _header: "" -->
+
+# 08 - Conception, tests et documentation
+
+L'IA propose, l'humain ou un capteur exécutable dispose
+
+- Conception : trois options, un ADR, un MCD à cercler
+- Tests : depuis le code, ou depuis la spec
+- Stryker : un test de test, pas un verdict sur le code
+- Doc générée vérifiée, puis croiser les témoins
+
+Exercice EX-08 - hors salle, non noté.
+
+---
+
+## Conception : trois options, pas LA solution
+
+« Comment on gère les pénalités de retard au comptoir ? » - vous recevrez une solution, bien écrite, et seule : vous jugez une réponse sans avoir jugé le problème.
+
+| | A. Calcul à la demande | B. Montant figé au rendu | C. Journal d'événements |
+|---|---|---|---|
+| Ce qui casse | le ticket d'hier bouge si le barème change | deux sources de vérité | l'IA inventera un événement |
+| Auditabilité | aucune | moyenne | historique rejouable |
+
+- Ce qui tranche n'est pas votre goût, mais deux questions écrites : un ticket doit-il rester valable après coup, le barème peut-il changer en cours d'année ?
+- L'ADR est une bonne délégation à condition de le couper en deux : contexte et décision par l'IA, conséquences par vous - la seule partie que quelqu'un lira.
+- La consigne qui marche : « liste ce que cette décision rend impossible ou plus cher, et l'objection la plus forte ».
+
+---
+
+## Le MCD sorti en trente secondes, cerclé
+
+```text
+ADHERENT ||--o{ PRET : "emprunte"
+PRET }o--|| VELO     : "concerne"
+PRET {
+    int adherent_id
+    int velo_id
+    float penalite     -- de l'argent en flottant
+}
+```
+
+- `float penalite` : le bug `Math.floor(19.99 * 100) = 1998` du chapitre 01, promu colonne - donc persistant, donc partout.
+- `penalite` stockée alors qu'elle est calculée : deux sources de vérité, la règle et la colonne. Le jour où elles divergent, personne n'a raison.
+- Un prêt porte un vélo, or f2 prête du matériel ; et pas de table `CAUTION` alors que f2 lui donne une vie propre : l'IA a « simplifié », elle a oublié une exigence.
+- Le MCD manuel est laid, lent et juste : `PRET_LIGNE`, une entité `CAUTION` avec `montant_cents`, et `penalite` retirée. Une conception conduite, elle, a une mémoire.
+
+---
+
+## Tests : depuis le code, ou depuis la spec
+
+Ce qu'on a vu 3 minutes en démo de CI, au chapitre 05 : un test dont l'oracle est le code.
+
+| | Depuis le code (miroir) | Depuis la spec (fécond) |
+|---|---|---|
+| Ce qui définit « juste » | le code lui-même | le contrat |
+| Au jour 1 | vert, garanti | rouge, souvent - et c'est voulu |
+| Face à un bug | il le consacre | il le dénonce |
+| Dans le temps | décroît : il confirme | constant : il est le contrat |
+
+- Le miroir n'est pas un mauvais test, il est tautologique : il passait déjà le jour où le bug est entré, et l'inscrit comme « comportement attendu ».
+- Déléguer les entrées, jamais les sorties : vingt jeux de dates, oui ; le montant attendu, jamais - il vient du `.feature`.
+
+---
+
+## Stryker : un test de test
+
+- On casse le code exprès, une ligne à la fois - `15` devient `20` - et on relance la même suite.
+- Mutant tué : un test a remarqué. Mutant survécu : votre suite n'a pas vu qu'on avait saboté le programme.
+- Chez nous StrykerJS, et ciblé (`--mutate src/penalite.ts`) : il rejoue la suite pour chaque mutant.
+
+Ce que le score mesure est la suite, pas le code. Un rapport peut afficher 100 % de couverture lignes et zéro mutant tué : la couverture compte ce que les tests touchent, pas ce qu'ils interdisent.
+
+---
+
+## La doc générée : le miroir à haute résolution
+
+Un code faux est puni par la CI ; une documentation fausse n'est punie par personne. Elle reste, bien mise en page, et guide les décisions des six mois suivants.
+
+- Les options qui n'existent pas : le README annonce `npm run seed`, `--format=csv`, `COMPTEUR_API_URL`. Personne ne lance `npx tsc` sur un paragraphe.
+- La doc du code d'hier : trois commits plus tard, elle est fausse avec la même assurance.
+- Le contrat mal raconté : un OpenAPI qui annonce `201 Created` là où la route renvoie `200`.
+
+Checklist humaine, six questions, deux minutes - les trois premières :
+
+- chaque commande citée a-t-elle été copiée-collée ?
+- chaque option et chaque variable sont-elles lues dans le code ? zéro résultat = option inventée.
+- les chiffres viennent-ils du contrat : 1,50 €, plafond 15 €, caution 30 € ?
+
+---
+
+## Dernier rempart : croiser les témoins
+
+- L'humain : seul à connaître le contexte, seul à avoir une responsabilité, donc seul à pouvoir signer.
+- La spec exécutable : seule à dire non sans opinion - c'est elle l'arbitre, et c'est elle qui clôt la boucle du chapitre 05.
+- Le second modèle : un relecteur, jamais l'arbitre. Deux modèles nourris aux mêmes corpus convergent sur les mêmes erreurs plausibles - on lui demande une objection, pas un verdict.
+
+La règle de préséance : un humain et un capteur divergent sur un fait, le capteur a raison ; un modèle et une spec divergent, la spec a raison ; le contexte et le capteur divergent, c'est que le capteur mesure la mauvaise chose - et ça, seul un humain le sait.
+
+Personne ne vérifie au sens de « tout relire à l'œil » : on construit le dispositif où vérifier est un fait exécutable.
 
 ---
 
