@@ -281,7 +281,7 @@ Cinq productions signées « IA », projetées juste après. Pour chacune :
 
 ## EX-01 - Les cinq productions (1/2)
 
-Énoncé accompagné : `exercices/EX-01/`.
+Énoncé et correction : dans le chapitre 01 (`01-modele-mental.md`).
 **①**
 ```bash
 npm install chalk-colors   # « pour colorer la sortie du CLI », proposé par l'IA
@@ -397,7 +397,7 @@ Les mains d'abord, le vocabulaire ensuite.
 
 ## III. Étape 1 - Découverte : le client a parlé (15 min, en binômes, sans le cours)
 
-**Le TD est dans le dossier exercices/TD-02/**, à l'étape 1 : quinze minutes, en binômes, sans ouvrir le chapitre. La correction commence à la diapositive suivante.
+**Le TD est dans le chapitre 02** (`02-spec-gherkin.md`), à l'étape 1 : quinze minutes, en binômes, **sans lire la partie cours**. La correction commence à la diapositive suivante.
 
 ---
 <!-- _class: correction -->
@@ -571,7 +571,7 @@ La spec n'est pas un document qu'on rédige pour la forme : c'est le frein de l
 
 ## Étape 4 - Application (10 min, individuel)
 
-**Le TD est dans le dossier exercices/TD-02/**, à l'étape 4 : dix minutes, seul. Le contrat f2 et la liste des trois scénarios à écrire y sont, et on corrige ici juste après.
+**Le TD est dans le chapitre 02**, à l'étape 4 : dix minutes, seul. Le contrat f2 et la liste des trois scénarios à écrire y sont, et on corrige ici juste après.
 
 ---
 <!-- _class: correction -->
@@ -734,7 +734,7 @@ test('frais', () => {
 
 ## EX-02 - Rendez cet échec comestible (10 min)
 
-Énoncé accompagné : `exercices/EX-02/`.
+Énoncé et correction : dans le chapitre 03 (`03-portes-de-qualite.md`).
 
 ```text
 // src/frais.test.ts - tel que livré par l'IA
@@ -1092,7 +1092,7 @@ Dix lignes, une session fraîche, un établi propre - infiniment moins cher que 
 
 ## EX-04 - L'`AGENTS.md` du comptoir, écrit puis testé pour de vrai (25 min, en binômes)
 
-Énoncé accompagné : `exercices/EX-04/`.
+Énoncé et correction : dans le chapitre 04 (`04-contexte-projet.md`).
 
 Votre dépôt est équipé depuis EX-03 (les portes tournent). Il ne connaît pas encore vos règles.
 
@@ -1379,7 +1379,7 @@ Ce qu'il faut en retenir - le chapitre 08 y consacre un bloc :
 
 ## EX-05 - ① le bug vicieux (10 min, en binômes)
 
-Énoncé accompagné : `exercices/EX-05/`.
+Énoncé et correction : dans le chapitre 05 (`05-boucle-ci.md`) ; les fichiers sont dans `exercices/EX-05/`.
 
 `src/domaine/remise.ts` renvoie le MONTANT de la remise en centimes :
 `Math.round(prix * taux)`. Remplacez-le par `Math.floor`.

@@ -53,7 +53,7 @@ L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-03** - **04** 
 | # | Chapitre | Repère | Ce qu'on y fait |
 |---|---|---|---|
 | [01](01-modele-mental.md) | Modèle mental | 25 min | capacités/limites du LLM, fenêtre de contexte, hallucinations, « environnement > prompt » |
-| [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable ; en TD, [énoncé complet](exercices/TD-02/README.md) en quatre étapes (15 - 10 - 15 - 10) |
+| [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable ; le TD complet est dans le chapitre, en quatre étapes (15 - 10 - 15 - 10), avec sa correction |
 | [03](03-portes-de-qualite.md) | Les portes de qualité | 25 min | les capteurs qui parlent le langage de l'IA, puis **EX-03** (40 min) : équiper le dépôt nu, l'atelier intégrateur de la journée |
 | [04](04-contexte-projet.md) | Ingénierie du contexte | 40 min | AGENTS.md et consorts : rendre le projet lisible |
 
@@ -80,9 +80,11 @@ Un projet intégrateur **facultatif et non noté**, hors du temps de cours : voi
 
 ## Organisation de ce dépôt
 
-Chapitres à la racine (assemblés en PDF par le workflow), positionnement dans `00-positionnement.md`, structure de diapositives dans `slides.md` (une structure, pas un livrable : le support de cours est le PDF assemblé depuis les chapitres), visuels dans `assets/slides/`, exercices dans `exercices/`, module d'extension dans `tp/`. La conception, les corrigés et le QCM de fin de journée (importable dans Moodle) vivent dans le dépôt privé [`cours-comprendre-exploiter-ia-Peda`](https://github.com/DiginamicAcademy/cours-comprendre-exploiter-ia-Peda).
+Chapitres à la racine (assemblés en PDF par le workflow), positionnement dans `00-positionnement.md`, structure de diapositives dans `slides.md` (une structure, pas un livrable : le support de cours est le PDF assemblé depuis les chapitres), visuels dans `assets/slides/`, environnements d'exercices dans `exercices/`, module d'extension dans `tp/`. La conception, les corrigés et le QCM de fin de journée (importable dans Moodle) vivent dans le dépôt privé [`cours-comprendre-exploiter-ia-Peda`](https://github.com/DiginamicAcademy/cours-comprendre-exploiter-ia-Peda).
 
-## Les exercices, dossier par dossier
+## Les exercices, dans l'ordre de la journée
+
+Chaque exercice est écrit dans son chapitre, avec sa correction dépliable juste après : c'est ce qui part dans le PDF du cours. Les dossiers `exercices/` ne contiennent que les environnements, le dépôt nu d'EX-03 et les fichiers d'EX-05.
 
 Chaque exercice a son dossier, avec l'énoncé, le pourquoi, les étapes et la checklist. On n'a besoin d'aucune diapositive pour les faire : la projection sert à la correction.
 
@@ -90,13 +92,13 @@ Dans l'ordre où ils arrivent :
 
 | Dossier | Exercice | Ce qu'on y construit |
 |---|---|---|
-| [EX-01](exercices/EX-01/README.md) | Cinq productions d'IA à classer | l'œil qui repère une sortie fausse |
-| [TD-02](exercices/TD-02/README.md) | La spec du comptoir en Gherkin | une phrase floue devenue contrat |
-| [EX-02](exercices/EX-02/README.md) | Un échec rendu comestible | un capteur qui dit la règle et les montants |
-| [EX-03](exercices/EX-03/README.md) | Équiper le dépôt nu | le panneau de capteurs, monté à la main |
-| [EX-04](exercices/EX-04/README.md) | L'`AGENTS.md` du comptoir | vos règles données à l'agent |
-| [EX-05](exercices/EX-05/README.md) | Casser la boucle | ce que la CI attrape, et ce qu'elle ne voit pas |
+| [EX-01](01-modele-mental.md) | Cinq productions d'IA à classer | l'œil qui repère une sortie fausse |
+| [TD-02](02-spec-gherkin.md) | La spec du comptoir en Gherkin | une phrase floue devenue contrat |
+| [EX-02](03-portes-de-qualite.md) | Un échec rendu comestible | un capteur qui dit la règle et les montants |
+| [EX-03](03-portes-de-qualite.md) | Équiper le dépôt nu | le panneau de capteurs, monté à la main ; dépôt nu dans `exercices/EX-03/` |
+| [EX-04](04-contexte-projet.md) | L'`AGENTS.md` du comptoir | vos règles données à l'agent |
+| [EX-05](05-boucle-ci.md) | Casser la boucle | ce que la CI attrape, et ce qu'elle ne voit pas ; fichiers dans `exercices/EX-05/` |
 
-Et deux exercices restés hors salle, non notés : [EX-06](exercices/EX-06/README.md) et [EX-08](exercices/EX-08/README.md).
+Et deux exercices restés hors salle, non notés : [EX-06](06-prompt-engineering-dev.md) et [EX-08](08-conception-tests-doc.md).
 
 Le comptoir des démonstrations, lui, vit dans [`exemples/comptoir-pret`](exemples/comptoir-pret/) : c'est le même fil, d'un autre côté - celui qu'on regarde tourner plutôt que celui qu'on construit.
