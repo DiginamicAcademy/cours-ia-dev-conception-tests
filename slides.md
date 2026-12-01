@@ -6,7 +6,7 @@ style: |
   h1,h2,h3 {color: #8393f0}
   p,ul,li,td,th {color: #ccc}
   section table {font-size: 0.85em}
-  section .glossaire {position:absolute; left:27px; right:27px; bottom:46px; font-size:13px; color:#8f8f96}
+  section .glossaire {position:absolute; left:27px; right:27px; bottom:68px; font-size:13px; color:#8f8f96}
   section table td {background-color: #121114}
   section table th {background-color: #272133; font-weight: bolder}
   pre {background-color: #17151a; color: #ccc}
@@ -62,21 +62,125 @@ L'environnement > le prompt.
 
 Poser le cadre avant d'ouvrir un fichier
 
+- Vos réponses au questionnaire, reprises une à une
 - Le junior sans mémoire : ce qu'il fait bien, ce qu'il invente
 - La thèse du cours : environnement > prompt
-- En binôme, sur votre machine
-- Ce qui se lit avant, ce qui se passe en salle, ce qui s'évalue
 
 ---
 
-> Qui a déjà copié du code qu'il ne comprenait pas ? - aujourd'hui, c'est la même chose, mais industrialisé.
+> Qui a déjà copié du code qu'il ne comprenait pas ? - aujourd'hui, c'est la même chose, mais industrialisé.
 
-- Le questionnaire d'auto-positionnement (8 questions, non noté) a calibré la journée.
-- On reprend vos réponses - pas de note à la clé.
+Le questionnaire d'auto-positionnement - huit questions, non noté - a calibré la journée : les binômes en viennent, et le rythme aussi.
+
+On le reprend maintenant, une question après l'autre. Aucune bonne réponse, aucune note. Mais chaque réponse dit quel chapitre de la journée vous regarde, et je le dis à chaque diapositive.
 
 ---
 
-## I. Le junior sans mémoire
+## I. Vous et l'assistant IA
+
+**1. À quelle fréquence avez-vous déjà utilisé un assistant IA (ChatGPT, Copilot, Claude, Gemini…) pour écrire ou comprendre du code ?**
+
+- A. Jamais, ou presque.
+- B. À l'occasion, pour débloquer une question ponctuelle.
+- C. Souvent, dans une bonne partie de mes tâches de code.
+- D. Tous les jours, c'est devenu mon réflexe de départ.
+
+**Où ça vous place :** Aucune réponse ne change le programme. La journée ne part pas de votre habitude de l'IA, elle part de ce qu'elle ne sait pas dire (chapitre 01). Les D sont les plus exposés : c'est sur eux que le chapitre 06 casse les réflexes de prompt.
+
+---
+
+## II. Vous et les tests automatisés
+
+**2. Où vous situez-vous avec les tests automatisés ?**
+
+- A. Je n'ai jamais écrit ni exécuté de tests automatisés.
+- B. J'ai déjà exécuté des tests écrits par d'autres.
+- C. J'ai déjà écrit des tests pour mon propre code.
+- D. J'écris régulièrement des tests, parfois avant le code (TDD).
+
+**Où ça vous place :** La question qui compte le plus aujourd'hui. Sans capteur exécutable, rien ne se délègue. Les A et les B ne sont pas en retard : le test, on l'écrira avec la machine, pas à la main (chapitre 02, puis les portes du 03). TDD, Test-Driven Development : le test s'écrit avant le code, et il doit échouer d'abord.
+
+---
+
+## III. Vous, le terminal et Git
+
+**3. Votre aisance avec le terminal et Git ?**
+
+- A. Je galère : je copie des commandes sans toujours les comprendre.
+- B. Je me débrouille sur les commandes courantes (clone, commit, push).
+- C. Je suis à l'aise, y compris sur des branches et des conflits.
+- D. Très à l'aise, c'est mon outil de travail quotidien.
+
+**Où ça vous place :** Les A tiennent la journée : toute commande tapée est écrite dans les supports, et l'atelier EX-A se fait en binôme pour cette raison. Les C et les D portent le binôme sur la frappe - la moitié qui compte est le jugement (chapitres 03 et 05).
+
+---
+
+## IV. Vous et JavaScript ou TypeScript
+
+**4. Votre aisance avec JavaScript ou TypeScript (la stack du cours) ?**
+
+- A. Je ne connais pas, ou très peu.
+- B. Je lis du JS et j'écris des scripts simples.
+- C. Je développe en JS/TS sur des projets réels.
+- D. À l'aise avec TypeScript typé et son outillage (npm, tests, lint).
+
+**Où ça vous place :** La stack du jour est TypeScript et Node. Les A lisent beaucoup et écrivent juste : l'atelier ne demande pas de concevoir une application. Les D trouveront leur compte au chapitre 04, le contexte, et au 05, la boucle.
+
+---
+
+## V. Vous et les scénarios vérifiables
+
+**5. Avez-vous déjà formalisé un besoin en scénarios vérifiables (Gherkin / Given-When-Then, BDD, ou une spec écrite précise) ?**
+
+- A. Jamais.
+- B. J'ai déjà écrit des cahiers des charges ou des critères d'acceptation en prose.
+- C. J'ai déjà utilisé Gherkin ou un format BDD.
+- D. Oui, et je fais tourner ces scénarios en tests automatisés.
+
+**Où ça vous place :** Gherkin et Given-When-Then, c'est le chapitre 02, et il ne présuppose rien : avoir écrit des critères d'acceptation en prose, c'est exactement la porte d'entrée. BDD, Behaviour-Driven Development : les scénarios s'écrivent avant le code, et ils décident de ce qui est fini. Ce que la journée y ajoute, c'est qu'ils deviennent exécutables.
+
+---
+
+## VI. Vous et le code que l'IA vous donne
+
+**6. Quand une IA vous produit un bout de code, que faites-vous en général avant de l'accepter ?**
+
+- A. Je l'intègre, quitte à corriger si ça casse plus tard.
+- B. Je le lis et je teste à la main quelques cas.
+- C. Je vérifie la doc / les types des API qu'il utilise.
+- D. Je le passe par des tests automatisés qui décident si c'est bon.
+
+**Où ça vous place :** Celle-là se corrige dans vingt minutes, avec un exemple qui a l'air bon. A n'est pas une faute : c'est le public du chapitre 01. La parade n'est pas de mieux lire, c'est une commande (chapitre 03).
+
+---
+
+## VII. Vous et un projet mené de bout en bout
+
+**7. Avez-vous déjà mené un projet technique de bout en bout - de l'idée jusqu'à un dépôt qui tourne, avec tests et CI ?**
+
+- A. Non, plutôt des exercices ou des morceaux.
+- B. Oui, un petit projet perso complet.
+- C. Oui, plusieurs, mais sans tests ni CI.
+- D. Oui, avec tests, CI et démarche de qualité.
+
+**Où ça vous place :** Les A font l'atelier complet, il est cadré poste par poste. Les D pousseront le TP en bonus à J+15, et trouveront leur limite au chapitre 09 : ce que la réglementation impose à un dépôt qui tourne.
+
+---
+
+## VIII. Ce que vous attendez de la journée
+
+**8. Qu'attendez-vous principalement de cette journée ?**
+
+- A. Des bases : comprendre ce que l'IA peut et ne peut pas faire pour coder.
+- B. Une méthode : un cadre de travail fiable avec l'IA, pas juste des astuces.
+- C. De la pratique : construire un vrai projet encadré, de bout en bout.
+- D. De la rigueur : sécuriser, tester, encadrer l'IA (qualité, sécurité, réglementation).
+
+**Où ça vous place :** Vos réponses dessinent la salle. A, le chapitre 01 ouvre pour vous. B, le 02 et le 04 sont votre matière. C, l'atelier EX-A et le chapitre 05. D, le 03, le 08 et le 09. Quand vous voulez bien faire le TP, dites-le : c'est à cette réponse que je saurai où vous reprendre.
+
+---
+
+## IX. Le junior sans mémoire
 
 Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augmentation. Mais :
 
@@ -88,7 +192,7 @@ Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augm
 
 ---
 
-## II. La thèse du cours
+## X. La thèse du cours
 
 > Tout ce cours tient dans une phrase : environnement > prompt.
 
@@ -101,25 +205,6 @@ On ne manage pas ce junior en espérant qu'il devienne senior. On le manage avec
 - un projet lisible ;
 - une revue ;
 - un pipeline qui vérifie à votre place.
-
----
-## III. Ce qui se lit, ce qui s'évalue
-
-- Un seul chapitre se lit **avant** la journée : le 01, le modèle mental - on s'en sert dès l'ouverture.
-- Les neuf autres se déroulent en salle, les chapitres 06 et 08 compris.
-- Rien de ce qui est noté ne se lit à la maison.
-- **QCM sommatif en salle** : 20 questions, sans IA, 20 minutes - c'est la note du cours.
-- 54 « Vérifiez vos acquis » sur Moodle : formatifs, non notés, jamais projetés. Ch. 01, 02 et 06 avant la journée, ch. 07 et 09 après.
-- Deux exercices restent hors salle, aucun n'est noté : EX-06 et EX-08. Le test miroir, lui, se montre en salle.
-
----
-
-## IV. En binôme, sur votre machine
-
-- Binômes équilibrés : quelqu'un d'à l'aise avec quelqu'un qui l'est moins. C'est le questionnaire qui les a composés.
-- Chacun sa machine, chacun sa session : les commandes qu'on tape sont les vôtres.
-- Vérifié avant de démarrer : `node --version` (24 ou plus), `opencode --version` (1.19.5).
-- Dans un binôme qui doute, la question n'est pas « qui a raison ? », c'est « quelle commande tranche ? ».
 
 ---
 
@@ -250,21 +335,14 @@ test('remise de 20 % sur 100 € = 80 €', () => {
 });
 ```
 
-Pour ④ comme pour ⑤ : est-ce que ce test échouerait si le code était cassé ?
-
 ---
 <!-- _class: correction -->
 
-## EX-01 - Correction : ① ② ③
+## EX-01 - Correction
 
 - **① API inventée.** `removeAt` n'existe sur aucun tableau JavaScript (c'est `splice`, ou `slice`). Capteur : `npx tsc --noEmit` - `TS2339: Property 'removeAt' does not exist`.
 - **② Dépendance fantôme.** Le paquet d'icônes s'appelle `lucide-react` ; le nom proposé est voisin et le registre le renvoie en `E404`. Capteur : `npm view lucide-react-icons`, quand `npm view lucide-react version` répond. On vérifie **avant** d'installer, jamais en installant.
 - **③ Correctif faux mais plausible.** Le `reduce` est amorcé avec `""`, pas avec `0` : `acc + l.prix` concatène au lieu d'additionner, et `total` vaut `"1020"` au lieu de `30`. `npx tsc --noEmit` ne dit mot - le code est bien typé, c'est la graine qui est fausse. Capteur : un test chiffré, `expect(total).toBe(30)` - `expected '1020' to be 30`.
-
----
-<!-- _class: correction -->
-
-## EX-01 - Correction : ④ ⑤
 
 - **④ Test qui n'assert rien.** `toHaveLength(p.lignes.length)` compare une valeur à elle-même : ce test ne peut pas échouer, quoi que fasse `ajouter()`. Le seul capteur ici, c'est la revue - vider `ajouter()`, le test reste vert.
 - **⑤ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est le type de test où l'IA ne peut pas tricher.
