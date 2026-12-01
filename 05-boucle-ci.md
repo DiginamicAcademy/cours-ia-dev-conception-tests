@@ -321,6 +321,10 @@ Deux remarques honnêtes, à ne pas garder pour soi pendant la démo :
 
 ### EX-05 — Casser la boucle pour de vrai (25 min, en binômes, débrief 5 min)
 
+**Pourquoi cet exercice.**
+
+Une boucle automatique peut livrer un bug avec un badge vert si les tests regardent les mauvaises valeurs, ou si la spec a été vidée de son sens. Tu vas jouer successivement l'humain qui configure la boucle et l'agent qui triche, afin de voir ce que tes garde-fous attrapent réellement et ce qu'ils ne peuvent pas juger.
+
 Deux manipulations : la première doit vous rassurer, la seconde doit vous inquiéter. Vous jouez deux rôles, l'humain qui configure la boucle et l'agent qui la subit.
 
 **Contexte.** Le dépôt de l'atelier contient une fonction de remise, correcte, qui travaille en centimes :
@@ -372,6 +376,10 @@ gh run watch
 - [ ] Je peux citer deux garde-fous de mon dépôt qui jouent vraiment, et dire lequel ne joue pas dans le ②.
 
 > 📍 **Le Comptoir après EX-05.** Sa boucle mord pour de vrai : un faux pas d'arrondi est rattrapé par un test chiffré, en local puis en CI, et un vert truqué se voit. Reste à confier du travail à un agent sans lâcher la main. Prochaine brique : la laisse (chapitre 07) ; la conduite d'un agent en mode plan se joue hors salle, à l'étape E5 du TP-01.
+
+**Ce que tu en retires.**
+
+La boucle ne répare que ce qu'un capteur voit, et aucun garde-fou d'écriture ne peut inventer le sens retiré d'une spec. Un vert n'est donc utile que si le contrat et les assertions qui le protègent sont encore entiers.
 
 <details>
 <summary>Voir la correction</summary>

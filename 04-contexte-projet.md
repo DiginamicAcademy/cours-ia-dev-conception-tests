@@ -243,6 +243,10 @@ Et c'est pour ça qu'un `AGENTS.md` d'une page est la seule exception à la règ
 
 > En salle le 2 décembre, ce bloc tient 25 min. Les minutes d'étapes ci-dessous sont des repères à chronométrer, pas des mesures.
 
+**Pourquoi cet exercice.**
+
+Un `AGENTS.md` n'est utile que s'il change réellement le comportement d'un agent qui ne connaît ni ton projet ni ton historique. Tu vas donc le faire passer par le même régime que du code : une première version, un test en conditions réelles, un échec observé, puis une itération.
+
 Votre dépôt est équipé depuis EX-03 (les portes tournent). Il ne connaît pas encore vos règles. Vous allez écrire son `AGENTS.md`, puis **le faire valider par une machine qui ne sait rien**.
 
 **1. Rédigez le fichier (15 min).** Les cinq rubriques de 4.2, une page maximum. Vous pouvez vous inspirer de l'exemple de 4.2, mais pas le recopier : il doit décrire *votre* dépôt, celui que vous avez équipé.
@@ -268,6 +272,10 @@ Votre dépôt est équipé depuis EX-03 (les portes tournent). Il ne connaît pa
 **Débrief (5 min, collectif) :** quelles lignes ont sauvé la session, lesquelles n'ont rien changé, et lesquelles on coupe.
 
 > 📍 **Le Comptoir après EX-04.** Il sait lire ses propres règles : l'`AGENTS.md` tient sur une page, et une session d'IA fraîche y obéit sans aide. Les portes et le contrat sont en place ; il reste à voir s'ils tiennent sous la pression d'une vraie boucle. Prochaine brique : **EX-05** (chapitre 05), la CI qui mord.
+
+**Ce que tu en retires.**
+
+Un `AGENTS.md` n'est pas validé parce qu'il est bien rédigé, mais parce qu'une session fraîche respecte mieux le dépôt grâce à lui. Sa qualité se mesure dans la trace laissée par l'agent, puis dans la ligne que tu simplifies ou corriges.
 
 <details>
 <summary>Voir la correction</summary>

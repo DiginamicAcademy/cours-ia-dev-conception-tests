@@ -219,6 +219,10 @@ Le schéma ne dit pas « prompt = mal, spec = bien ». Il dit une chose plus u
 
 ### EX-06 — Réécrire, repérer, optimiser (15 min)
 
+**Pourquoi cet exercice.**
+
+Un bon prompt ne rend pas l'IA plus intelligente : il la branche sur des fichiers, des règles et des échecs qui existent déjà. Tu vas transformer une demande vague en consigne exploitable, puis repérer le moment où la bonne réponse n'est plus un nouveau prompt mais une règle durable dans l'environnement.
+
 Trois manches. Les deux premières se font seul, la troisième en binômes.
 
 **① Réécriture (4 min).** Voici la demande d'un collègue, telle quelle :
@@ -284,6 +288,10 @@ Puis pariez à voix haute : **combien d'itérations** votre duo (1) + (2) récl
 - [ ] Pour ②, je peux dire *où* chaque information manquante aurait dû vivre (le prompt, `AGENTS.md`, ou un `.feature`).
 - [ ] Mon duo (③) contient une ligne d'environnement, pas seulement une plus belle phrase.
 - [ ] Je sais dire pourquoi « ne rien casser » n'est pas une contrainte, et ce qui la remplace.
+
+**Ce que tu en retires.**
+
+Le nombre d'itérations se pilote par le contexte initial et les capteurs, pas par une formule magique. Quand la même correction revient, le prochain livrable est souvent une règle d'environnement qui rend le prompt inutile.
 
 <details>
 <summary>Voir la correction</summary>

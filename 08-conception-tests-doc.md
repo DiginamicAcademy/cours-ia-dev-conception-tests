@@ -223,6 +223,10 @@ La préséance tient en une phrase : **sur un fait, si un humain et un capteur 
 
 ### EX-08 — Le test miroir (15 min)
 
+**Pourquoi cet exercice.**
+
+Des tests générés depuis le code risquent de recopier ses bugs comme s'ils étaient le comportement attendu. Tu vas comparer deux sources de vérité - l'implémentation et le contrat - puis saboter le plafond pour mesurer ce que ta suite voit réellement, au-delà de son taux de couverture.
+
 Voici la fonction de pénalité du comptoir, **produite par une IA depuis la phrase du client** (« une pénalité par jour de retard, le week-end ne compte pas, et on ne veut pas que ça explose »), et **relue à la vite** :
 
 ```ts
@@ -308,6 +312,10 @@ src/penalite.ts:6:29   NumberLiteral   15 → 20   SURVIVED
 - [ ] Je sais expliquer ce que `SURVIVED` apprend sur la **suite**, pas sur le code.
 - [ ] Je montre, sur ce cas, en quoi 100 % de couverture n'a rien garanti (promesse du ch. 01).
 - [ ] J'ai vérifié ma correction avec `npx vitest run`, et elle passe **sans** le sabotage.
+
+**Ce que tu en retires.**
+
+La valeur d'un test dépend de sa source de vérité, pas de son auteur : le code produit un miroir, le contrat produit un capteur. La couverture dit ce que la suite touche ; le mutation testing et les scénarios disent ce qu'elle sait contredire.
 
 <details>
 <summary>Voir la correction</summary>

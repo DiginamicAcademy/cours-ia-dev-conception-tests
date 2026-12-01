@@ -349,6 +349,8 @@ AssertionError: plafond f1 : 15,00 € — expected 18 to be 15
 
 ### EX-02 — Rendez cet échec comestible (10 min)
 
+**Pourquoi cet exercice.** Dans une boucle de correction, le message d'échec devient la prochaine consigne donnée à l'IA. Un booléen et un "expected false to be true" signalent un rouge, mais ne disent ni la règle cassée ni l'écart à réparer : tu vas transformer ce rouge muet en diagnostic exploitable.
+
 Le test suivant est passé par toutes les CI du monde. Voilà ce qu'il produit :
 
 ```ts
@@ -417,6 +419,8 @@ Ce qui a changé, et pourquoi ça compte :
 
 </details>
 
+**Ce que tu en retires.** Un bon échec est déjà une consigne de correction : règle, attendu, reçu. Et un test n'est un capteur que s'il peut redevenir rouge quand la règle qu'il protège est cassée.
+
 ## 3.5 Le piège du « tout au vert »
 
 Revenons à notre couverture à 100 %.
@@ -474,6 +478,8 @@ Le détail qui fâche, sur le dépôt nu : l'agent n'a **pas** échoué. Il a *
 C'est la démonstration la plus rentable de la journée. Le gain ne s'achète pas dans la formulation du prompt : il s'achète dans les vingt minutes de réglage du dépôt. **Environnement > prompt.**
 
 ### EX-03 — Équiper le dépôt nu (45 min, binômes en sous-groupes)
+
+**Pourquoi cet exercice.** Le chapitre 03 a dit ce qu'est une porte de qualité : un capteur exécutable, plus un message d'échec lisible. Ici, on la monte de ses mains, une fois, pour savoir ce qu'elle coûte et ce qu'elle rapporte. Le dépôt est livré sans aucun outillage : c'est vous qui décidez ce qui vérifie quoi, et c'est vous qui le branchez.
 
 Vous recevez le dépôt « Comptoir de prêt » **livré nu** : service Node/TypeScript (Node 24), couche SQLite **fournie** (`db.ts`, `schema.sql`, connexion `:memory:`), les `.feature` du chapitre 02 dans `features/`. Aucun test, aucune config, aucun pipeline. Et **un secret planqué** quelque part.
 
@@ -632,6 +638,8 @@ jobs:
 **Et le job `audit` qui rouge** : c'est une décision, pas un bruit. Soit on lève la version, soit on assume et on le trace — jamais on ne le passe en `continue-on-error` pour avoir la paix, sinon on a remplacé un capteur par une décoration.
 
 </details>
+
+**Ce que tu en retires.** Tu as installé chaque capteur à la main : tu sais ce qu'il coûte, ce qu'il attrape et ce qu'il ne voit pas. C'est ce panneau qui permettra, au chapitre 05, de laisser une IA coder en boucle sans relire chaque ligne.
 
 ---
 

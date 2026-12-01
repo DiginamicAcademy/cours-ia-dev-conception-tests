@@ -179,6 +179,8 @@ Le fil, encore : **on n'améliore pas le prompt, on construit l'environnement q
 
 ### EX-01 — Repérez les mensonges (15 min)
 
+**Pourquoi cet exercice.** Une production d'IA peut être fausse tout en ayant l'air terminée, et un test vert peut ne rien vérifier du tout. Tu vas t'entraîner à remplacer l'impression "ça a l'air bon" par un capteur capable de contredire le code.
+
 Cinq productions signées « IA ». Pour chacune, **classez-la** parmi : *test qui n'assert rien* / *dépendance fantôme* / *correctif faux mais plausible* / *API inventée* / *correcte* — et **justifiez en une phrase** (ce qui cloche, ou ce qui la rend sûre).
 
 🔧 **Vous pouvez exécuter pour trancher** plutôt que deviner : `npx tsc --noEmit` (les types), `npm view <paquet>` (une dépendance), `npx vitest run` (un test). Les commandes exactes sont au 1.5 ci-dessus.
@@ -230,6 +232,8 @@ const ouverture = new Date(2026, 12, 1);
 - **⑤ Correctif faux mais plausible.** `new Date(2026, 12, 1)` ne lève rien : le mois se compte à partir de 0, donc 12 désigne janvier **2027**. La date est fausse d'un mois et rien ne bronche. Capteur : un test à date fixe, `expect(ouverture.getMonth() + 1).toBe(12)` répond 1.
 
 </details>
+
+**Ce que tu en retires.** Une réponse plausible n'est pas une preuve, et une suite verte n'est pas forcément un capteur. Le bon réflexe est de demander : "qu'est-ce qui peut contredire cette production, et qu'est-ce qui resterait muet si elle était fausse ?"
 
 ---
 

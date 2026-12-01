@@ -2,7 +2,7 @@
 
 # Chapitre 02 — Spec-first : Gherkin comme interface avec l'IA
 
-> **Le TD du chapitre** - quatre étapes, 50 minutes en salle : [énoncé complet](exercices/TD-02/README.md). Le fichier porte les consignes, la projection porte la correction.
+> **Le TD du chapitre** - quatre étapes, 50 minutes en salle. L'énoncé et sa correction sont dans ce fichier ; la projection porte la correction.
 
 > **Dans ce chapitre**, vous apprendrez à :
 >
@@ -21,6 +21,8 @@ On ne donne pas une phrase floue à un junior : il va « faire au mieux » et
 La parade est la même que pour le junior, mais elle devient ici une pièce mécanique : **écrire ce qu'on veut si clair qu'un robot peut le vérifier.** C'est la *spec*. Et le langage qu'une IA lit sans ambiguïté, lisible par le client qui l'a dictée, exécutable par la CI, c'est **Gherkin**.
 
 > Ce chapitre se vit en **TD** : on commence par un exercice *sans le cours*, on corrige ensemble (ce qui fait naître les mots), puis on formalise, puis on refait seul sur un autre cas. Les mains d'abord, le vocabulaire ensuite.
+
+**Pourquoi cet exercice.** Une demande de client laisse des choix ouverts qu'une IA comblera sans te prévenir. Tu vas faire émerger les règles implicites, puis les transformer en scénarios exécutables qui donnent à la machine un vrai critère d'arrêt.
 
 ## Étape 1 — Découverte : le client a parlé (15 min, en binômes, sans le cours)
 
@@ -230,6 +232,8 @@ Feature: Caution sur le prêt de matériel
 Le cas limite est la ligne à surveiller : vendredi → lundi, seuls samedi et dimanche se sont écoulés, **0 jour ouvré**, donc **0 € retenu** et caution rendue entière. Un code qui compterait les jours *calendaires* (2 jours) retiendrait 3 € — c'est exactement le bug qu'un scénario concret empêche l'IA de livrer.
 
 </details>
+
+**Ce que tu en retires.** Une spec utile ne laisse pas la machine choisir le sens, le montant ou le moment où elle a fini. Les scénarios que tu viens d'écrire deviendront au chapitre 03 des portes exécutées à chaque modification.
 
 ---
 
