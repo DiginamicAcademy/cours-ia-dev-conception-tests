@@ -516,7 +516,19 @@ undefined !== 1                     # rouge : src/penalite.ts ne renvoie encore 
 
 ---
 
-### D. Le scénario-contrat : là où l'IA ne peut pas tricher
+### D. La démo, en quatre commandes
+
+```bash
+cd exemples/comptoir-pret
+npm install      # une fois
+npm test         # 9 scénarios, 9 rouges : undefined !== 1
+```
+
+On écrit ensuite `src/penalite.ts` devant la salle, et on relance `npm test` : 9 verts. Pour montrer qu'un scénario porte une décision, on casse une seule ligne - plafond à 20 €, ou samedi compté - et un seul scénario retombe.
+
+---
+
+### E. Le scénario-contrat : là où l'IA ne peut pas tricher
 
 « Le week-end ne compte pas » admet (au moins) deux lectures, toutes deux défendables :
 
@@ -535,7 +547,7 @@ Face à la phrase brute, l'IA choisit une lecture et livre un code qui « march
 
 ---
 
-### E. La règle d'écriture - et le frein de la boucle
+### F. La règle d'écriture - et le frein de la boucle
 
 Un scénario où l'IA ne peut pas tricher a :
 
