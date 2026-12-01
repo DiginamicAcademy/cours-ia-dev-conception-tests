@@ -365,6 +365,15 @@ Ensuite, le chapitre 02 : une spec si claire qu'un robot peut la vérifier.
 Exercice : l'application de la quatrième étape, en individuel.
 
 ---
+## I. Pourquoi une spec, et pourquoi Gherkin
+
+Aucune IA ne devine une tâche mal décrite. Ce qui n'est pas écrit, elle l'invente - et elle l'invente avec assurance.
+
+Écrire la spec n'est donc pas de la paperasse pour la machine : c'est d'abord se rendre explicite à soi-même ce que la tâche a de particulier. Tant qu'on ne sait pas le dire, on ne sait pas le déléguer.
+
+Gherkin est ce langage-là : des phrases courtes, un cadre imposé (Given / When / Then), et un format qu'un outil peut exécuter. Décrire et vérifier deviennent le même geste.
+
+---
 <!-- _class: statement -->
 
 > « Quand quelqu'un rend un vélo en retard, il doit payer une pénalité. Mais le week-end, ça ne compte pas. Et on ne veut pas que ça explose. »
@@ -373,7 +382,7 @@ Ce n'est pas encore une spécification : ni le montant, ni le point de départ d
 
 ---
 
-## I. Le chapitre se vit en TD - quatre étapes
+## II. Le chapitre se vit en TD - quatre étapes
 
 1. Découverte - 15 min : la phrase du client, sans ouvrir le cours
 2. Correction - 10 min : les mots naissent de vos listes
@@ -384,7 +393,7 @@ Les mains d'abord, le vocabulaire ensuite.
 
 ---
 
-## II. Étape 1 - Découverte : le client a parlé (15 min, en binômes, sans le cours)
+## III. Étape 1 - Découverte : le client a parlé (15 min, en binômes, sans le cours)
 
 Comptoir de prêt municipal (vélos et matériel), la demande du responsable, telle qu'elle est arrivée :
 
@@ -437,7 +446,7 @@ Ce n'est pas une syntaxe qu'on vous tombe dessus : c'est la forme naturelle d'u
 
 ---
 
-## III. Étape 3 - Le cours (15 min)
+## IV. Étape 3 - Le cours (15 min)
 
 > Contrat (f1 - retards) :
 > - pénalité de **1,50 € par jour de retard**, un jour ouvré (lundi-vendredi) écoulé entre la date de retour attendue et la date de rendu, **les deux bornes exclues** - donc le week-end ne compte jamais ;
@@ -622,7 +631,7 @@ Feature: Caution sur le prêt de matériel
 
 ---
 
-## IV. On repart avec
+## V. On repart avec
 
 - Une phrase floue ne se donne pas à une IA - elle se contractualise en Given / When / Then.
 - Un scénario qui tient : chiffres concrets, résultat explicite, un cas négatif.
