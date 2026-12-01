@@ -365,6 +365,13 @@ Ensuite, le chapitre 02 : une spec si claire qu'un robot peut la vérifier.
 Exercice : l'application de la quatrième étape, en individuel.
 
 ---
+<!-- _class: statement -->
+
+> « Quand quelqu'un rend un vélo en retard, il doit payer une pénalité. Mais le week-end, ça ne compte pas. Et on ne veut pas que ça explose. »
+
+Ce n'est pas encore une spécification : ni le montant, ni le point de départ du retard, ni le sens de « le week-end » n'y sont. Ce qui manque, ce sont autant de décisions que personne n'a prises - et chacune deviendra un bug si elle reste implicite.
+
+---
 ## I. Pourquoi une spec, et pourquoi Gherkin
 
 Aucune IA ne devine une tâche mal décrite. Ce qui n'est pas écrit, elle l'invente - et elle l'invente avec assurance.
@@ -372,13 +379,6 @@ Aucune IA ne devine une tâche mal décrite. Ce qui n'est pas écrit, elle l'inv
 Écrire la spec n'est donc pas de la paperasse pour la machine : c'est d'abord se rendre explicite à soi-même ce que la tâche a de particulier. Tant qu'on ne sait pas le dire, on ne sait pas le déléguer.
 
 Gherkin est ce langage-là : des phrases courtes, un cadre imposé (Given / When / Then), et un format qu'un outil peut exécuter. Décrire et vérifier deviennent le même geste.
-
----
-<!-- _class: statement -->
-
-> « Quand quelqu'un rend un vélo en retard, il doit payer une pénalité. Mais le week-end, ça ne compte pas. Et on ne veut pas que ça explose. »
-
-Ce n'est pas encore une spécification : ni le montant, ni le point de départ du retard, ni le sens de « le week-end » n'y sont. Ce qui manque, ce sont autant de décisions que personne n'a prises - et chacune deviendra un bug si elle reste implicite.
 
 ---
 
