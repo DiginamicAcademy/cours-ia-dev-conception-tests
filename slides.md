@@ -72,7 +72,9 @@ Poser le cadre avant d'ouvrir un fichier
 
 Le questionnaire d'auto-positionnement - huit questions, non noté - a calibré la journée : les binômes en viennent, et le rythme aussi.
 
-On le reprend maintenant, une question après l'autre. Aucune bonne réponse, aucune note. Mais chaque réponse dit quel chapitre de la journée vous regarde, et je le dis à chaque diapositive.
+On le reprend maintenant, une question après l'autre. Aucune bonne réponse, aucune note. La dernière diapositive du bloc dit ce que vos huit réponses racontent de la salle.
+
+Deux sigles, pour que personne ne décroche : TDD, Test-Driven Development (le test s'écrit avant le code) ; BDD, Behaviour-Driven Development (les scénarios s'écrivent avant le code).
 
 ---
 
@@ -83,8 +85,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - C. Souvent, dans une bonne partie de mes tâches de code.
 - D. Tous les jours, c'est devenu mon réflexe de départ.
 
-**Où ça vous place :** Aucune réponse ne change le programme. La journée ne part pas de votre habitude de l'IA, elle part de ce qu'elle ne sait pas dire (chapitre 01). Les D sont les plus exposés : c'est sur eux que le chapitre 06 casse les réflexes de prompt.
-
 ---
 
 **2. Où vous situez-vous avec les tests automatisés ?**
@@ -93,8 +93,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - B. J'ai déjà exécuté des tests écrits par d'autres.
 - C. J'ai déjà écrit des tests pour mon propre code.
 - D. J'écris régulièrement des tests, parfois avant le code (TDD).
-
-**Où ça vous place :** La question qui compte le plus aujourd'hui. Sans capteur exécutable, rien ne se délègue. Les A et les B ne sont pas en retard : le test, on l'écrira avec la machine, pas à la main (chapitre 02, puis les portes du 03). TDD, Test-Driven Development : le test s'écrit avant le code, et il doit échouer d'abord.
 
 ---
 
@@ -105,8 +103,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - C. Je suis à l'aise, y compris sur des branches et des conflits.
 - D. Très à l'aise, c'est mon outil de travail quotidien.
 
-**Où ça vous place :** Les A tiennent la journée : toute commande tapée est écrite dans les supports, et l'atelier EX-A se fait en binôme pour cette raison. Les C et les D portent le binôme sur la frappe - la moitié qui compte est le jugement (chapitres 03 et 05).
-
 ---
 
 **4. Votre aisance avec JavaScript ou TypeScript (la stack du cours) ?**
@@ -115,8 +111,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - B. Je lis du JS et j'écris des scripts simples.
 - C. Je développe en JS/TS sur des projets réels.
 - D. À l'aise avec TypeScript typé et son outillage (npm, tests, lint).
-
-**Où ça vous place :** La stack du jour est TypeScript et Node. Les A lisent beaucoup et écrivent juste : l'atelier ne demande pas de concevoir une application. Les D trouveront leur compte au chapitre 04, le contexte, et au 05, la boucle.
 
 ---
 
@@ -127,8 +121,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - C. J'ai déjà utilisé Gherkin ou un format BDD.
 - D. Oui, et je fais tourner ces scénarios en tests automatisés.
 
-**Où ça vous place :** Gherkin et Given-When-Then, c'est le chapitre 02, et il ne présuppose rien : avoir écrit des critères d'acceptation en prose, c'est exactement la porte d'entrée. BDD, Behaviour-Driven Development : les scénarios s'écrivent avant le code, et ils décident de ce qui est fini. Ce que la journée y ajoute, c'est qu'ils deviennent exécutables.
-
 ---
 
 **6. Quand une IA vous produit un bout de code, que faites-vous en général avant de l'accepter ?**
@@ -137,8 +129,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - B. Je le lis et je teste à la main quelques cas.
 - C. Je vérifie la doc / les types des API qu'il utilise.
 - D. Je le passe par des tests automatisés qui décident si c'est bon.
-
-**Où ça vous place :** Celle-là se corrige dans vingt minutes, avec un exemple qui a l'air bon. A n'est pas une faute : c'est le public du chapitre 01. La parade n'est pas de mieux lire, c'est une commande (chapitre 03).
 
 ---
 
@@ -149,8 +139,6 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - C. Oui, plusieurs, mais sans tests ni CI.
 - D. Oui, avec tests, CI et démarche de qualité.
 
-**Où ça vous place :** Les A font l'atelier complet, il est cadré poste par poste. Les D pousseront le TP en bonus à J+15, et trouveront leur limite au chapitre 09 : ce que la réglementation impose à un dépôt qui tourne.
-
 ---
 
 **8. Qu'attendez-vous principalement de cette journée ?**
@@ -160,11 +148,22 @@ On le reprend maintenant, une question après l'autre. Aucune bonne réponse, au
 - C. De la pratique : construire un vrai projet encadré, de bout en bout.
 - D. De la rigueur : sécuriser, tester, encadrer l'IA (qualité, sécurité, réglementation).
 
-**Où ça vous place :** Vos réponses dessinent la salle. A, le chapitre 01 ouvre pour vous. B, le 02 et le 04 sont votre matière. C, l'atelier EX-A et le chapitre 05. D, le 03, le 08 et le 09. Quand vous voulez bien faire le TP, dites-le : c'est à cette réponse que je saurai où vous reprendre.
+---
+
+## I. Où se situe la salle
+
+Chaque question avait quatre réponses. Reprenez vos huit lignes : elles ne disent pas la même chose partout, mais elles penchent.
+
+- **Tendance A, les bases.** Vous découvrez, ou presque. On commence par ce que l'IA fait bien et ce qu'elle invente (chapitre 01), puis vous écrivez la première spec (02).
+- **Tendance B, la méthode.** Vous bricolez sans cadre. Vous repartez avec un cadre : spec-first, portes de qualité, revue de ce que l'IA produit (02, 03, 04).
+- **Tendance C, la pratique.** Vous codez, vous testez, le terminal ne vous fait pas peur. Votre journée, c'est l'atelier EX-A et la boucle qui rend la CI parlante (05).
+- **Tendance D, la rigueur.** C'est déjà votre quotidien. Vous venez chercher la laisse : agents sous contrôle (07), documentation et réglementation (08, 09).
+
+Un profil mélangé est le cas le plus courant, et c'est prévu : le binôme met justement un A avec un D.
 
 ---
 
-## I. Le junior sans mémoire
+## II. Le junior sans mémoire
 
 Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augmentation. Mais :
 
@@ -176,7 +175,7 @@ Il code vite, il code beaucoup, il ne se plaint jamais, il ne demande pas d'augm
 
 ---
 
-## II. La thèse du cours
+## III. La thèse du cours
 
 > Tout ce cours tient dans une phrase : environnement > prompt.
 
