@@ -2,7 +2,7 @@
 marp: true
 theme: default
 style: |
-  section {background-color: #121114}
+  section {background-color: #121114; font-size: 20px}
   h1,h2,h3 {color: #8393f0}
   p,ul,li,td,th {color: #ccc}
   section table {font-size: 0.85em}
