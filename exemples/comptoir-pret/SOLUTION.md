@@ -11,7 +11,7 @@ Le dossier est livré avec `src/penalite.ts` qui ne renvoie rien. Mesuré le 01/
 32 steps (9 failed, 5 skipped, 18 passed)
 ```
 
-et le message qui compte, sur le premier scénario :
+et le message qui compte, sur le premier scénario de `retards.feature` :
 
 ```text
 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
@@ -88,4 +88,16 @@ export function retenueCaution(jours: number, regle: boolean): number | null {
 
 ## Casser la démonstration exprès
 
-Pour montrer qu'un seul scénario attrape une décision, et pas un autre : changer `PLAFOND` à `20`, relancer, et regarder quel scénario rougit seul. Puis compter le samedi en remplaçant `jour >= 1 && jour <= 5` par `true` : c'est le scénario du week-end qui tombe, et lui seul.
+Pour faire tomber exactement un scénario, remplacer `if (!regle) return null;` par `if (!regle) return 0;`, puis relancer `npm test` ou `npm run bdd`. Mesuré le 02/12/2026 :
+
+```text
+9 scenarios (1 failed, 8 passed)
+32 steps (1 failed, 1 skipped, 30 passed)
+```
+
+Le scénario en échec est `La caution n'est pas rendue tant que la pénalité court`, avec `0 !== null`.
+
+Les deux autres casses ne font pas tomber un seul scénario :
+
+- `PLAFOND` à `20` : 2 scénarios échouent, avec `18 !== 15` sur la caution et `20 !== 15` sur le plafond ;
+- `jour >= 1 && jour <= 5` remplacé par `true` : 3 scénarios échouent, avec `2 !== 0`, `3 !== 1` et `20 !== 14`.
