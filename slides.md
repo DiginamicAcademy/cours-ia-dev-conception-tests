@@ -740,34 +740,51 @@ AssertionError: expected false to be true
 
 - Contrat f1 (chapitre 02) : **1,50 € par jour ouvré de retard, plafond 15 € par prêt.**
 - `calculerFrais` renvoie notamment `penalite` (le montant dû, en euros) et `ok`.
-- Réécrivez ce test pour qu'un agent qui lit sa sortie sache **quelle règle** a échoué, **quel montant** était attendu et **quel montant** a été rendu.
-- Sans changer le comportement testé, avec les mêmes données d'entrée, et aucun chiffre que l'énoncé ne contient.
 
 ---
 
-### A. Avant de rendre, cochez
+### A. Sans écrire de code : laquelle de ces sorties vous laisse corriger seul ?
 
-- [ ] Le nom du test porte la règle et le cas, pas « frais ».
-- [ ] La sortie contient à la fois le montant attendu et le montant reçu.
-- [ ] Un collègue qui n'a pas lu le code peut dire ce qui est cassé.
-- [ ] Si je casse `calculerFrais` (par exemple en retirant le plafond), ce test vire au rouge.
+Trois façons de raconter le même échec. Laquelle permet à un agent de repartir sans vous poser une seule question ?
+
+- **A.** `FAIL frais - expected false to be true`
+- **B.** `FAIL f1 · 12 jours ouvrés → pénalité plafonnée à 15,00 € - attendu 15.00, reçu 18.00`
+- **C.** `FAIL f1 - reçu 18.00`
+
+Dites en une phrase ce que B contient, et que les deux autres n'ont pas.
+
+---
+
+### B. Ensuite, on ne remplit que trois trous
+
+```ts
+test('________________________________', () => {
+  const { penalite } = calculerFrais({ type: 'velo', joursOuvres: 12 });
+  expect(penalite).toBe(______);
+});
+```
+
+- Même entrée que le test livré, rien d'autre ne change, aucun chiffre que l'énoncé ne contient.
+- Pourquoi lit-on `penalite` plutôt que `ok` ?
+- 🎯 Avant de rendre : je sais dire ce qui est cassé sans relire le code, et si je retire le plafond du calcul, ce test vire au rouge.
 
 ---
 <!-- _class: correction -->
 
 ## EX-03 - correction
 
+La bonne sortie, c'est **B** : elle nomme la règle, donne l'attendu et le reçu. A ne dit même pas quelle règle a échoué ; C ne dit pas ce qui était attendu.
+
 ```ts
 test('f1 · 12 jours ouvrés de retard → pénalité plafonnée à 15,00 €', () => {
   const { penalite } = calculerFrais({ type: 'velo', joursOuvres: 12 });
-  expect(penalite, "plafond f1 : 15,00 €").toBe(15.00);
+  expect(penalite).toBe(15.00);
 });
 ```
 
-- Le nom porte la règle (f1), le cas (12 jours ouvrés) et l'attendu (15,00 €) : la ligne du `FAIL` est déjà à moitié la correction.
+- Le nom porte la règle (f1), le cas (12 jours ouvrés) et l'attendu (15,00 €) : la ligne du `FAIL` est déjà à moitié la correction.
 - L'assertion porte sur la valeur métier (`penalite`), pas sur un booléen de confort (`ok`) - un booléen ne dit jamais *combien*.
-- Le message nomme la règle, donc la prochaine itération de l'agent est ciblée.
-- Dernière case de la checklist : un test qui ne rougit pas quand on casse le code n'est pas un capteur, c'est une décoration.
+- Un test qui ne rougit pas quand on casse le code n'est pas un capteur, c'est une décoration.
 
 ---
 

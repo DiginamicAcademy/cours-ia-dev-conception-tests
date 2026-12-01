@@ -349,7 +349,7 @@ AssertionError: plafond f1 : 15,00 € — expected 18 to be 15
 
 ### EX-03 — Rendez cet échec comestible (10 min)
 
-Le test suivant est passé par toutes les CI du monde. Voilà ce qu'il produit :
+Le test suivant est passé par toutes les CI du monde. Voilà ce qu'il produit :
 
 ```ts
 // src/frais.test.ts — tel que livré par l'IA
@@ -365,20 +365,37 @@ $ npx vitest run
 AssertionError: expected false to be true
 ```
 
-Rappel du contrat f1 (chapitre 02) : **1,50 € par jour ouvré de retard, plafond 15 € par prêt.** On vous dit que `calculerFrais` renvoie un objet contenant notamment `penalite` (le montant dû, en euros) et `ok`.
+Rappel du contrat f1 (chapitre 02) : **1,50 € par jour ouvré de retard, plafond 15 € par prêt.** On vous dit que `calculerFrais` renvoie un objet contenant notamment `penalite` (le montant dû, en euros) et `ok`.
 
-**Votre tâche :** réécrivez ce test pour qu'un agent qui lit sa sortie sache **quelle règle** a échoué, **quel montant** était attendu et **quel montant** a été rendu. Trois contraintes : ne changez pas le comportement testé, gardez les mêmes données d'entrée, et ne mettez aucun chiffre que l'énoncé ne contient pas.
+**D'abord, sans écrire de code.** Trois façons de raconter le même échec :
 
-🔧 Pour vérifier votre version : `npx vitest run` — lancez-la et lisez votre propre sortie à voix haute. Est-ce qu'elle se suffit à elle-même ?
+- **A.** `FAIL frais - expected false to be true`
+- **B.** `FAIL f1 · 12 jours ouvrés → pénalité plafonnée à 15,00 € - attendu 15.00, reçu 18.00`
+- **C.** `FAIL f1 - reçu 18.00`
 
-🎯 **Avant de rendre, cochez :**
-- [ ] Le nom du test porte la règle et le cas, pas « frais ».
+Laquelle permet à un agent de repartir sans vous poser une seule question ? Dites en une phrase ce qu'elle contient, et que les deux autres n'ont pas.
+
+**Ensuite, on ne remplit que trois trous.** Même entrée que le test livré, rien d'autre ne change, aucun chiffre que l'énoncé ne contient :
+
+```ts
+test('________________________________', () => {
+  const { penalite } = calculerFrais({ type: 'velo', joursOuvres: 12 });
+  expect(penalite).toBe(______);
+});
+```
+
+Et une question qui ne se remplit pas avec du code : pourquoi lit-on `penalite` plutôt que `ok` ?
+
+🎯 **Avant de rendre, cochez :**
+- [ ] Le nom de mon test porte la règle et le cas, pas « frais ».
 - [ ] La sortie contient à la fois le montant attendu et le montant reçu.
 - [ ] Un collègue qui n'a pas lu le code peut dire ce qui est cassé.
 - [ ] Si je casse `calculerFrais` (par exemple en retirant le plafond), ce test vire au rouge.
 
 <details>
 <summary>Voir la correction</summary>
+
+La bonne sortie, c'est **B** : elle nomme la règle, donne l'attendu et le reçu. A ne dit même pas quelle règle a échoué ; C ne dit pas ce qui était attendu.
 
 ```ts
 // src/frais.test.ts
@@ -387,16 +404,16 @@ import { calculerFrais } from './frais.js';
 
 test('f1 · 12 jours ouvrés de retard → pénalité plafonnée à 15,00 €', () => {
   const { penalite } = calculerFrais({ type: 'velo', joursOuvres: 12 });
-  expect(penalite, "plafond f1 : 15,00 €").toBe(15.00);
+  expect(penalite).toBe(15.00);
 });
 ```
 
-Ce qui a changé, et pourquoi ça compte :
+Ce qui a changé, et pourquoi ça compte :
 
-- **Le nom** porte la règle (f1), le cas (12 jours ouvrés) et l'attendu (15,00 €) : la ligne du `FAIL` est déjà à moitié la correction.
+- **Le nom** porte la règle (f1), le cas (12 jours ouvrés) et l'attendu (15,00 €) : la ligne du `FAIL` est déjà à moitié la correction.
 - **L'assertion porte sur la valeur métier** (`penalite`), pas sur un booléen de confort (`ok`) — un booléen ne dit jamais *combien*.
 - **Le message** nomme la règle, donc la prochaine itération de l'agent est ciblée.
-- **Dernier point de la checklist** : c'est le vrai test de qualité du test. Un test qui ne rougit pas quand on casse le code n'est pas un capteur, c'est une décoration (promesse tenue au chapitre 08).
+- **Dernier point de la checklist** : c'est le vrai test de qualité du test. Un test qui ne rougit pas quand on casse le code n'est pas un capteur, c'est une décoration (promesse tenue au chapitre 08).
 
 </details>
 
