@@ -620,11 +620,6 @@ Feature: Caution sur le prêt de matériel
 
 Confier la vérification à une commande, pas à votre œil
 
-- Une porte de qualité, c'est un capteur qui parle
-- Ce que chaque forme de sortie vous coûte
-- Le panneau de capteurs JavaScript / TypeScript
-- Le piège du « tout au vert »
-
 Exercice : EX-03 (10 min), imbriqué dans le cours, correction projetée.
 
 ---
