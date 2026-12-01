@@ -494,6 +494,8 @@ Un scénario qui répète la même forme avec des chiffres différents devient u
 
 ### C. De la phrase à l'exécution : @cucumber/cucumber
 
+> **Depuis `exemples/comptoir-pret`** (Node 24 recommandé).
+
 Un `.feature` n'est pas un document : c'est un **programme**. Le chaînon entre la phrase lisible et le code qui calcule, c'est la *step definition*.
 
 - `features/retards.feature` - ce que lit le client
@@ -685,6 +687,8 @@ Un excellent prompt explique ce que vous voulez ; un bon capteur dit ce qui est
 
 ## IV. Deux échecs qui instruisent
 
+> **Sur un projet équipé, comme à l'EX-03** (`exercices/EX-03`).
+
 ```bash
 $ npx vitest run
  FAIL  src/frais.test.ts > f1 · 12 jours ouvrés de retard → pénalité plafonnée
@@ -703,6 +707,8 @@ $ npx eslint src/routes.ts
 ---
 
 ## V. Le piège du « tout au vert »
+
+> **Sur un projet équipé, comme à l'EX-03** (`exercices/EX-03`).
 
 ```bash
 $ npx vitest run --coverage
@@ -847,6 +853,8 @@ Et rien d'autre : aucun test, aucune config, aucun pipeline. Le but n'est pas d
 
 ## Ce qu'on installe : tout le chapitre, en commandes
 
+> **Tout se lance dans `exercices/EX-03`**, le dépôt nu.
+
 ```bash
 npm install --save-dev vitest @vitest/coverage-v8      # le comportement chiffré
 npm install --save-dev @cucumber/cucumber tsx          # le contrat métier
@@ -863,6 +871,8 @@ Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `
 
 ## A1 - Les capteurs qui parlent (20 min)
 
+> **Dans `exercices/EX-03`**, après `npm install`.
+
 1. Vitest : un script `test`, puis **un** test chiffré sur la pénalité (f1). Vérifiez : `npx vitest run`.
 2. Cucumber : la config de chargement TypeScript est fournie. Vérifiez : `npm test`.
 3. Le trio de lecture : ESLint, Prettier, `tsc --noEmit` en strict. Vérifiez : `npx eslint .`, `npx prettier --check .`, `npx tsc --noEmit`.
@@ -875,6 +885,8 @@ Plus `.github/workflows/ci.yml` avec **4 jobs séparés**, et le `strict` dans `
 <!-- _class: exercise -->
 
 ## A2 - La porte qui ne se saute pas (20 min)
+
+> **Toujours dans `exercices/EX-03`** ; gitleaks s'installe à part (`winget` ou `brew`).
 
 4. gitleaks : `gitleaks detect`. La clé trouvée est fictive. Dites **quel fichier, quelle ligne**, et ce qu'on fait d'une clé trouvée. (binaire à part : `winget install Gitleaks.Gitleaks` sous Windows, `brew install gitleaks` sous macOS)
 5. Boucle locale : hook `pre-commit` qui passe par lint-staged.
@@ -1033,6 +1045,8 @@ Ce qu'on n'y met pas :
 
 ## V. L'exemple complet : le dépôt « Comptoir de prêt »
 
+> **Commandes déclarées pour ta copie d'`exercices/EX-03`** (EX-04).
+
 
 ```markdown
 # Comptoir de prêt - consignes agent
@@ -1107,6 +1121,8 @@ Ouvrez sur le dépôt une session d'IA **fraîche** : aucune conversation repre
 <!-- _class: exercise -->
 
 ## EX-04 étape 3 - Itérez, puis rejouez
+
+> **Dans ta copie d'`exercices/EX-03`.**
 
 - Corrigez le fichier : une ligne de plus, une ligne coupée, une ligne reformulée en interdit.
 - **Rejouez la même tâche dans une autre session fraîche.** Le fichier qui a fait la différence entre les deux sessions, c'est celui que vous cherchiez.
@@ -1195,6 +1211,8 @@ Retirez l'humain : le log n'est plus lu pour décider, il est recraché tel que
 
 ## II. Séparer, structurer, artifacter
 
+> **Le fichier `.github/workflows/ci.yml` de `exemples/boucle-ci`.**
+
 ```yaml
 jobs:
   tests:                        # 4 jobs parallèles : tests, lint-types, audit, secrets
@@ -1213,6 +1231,8 @@ jobs:
 ---
 
 ## III. La boucle, cinq cases
+
+> **Depuis `exemples/boucle-ci`.**
 
 ```text
 l'agent code et pousse → CI (4 jobs)
@@ -1247,6 +1267,8 @@ l'agent code et pousse → CI (4 jobs)
 
 ## V. Démo 1 - on pousse le rouge (2 min)
 
+> **Depuis `exemples/boucle-ci`, sur le dépôt jetable publié sur GitHub.**
+
 Un bug d'arrondi classique, le test déjà écrit. Cette fois, on ne le corrige pas nous-mêmes : on regarde la machine le faire.
 
 ```ts
@@ -1265,6 +1287,8 @@ $ gh run watch
 ---
 
 ## VI. Démo 2 - le verdict (3 min)
+
+> **Toujours dans `exemples/boucle-ci`.**
 
 ```text
 X tests
@@ -1302,6 +1326,8 @@ Rien n'est reformulé par un humain ; laisse active : écriture interdite dans
 ---
 
 ## VIII. Démo 4 - le correctif et le re-run (7 min)
+
+> **Toujours dans `exemples/boucle-ci`.**
 
 ```diff
 - return Math.floor(euros * 100);
@@ -1375,6 +1401,8 @@ npx vitest run && git push && gh run watch
 <!-- _class: exercise -->
 
 ## EX-05 - ② l'exigence réellement ambiguë (12 min)
+
+> **Dans ta copie d'`exercices/EX-03`, avec les fichiers d'`exercices/EX-05` copiés.**
 
 Dans `features/retards.feature` (ch. 02), enlevez ce qui la rendait précise :
 
