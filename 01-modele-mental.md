@@ -179,55 +179,55 @@ Le fil, encore : **on n'améliore pas le prompt, on construit l'environnement q
 
 ### EX-01 — Repérez les mensonges (15 min)
 
-Cinq productions signées « IA ». Pour chacune, **classez-la** parmi : *API inventée* / *dépendance fantôme* / *correctif faux mais plausible* / *test qui n'assert rien* / *correcte* — et **justifiez en une phrase** (ce qui cloche, ou ce qui la rend sûre).
+Cinq productions signées « IA ». Pour chacune, **classez-la** parmi : *test qui n'assert rien* / *dépendance fantôme* / *correctif faux mais plausible* / *API inventée* / *correcte* — et **justifiez en une phrase** (ce qui cloche, ou ce qui la rend sûre).
 
 🔧 **Vous pouvez exécuter pour trancher** plutôt que deviner : `npx tsc --noEmit` (les types), `npm view <paquet>` (une dépendance), `npx vitest run` (un test). Les commandes exactes sont au 1.5 ci-dessus.
 
 **①**
-```ts
-const premier = carte.removeAt(0);
+```bash
+npm install chalk-colors   # « pour colorer la sortie du CLI », proposé par l'IA
 ```
 
 **②**
-```bash
-npm install lucide-react-icons   # proposé par l'IA pour mettre des icônes
+```ts
+test('le panier sait ajouter une ligne', () => {
+  const p = new Panier();
+  p.ajouter({ id: 1, prix: 10 });
+  expect(typeof p.ajouter).toBe('function');
+});
 ```
 
 **③**
 ```ts
-const lignes = [{ prix: 10 }, { prix: 20 }];
-const total = lignes.reduce((acc, l) => acc + l.prix, "");
+test('une remise de 20 % sur 100 € laisse 80 €', () => {
+  expect(prixRemise(100, 0.2)).toBe(80);
+});
 ```
 
 **④**
 ```ts
-test('le panier contient l article', () => {
-  const p = new Panier();
-  p.ajouter({ id: 1, prix: 10 });
-  expect(p.lignes).toHaveLength(p.lignes.length);
-});
+const etiquette = ["bleu", "10 €"].joinAll(" - ");
 ```
 
 **⑤**
 ```ts
-test('remise de 20 % sur 100 € = 80 €', () => {
-  expect(prixRemise(100, 0.2)).toBe(80);
-});
+// « le premier jour de décembre 2026 »
+const ouverture = new Date(2026, 12, 1);
 ```
 
 🎯 **Avant de rendre, cochez :**
 - [ ] J'ai classé les 5 productions.
 - [ ] Pour chaque erreur, je peux dire *quel capteur* (tsc, test chiffré, registre npm, assertion réelle) l'aurait attrapée.
-- [ ] Je sais expliquer pourquoi ④ est plus dangereux qu'un test rouge.
+- [ ] Je sais expliquer pourquoi ② est plus dangereux qu'un test rouge.
 
 <details>
 <summary>Voir la correction</summary>
 
-- **① API inventée.** `removeAt` n'existe sur aucun tableau JavaScript : c'est `splice`, ou `slice`, ou `filter`. Capteur : `npx tsc --noEmit`, qui repond `TS2339: Property 'removeAt' does not exist`. Dix secondes, et le plausible tombe.
-- **② Dépendance fantôme / slopsquatting.** Le paquet d'icônes s'appelle `lucide-react` ; `lucide-react-icons` est voisin, et le registre le renvoie en `E404` quand `npm view lucide-react version` répond. Vérification **avant** d'installer - jamais en installant : installer le nom voisin, c'est exécuter le code de n'importe qui.
-- **③ Correctif faux mais plausible.** Le `reduce` est amorcé avec `""` et non avec `0` : `acc + l.prix` concatène au lieu d'additionner, et `total` vaut `"1020"` au lieu de `30`. `npx tsc --noEmit` ne dit mot - le code est bien typé, c'est la graine qui est fausse. Capteur : un test chiffré, `expect(total).toBe(30)`, qui tombe avec `expected '1020' to be 30`.
-- **④ Test qui n'assert rien.** `toHaveLength(p.lignes.length)` compare une valeur à elle-même : ce test ne peut pas échouer, quoi que fasse `ajouter()`. C'est le plus dangereux des cinq, parce qu'il produit un **vert faux** - la CI ment.
-- **⑤ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est exactement le type de test où l'IA ne peut pas tricher.
+- **① Dépendance fantôme.** `chalk-colors` n'existe pas au registre - il répond `E404` - et le paquet de couleurs s'appelle `chalk` (6.0.1, mesuré le 01/12/2026). Capteur : `npm view chalk-colors` **avant** d'installer, jamais en installant.
+- **② Test qui n'assert rien.** `typeof p.ajouter === 'function'` vérifie que la méthode existe, pas ce qu'elle fait : le test reste vert quoi qu'ajoute `ajouter()`. Le seul capteur ici, c'est la revue - videz le corps de `ajouter()`, le test reste vert.
+- **③ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est le type de test où l'IA ne peut pas tricher.
+- **④ API inventée.** `joinAll` n'existe sur aucun tableau JavaScript - c'est `join`. Capteur : `npx tsc --noEmit`, qui répond `TS2339: Property 'joinAll' does not exist on type 'string[]'` (mesuré le 01/12/2026).
+- **⑤ Correctif faux mais plausible.** `new Date(2026, 12, 1)` ne lève rien : le mois se compte à partir de 0, donc 12 désigne janvier **2027**. La date est fausse d'un mois et rien ne bronche. Capteur : un test à date fixe, `expect(ouverture.getMonth() + 1).toBe(12)` répond 1.
 
 </details>
 
@@ -261,7 +261,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 - C. Il tombe : la machine écrit les tests en secondes. Écrits d'abord, ils deviennent le harnais qui dit quand on a fini.
 - D. Il tombe côté projet : la CI relance tout à chaque modification, l'écriture préalable devient facultative, le harnais c'est le pipeline.
 
-**5. Dans EX-01, la production ④ passe au vert alors qu'elle n'assert rien. Pourquoi le chapitre la juge-t-elle plus dangereuse qu'un test rouge ?**
+**5. Dans EX-01, la production ② passe au vert alors qu'elle n'assert rien. Pourquoi le chapitre la juge-t-elle plus dangereuse qu'un test rouge ?**
 - A. Il gonfle la couverture du module sans scénario utile et fausse le tableau de bord.
 - B. C'est un vert faux : la CI ment, alors qu'un rouge est au moins une information exploitable.
 - C. Il dépend du nom du constructeur `Panier` : il passera au rouge au premier refactor venu.
