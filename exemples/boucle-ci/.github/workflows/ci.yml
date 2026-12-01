@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Quatre jobs séparés : sur un job rouge, on voit quelle famille a cassé sans
+# ouvrir le log. C'est le point enseigné au chapitre 05 (5.2).
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Les tests, avec un rapport lisible par une machine
+        run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
+      - name: Le diagnostic est conservé quand c'est rouge
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-tests
+          path: reports/
+          if-no-files-found: ignore
+
+  lint-types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint . --max-warnings 0
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gitleaks/gitleaks-action@v2
