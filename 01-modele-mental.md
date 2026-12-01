@@ -185,19 +185,18 @@ Cinq productions signées « IA ». Pour chacune, **classez-la** parmi : *API
 
 **①**
 ```ts
-const plats = _.flattenDeepSafe(carte);
+const premier = carte.removeAt(0);
 ```
 
 **②**
 ```bash
-npm install react-icon-pack   # proposé par l'IA pour mettre des icônes
+npm install lucide-react-icons   # proposé par l'IA pour mettre des icônes
 ```
 
 **③**
 ```ts
-function ttc(ht: number, taux = 0.2): number {
-  return Math.floor(ht * (1 + taux));
-}
+const lignes = [{ prix: 10 }, { prix: 20 }];
+const total = lignes.reduce((acc, l) => acc + l.prix, "");
 ```
 
 **④**
@@ -205,7 +204,7 @@ function ttc(ht: number, taux = 0.2): number {
 test('le panier contient l article', () => {
   const p = new Panier();
   p.ajouter({ id: 1, prix: 10 });
-  expect(p).toBeDefined();
+  expect(p.lignes).toHaveLength(p.lignes.length);
 });
 ```
 
@@ -224,10 +223,10 @@ test('remise de 20 % sur 100 € = 80 €', () => {
 <details>
 <summary>Voir la correction</summary>
 
-- **① API inventée.** `flattenDeepSafe` n'existe pas chez Lodash (c'est `flattenDeep`). Capteur : `npx tsc --noEmit` (propriété inconnue).
-- **② Dépendance fantôme / slopsquatting.** Le paquet réel est `react-icons` ; le nom proposé est voisin. Vérification `npm view react-icon-pack` (404) contre `npm view react-icons` (existe), **avant** d'installer — jamais en installant.
-- **③ Correctif faux mais plausible.** `Math.floor` tronque au lieu d'arrondir : `ttc(19.99)` = `Math.floor(19.99 × 1,2)` = **23**, alors qu'un TTC s'arrondit (23,99). Vérif : `node -e "console.log(Math.floor(19.99 * 1.2))"` → 23. Il faut `Math.round`, et un test chiffré (`npx vitest run`) pour le prouver.
-- **④ Test qui n'assert rien.** `toBeDefined()` sur un objet fraîchement construit est toujours vrai : le test passe sans vérifier le comportement. C'est le plus dangereux, parce qu'il produit un **vert faux** — la CI ment.
+- **① API inventée.** `removeAt` n'existe sur aucun tableau JavaScript : c'est `splice`, ou `slice`, ou `filter`. Capteur : `npx tsc --noEmit`, qui repond `TS2339: Property 'removeAt' does not exist`. Dix secondes, et le plausible tombe.
+- **② Dépendance fantôme / slopsquatting.** Le paquet d'icônes s'appelle `lucide-react` ; `lucide-react-icons` est voisin, et le registre le renvoie en `E404` quand `npm view lucide-react version` répond. Vérification **avant** d'installer - jamais en installant : installer le nom voisin, c'est exécuter le code de n'importe qui.
+- **③ Correctif faux mais plausible.** Le `reduce` est amorcé avec `""` et non avec `0` : `acc + l.prix` concatène au lieu d'additionner, et `total` vaut `"1020"` au lieu de `30`. `npx tsc --noEmit` ne dit mot - le code est bien typé, c'est la graine qui est fausse. Capteur : un test chiffré, `expect(total).toBe(30)`, qui tombe avec `expected '1020' to be 30`.
+- **④ Test qui n'assert rien.** `toHaveLength(p.lignes.length)` compare une valeur à elle-même : ce test ne peut pas échouer, quoi que fasse `ajouter()`. C'est le plus dangereux des cinq, parce qu'il produit un **vert faux** - la CI ment.
 - **⑤ Correcte.** Entrée et sortie chiffrées, assertion sur la valeur réelle : c'est exactement le type de test où l'IA ne peut pas tricher.
 
 </details>
@@ -262,7 +261,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 - C. Il tombe : la machine écrit les tests en secondes. Écrits d'abord, ils deviennent le harnais qui dit quand on a fini.
 - D. Il tombe côté projet : la CI relance tout à chaque modification, l'écriture préalable devient facultative, le harnais c'est le pipeline.
 
-**5. Dans EX-01, la production ④ `expect(p).toBeDefined()` passe au vert. Pourquoi le chapitre la juge-t-il plus dangereuse qu'un test rouge ?**
+**5. Dans EX-01, la production ④ passe au vert alors qu'elle n'assert rien. Pourquoi le chapitre la juge-t-elle plus dangereuse qu'un test rouge ?**
 - A. Il gonfle la couverture du module sans scénario utile et fausse le tableau de bord.
 - B. C'est un vert faux : la CI ment, alors qu'un rouge est au moins une information exploitable.
 - C. Il dépend du nom du constructeur `Panier` : il passera au rouge au premier refactor venu.
@@ -297,7 +296,7 @@ Pourquoi pas les autres : c'est l'ordre inversé, le test ne doit pas être éc
 
 Pourquoi pas les autres : la couverture monte, certes, mais elle n'est pas le nombre d'assertions utiles (A) ; ce test ne cassera jamais, et c'est bien le problème (C) ; il passe très vite et très sûrement, sans rien vérifier du comportement du panier (D).
 
-**6 — Réponse : D.** La commande renvoie un E404 là où `npm view react-icons version` répond 5.4.0 : le registre npm est l'arbitre du nom, et il ne coûte qu'une ligne de commande.
+**6 — Réponse : D.** La commande renvoie un E404 là où `npm view react-icons version` répond 5.7.0 (mesuré le 01/12/2026) : le registre npm est l'arbitre du nom, et il ne coûte qu'une ligne de commande.
 
 Pourquoi pas les autres : l'audit travaille sur ce qui est déjà installé, alors que le slopsquatting se joue avant (A) ; le modèle réaffirme son erreur avec la même assurance (B) ; c'est l'installation elle-même qui est le danger (C).
 
