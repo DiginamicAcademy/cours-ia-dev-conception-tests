@@ -11,9 +11,27 @@ style: |
   pre {background-color: #17151a; color: #ccc}
   section.compacte {font-size: 18px}
   blockquote {border: 2px green solid; border-left-width: 15px; padding: 0.5em 15px;font-style: italic }
+  section.intercalaire {text-align: center; font-size: 30px}
+  section.intercalaire h1 {font-size: 1.7em}
 paginate: true
 header: "Exploiter l'IA pour le développement, la conception et les tests"
 footer: "![height:20px](https://raw.githubusercontent.com/DiginamicInternal/PublicAssets/refs/heads/main/Logo-diginamic-color-blk.png)"
+---
+
+<!-- _class: intercalaire -->
+<!-- _header: "" -->
+<!-- _paginate: false -->
+
+# Exploiter l'IA pour le développement, la conception et les tests
+
+Une journée, le 2 décembre · distanciel avec formateur · outillage 100 % gratuit
+
+L'environnement > le prompt.
+
+Pour des développeurs, junior à confirmé · Robin Hotton · CFA Diginamic
+
+Avant de venir : `node --version` (24 ou plus), `opencode --version` (1.19.5)
+
 ---
 
 # 00 - Ouverture
@@ -76,7 +94,15 @@ Le QCM sommatif se passe en salle : 20 questions, sans IA, 20 minutes, à 16:25
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 01 - Le modèle mental
+
+09:10 · 25 min · retour de lecture + EX-01
+
+Auditer 5 sorties d'IA, puis corriger
+
+---
 
 > L'IA affirme que cette fonction existe. En combien de secondes pouvez-vous le vérifier — et comment ?
 
@@ -222,7 +248,15 @@ Ensuite, le chapitre 02 : une spec si claire qu'un robot peut la vérifier.
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 02 - Spec-first : Gherkin comme interface avec l'IA
+
+09:35 · 50 min · mode TD en quatre étapes
+
+Écrire une spec si claire qu'un robot peut la vérifier
+
+---
 
 **Accroche :** « Quelle est la différence entre cette phrase d'un client et un bug ? »
 
@@ -470,11 +504,18 @@ Vendredi → lundi : seuls samedi et dimanche se sont écoulés — **0 jour ou
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 03 - Les portes de qualité
+
+10:40 · 25 min · cours + EX-03 imbriqué (10 min)
+
+Avant / après projetés en captures, pas en démo
+
+---
 
 « Votre CI est verte. Votre code est-il juste pour autant ? »
 
-25 min en salle, EX-03 imbriqué (10 min). Avant / après projetés en captures, pas en démo.
 
 ---
 
@@ -613,7 +654,15 @@ Sur le dépôt nu, l'agent n'a **pas** échoué : il a **terminé**. Le gain s'
 
 ---
 
+<!-- _class: intercalaire -->
+
 # EX-A - Équiper le dépôt nu (40 min)
+
+11:35 · 40 min · atelier intégrateur de la journée, en binômes
+
+Monter de vos mains le panneau du chapitre 03
+
+---
 
 L'atelier intégrateur de la journée : le panneau de capteurs du chapitre 03, monté de vos mains. A1 20 min, A2 20 min, en binômes.
 
@@ -729,11 +778,18 @@ Chaque sous-groupe donne *le* message d'échec dont il est le plus fier, et *le*
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 04 - Ingénierie du contexte
+
+13:30 · cours 15 min, puis EX-B 25 min en binômes
+
+Écrire un `AGENTS.md`, puis le tester en session fraîche
+
+---
 
 « Combien coûte un fichier ouvert "au cas où" dans la fenêtre de contexte ? »
 
-Cours 15 min, puis EX-B 25 min en binômes : un `AGENTS.md` écrit, puis testé en session fraîche.
 
 ---
 
@@ -906,11 +962,18 @@ Débrief collectif : quelles lignes ont sauvé la session ? lesquelles n'ont r
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 05 - La CI qui autoboucle l'IA
+
+14:10 · 30 min · cours et démo guidée, dont 3 min de test miroir
+
+Puis EX-C, 25 min pour casser la boucle
+
+---
 
 > Combien de boucles de correction avant qu'il eût été moins cher de coder soi-même ?
 
-Cours 15 min · démo guidée 15 min, dont 3 minutes de test miroir · EX-C 25 min
 
 ---
 
@@ -1160,7 +1223,15 @@ La boucle ne vaut que ce que vaut la spec.
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 07 - Agents IA et leur laisse
+
+15:20 · 15 min · cours magistral
+
+Décider ce qu'on interdit à l'agent, pas ce qu'on relit
+
+---
 
 « Si l'agent ne pouvait faire qu'une seule chose aujourd'hui, laquelle lui interdiriez-vous ? »
 
@@ -1282,7 +1353,15 @@ Retour à la question d'ouverture : interdisez `git push` et `npm publish`, `cu
 
 ---
 
+<!-- _class: intercalaire -->
+
 # 09 - Réglementation IA
+
+15:45 · 20 min · panorama
+
+Identifier quelle loi touche le code généré ce matin
+
+---
 
 « Quelle loi s'applique au code que vous avez généré ce matin ? » — Plusieurs, et l'une d'elles vous concerne vous, pas seulement votre employeur : le RGPD si une donnée personne y est passée, les licences si un fragment protégé s'y trouve, l'AI Act si ce code produit du contenu destiné à des personnes, et le droit de la responsabilité dès que ça casse.
 
@@ -1343,7 +1422,7 @@ Un prompt est un transfert : ce que vous tapez part chez un éditeur, souvent h
 2. On pseudonymise : `adhérent A-42`, pas `Mme Dupont, 14 rue...` — le comptoir du TP est non nominatif par construction.
 3. On se méfie de ce qui semble technique : identifiant client, numéro de sécurité sociale, adresse IP — dès qu'on peut remonter à quelqu'un, c'est une donnée personnelle.
 
-Les offres gratuites ont un modèle économique, souvent : vos prompts servent à entraîner le modèle. Les réglages à connaître avant d'ouvrir un outil sérieux : entraîne-t-il sur mes prompts (à désactiver ; si l'option n'existe pas, c'est une réponse), combien de temps c'est gardé, opt-out individuel ou d'organisation.isation. On ne demande pas « est-ce que c'est grave ? », on demande « est-ce que ça sort de chez moi, et est-ce que je l'ai accepté ? ».
+Les offres gratuites ont un modèle économique, souvent : vos prompts servent à entraîner le modèle. Les réglages à connaître avant d'ouvrir un outil sérieux : entraîne-t-il sur mes prompts (à désactiver ; si l'option n'existe pas, c'est une réponse), combien de temps c'est gardé, opt-out individuel ou d'organisation. On ne demande pas « est-ce que c'est grave ? », on demande « est-ce que ça sort de chez moi, et est-ce que je l'ai accepté ? ».
 
 ---
 
@@ -1407,8 +1486,14 @@ Règle du cours, rappelée au chapitre 07 : ce qui est noté au sommatif se pas
 
 ---
 
-## Ce soir
+<!-- _class: intercalaire -->
+<!-- _header: "" -->
+<!-- _paginate: false -->
+
+# Ce soir
 
 L'environnement > le prompt.
 
 Tout ce que vous avez posé aujourd'hui voyage avec votre code.
+
+Robin Hotton · CFA Diginamic · 2 décembre 2026
