@@ -35,17 +35,17 @@ Git et GitHub ; un langage de programmation (les laboratoires sont en **JavaScr
 
 Chapitre après chapitre, le pipeline « conception → spec → portes → boucle → revue → cadre » se complète ; il est entier au chapitre 05, puis encadré par la réglementation au chapitre 09.
 
-> **Deux chapitres se lisent et sont évalués : le 06 et le 08.** Le chapitre **06** se lit avant la journée, le chapitre **08 après** : les items du QCM qui portent sur eux se jouent donc sur la lecture, et cela est dit ici comme à l'accueil. Le chapitre **01** se lit également avant la journée, son atelier restant en salle.
+> **Tous les chapitres se travaillent en salle, le jour même.** Le QCM du soir porte sur ce qui a été vu et manipulé ensemble : rien n'est supposé lu d'avance.
 >
 > **Avant la journée :** un [auto-questionnaire de positionnement](00-positionnement.md) (non noté, cinq minutes) sert à composer les binômes et à calibrer le rythme de la journée.
 
-L'ordre de la journée : **01** (retour de lecture) - **02** - **03** - **EX-A** - **04** - **05** - **07** - **09**, puis le QCM ; les chapitres **06** et **08** se lisent hors la salle.
+L'ordre de la journée : **00** - **01** - **02** - **03** - **EX-A** - **04** - **05** - **06** - **07** - **08** - **09**, puis le QCM.
 
 ### D'abord — Construire un environnement où l'IA travaille bien
 
 | # | Chapitre | Repère | Ce qu'on y fait |
 |---|---|---|---|
-| [01](01-modele-mental.md) | Modèle mental | 25 min (lu avant) | capacités/limites du LLM, fenêtre de contexte, hallucinations, « environnement > prompt » |
+| [01](01-modele-mental.md) | Modèle mental | 25 min | capacités/limites du LLM, fenêtre de contexte, hallucinations, « environnement > prompt » |
 | [02](02-spec-gherkin.md) | Spec-first : Gherkin | 50 min | la demande floue devient un contrat exécutable (mode TD : 15 - 10 - 15 - 10) |
 | [03](03-portes-de-qualite.md) | Les portes de qualité | 25 min | les capteurs qui parlent le langage de l'IA, puis **EX-A** (40 min) : équiper le dépôt nu, l'atelier intégrateur de la journée |
 | [04](04-contexte-projet.md) | Ingénierie du contexte | 40 min | AGENTS.md et consorts : rendre le projet lisible |
@@ -55,9 +55,9 @@ L'ordre de la journée : **01** (retour de lecture) - **02** - **03** - **EX-A*
 | # | Chapitre | Repère | Ce qu'on y fait |
 |---|---|---|---|
 | [05](05-boucle-ci.md) | La CI qui autoboucle l'IA | 30 + 25 min | le log d'échec comme prompt suivant, les garde-fous ; puis on casse la boucle (EX-C) |
-| [06](06-prompt-engineering-dev.md) | Prompt engineering pour le dev | lu avant | structure d'une demande, anti-patterns, prompt vs spec |
+| [06](06-prompt-engineering-dev.md) | Prompt engineering pour le dev | 20 min | structure d'une demande, anti-patterns, prompt vs spec |
 | [07](07-agents-et-leur-laisse.md) | Agents IA et leur laisse | 15 min | modes, mode plan, modèle de menace (injection, MCP), déclarer l'usage |
-| [08](08-conception-tests-doc.md) | Conception, tests & documentation | lu après | l'IA propose, l'humain ou un capteur dispose ; le test miroir |
+| [08](08-conception-tests-doc.md) | Conception, tests & documentation | 25 min | l'IA propose, l'humain ou un capteur dispose ; le test miroir |
 | [09](09-reglementation-ia.md) | Réglementation IA | 20 min | AI Act, RGPD, licences, responsabilité |
 | [A](A-Glossaire-et-ressources.md) | Glossaire et ressources | — | un glossaire par cours |
 

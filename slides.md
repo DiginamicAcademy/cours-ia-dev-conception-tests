@@ -209,7 +209,7 @@ Exercice : EX-01 (15 min, binôme), correction projetée.
 
 > L'IA affirme que cette fonction existe. En combien de secondes pouvez-vous le vérifier - et comment ?
 
-Le chapitre est lu. La salle ne le redécouvre pas : elle vérifie qu'elle sait s'en servir.
+Ce chapitre se travaille en salle. On ne le survole pas : on vérifie qu'on sait s'en servir.
 
 - Délégez large ce qu'il fait bien : le code courant, la traduction entre formats, les tests écrits à partir d'une spec claire.
 - Vérifiez toujours ce qu'il fait mal : la mémoire, votre projet, le calcul sans exécution, la véracité d'une API ou d'un nom de paquet.
