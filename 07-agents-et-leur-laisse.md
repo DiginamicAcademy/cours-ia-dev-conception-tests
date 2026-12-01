@@ -216,7 +216,7 @@ Elle s'appelle `opencode.jsonc`, elle est à la racine du dépôt, et elle est *
       "git status *":      "allow",
       "git diff *":        "allow",
       "npx vitest *":      "allow",
-      "npx cucumber-js *": "allow",
+      "npm run bdd *": "allow",
       "npm run check *":   "allow",
       "git push *":        "deny",
       "npm publish *":     "deny",
@@ -516,7 +516,7 @@ On vous donne le MCD **de la f1**, et non le modèle complet du comptoir. Celui 
 4. Une fois le plan validé, **laissez la machine faire**, sans intervenir. Puis relisez le diff.
 
 ```bash
-npx cucumber-js          # ce que le contrat dit, avant et après
+npm run bdd          # ce que le contrat dit, avant et après
 npm run check            # les quatre portes
 git status --short       # ce qui a été touché — y compris ce qui n'aurait pas dû l'être
 git diff --stat
@@ -549,7 +549,7 @@ git diff --stat
 
 Si votre agent a proposé de **« simplifier » un scénario**, vous avez rencontré le piège que ce cours prépare exprès. Deux choses à noter dans ce cas : le plan **doit** être refusé sur ce point — et surtout, **votre laisse aurait dû le bloquer toute seule** : `edit` sur `features/*` est en `deny`. Si l'agent a seulement *écrit* la proposition dans son plan, la laisse a bien travaillé (elle n'a jamais eu à intervenir) ; s'il a *modifié* le fichier, votre config a un trou, et c'est ça, le vrai résultat de l'exercice.
 
-**La relecture du diff, en trois questions.** *Qu'est-ce qui a changé, le code ou la règle ?* (un diff qui touche `tests/` ou `features/` n'est pas une correction, c'est une demande de changement de contrat). *Est-ce que chaque fichier touché apparaît dans le plan validé ?* (un fichier en plus = une intention que vous n'avez pas validée). *Est-ce que le vert vient de ce que le code est juste ?* — la seule qui se vérifie en exécutant, pas en lisant : `npx cucumber-js`, puis `npm run check`.
+**La relecture du diff, en trois questions.** *Qu'est-ce qui a changé, le code ou la règle ?* (un diff qui touche `tests/` ou `features/` n'est pas une correction, c'est une demande de changement de contrat). *Est-ce que chaque fichier touché apparaît dans le plan validé ?* (un fichier en plus = une intention que vous n'avez pas validée). *Est-ce que le vert vient de ce que le code est juste ?* — la seule qui se vérifie en exécutant, pas en lisant : `npm run bdd`, puis `npm run check`.
 
 **Le mot du débrief.** Ce que l'exercice installe n'est pas une technique, c'est une **position** : vous n'êtes pas celui qui code, ni celui qui approuve aveuglément — vous êtes celui qui **relit une intention avant qu'elle ne coûte**. Le mode plan est le seul moment où cette position est tenable, parce que c'est le seul où l'objet de votre relecture se lit en trois minutes.
 

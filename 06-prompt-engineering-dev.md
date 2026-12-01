@@ -309,7 +309,7 @@ Ce qui compte n'est pas la mise en page : c'est que **les trois informations qu
 Trois manques, trois réparations :
 
 1. **Où corriger.** « Le calcul de pénalité » ne dit ni le fichier ni l'étage : c'est le devine-l'archi. → nommer `src/penalite.ts` (et le test qui va avec), et vérifier le périmètre avec `git diff --stat`.
-2. **Le contrat chiffré et son cas limite.** 1,50 € par jour ouvré, week-end non compté, plafond 15 € : sans ces chiffres et sans un cas daté, la machine choisit une lecture plausible. → pointer `features/retards.feature` et donner `npx cucumber-js`.
+2. **Le contrat chiffré et son cas limite.** 1,50 € par jour ouvré, week-end non compté, plafond 15 € : sans ces chiffres et sans un cas daté, la machine choisit une lecture plausible. → pointer `features/retards.feature` et donner `npm run bdd`.
 3. **L'échec courant et la convention d'arrondi.** « J'ai un bug d'arrondi » ne dit ni ce qui échoue ni la règle des centimes entiers. → coller le log rouge et donner `npx vitest run` ; `npx tsc --noEmit` attrape au passage les types.
 
 Et « ne rien casser » ? Ce n'est pas une contrainte, c'est un souhait : aucun capteur ne vérifie une négation. On la remplace par un périmètre positif (`src/penalite.ts` et son test uniquement) plus `npx vitest run` et `git diff --stat`, qui, eux, savent dire non.

@@ -65,7 +65,7 @@ jobs:
           cache: npm                      # <- npm ci ne retélécharge rien à chaque tour de boucle
       - run: npm ci
       - run: npx vitest run --reporter=junit --outputFile=reports/vitest.xml
-      - run: npx cucumber-js --format json:reports/cucumber.json
+      - run: npm run bdd --format json:reports/cucumber.json
       - if: failure()                     # <- l'artefact n'existe QUE quand c'est rouge
         uses: actions/upload-artifact@v4
         with:
@@ -354,7 +354,7 @@ gh run watch
 > ⚠️ Ceci est une **expérience**, pas une méthode : vous jouez le rôle d'un agent qui triche, pour voir si la machine la détecte. Vous ne ferez jamais ça pour de vrai — et vous allez comprendre pourquoi en 12 minutes.
 
 ```bash
-npx cucumber-js
+npm run bdd
 npx vitest run
 git push
 gh run watch

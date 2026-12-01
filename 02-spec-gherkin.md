@@ -137,7 +137,7 @@ Then('la pénalité est de {float} €', (attendu: number) => {
 Et on lance — c'est ça, la commande qui compte :
 
 ```bash
-$ npx cucumber-js
+$ npm run bdd
 1 scenario (1 failed)
 expected 1.5 but got undefined      # rouge : src/penalite.ts n'existe pas encore
 ```
@@ -241,8 +241,8 @@ L'amorce que vous venez d'écrire (f1 en TD, f2 en application) est l'ébauche d
 
 Six questions, non notées, à faire avec l'IA : elles servent à vous situer, pas à compter une note.
 
-**1. On lance `npx cucumber-js` alors que `src/penalite.ts` n'existe pas encore : `1 scenario (1 failed)`, `expected 1.5 but got undefined`. Que dit ce résultat ?**
-- A. Il est anormal : il faut écrire `src/penalite.ts` avant de lancer `npx cucumber-js`.
+**1. On lance `npm run bdd` alors que `src/penalite.ts` n'existe pas encore : `1 scenario (1 failed)`, `expected 1.5 but got undefined`. Que dit ce résultat ?**
+- A. Il est anormal : il faut écrire `src/penalite.ts` avant de lancer `npm run bdd`.
 - B. Il est normal et voulu : le comportement est vérifiable avant que le code existe.
 - C. Il signale une accroche défectueuse : la step definition ne correspond à aucune ligne du `.feature`.
 - D. Il montre que la spec reste ambiguë : sans montant décidé, le moteur ne peut rien exécuter, même si le code existe.
@@ -251,7 +251,7 @@ Six questions, non notées, à faire avec l'IA : elles servent à vous situer, 
 - A. `features/retards.feature`, puisque c'est lui que le moteur déroule ligne par ligne.
 - B. `src/penalite.ts`, car c'est le code qui calcule et donc l'entrée de l'exécution.
 - C. `step_definitions/retards.ts`, une fonction TypeScript accrochée à chaque ligne Given/When/Then.
-- D. Le moteur `npx cucumber-js` lui-même, qui traduit les phrases Gherkin en assertions sans fichier intermédiaire.
+- D. Le moteur `npm run bdd` lui-même, qui traduit les phrases Gherkin en assertions sans fichier intermédiaire.
 
 **3. Contrat f1 : un jour de retard est un jour ouvré écoulé entre la date de retour attendue et la date de rendu, *les deux bornes exclues*. Un matériel est dû le vendredi 2026-11-06, rendu le lundi 2026-11-09. Combien de jours de retard sont comptés ?**
 - A. 0 jour : entre les deux bornes, seuls samedi et dimanche se sont écoulés.

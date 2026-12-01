@@ -677,7 +677,7 @@ Un excellent prompt explique ce que vous voulez ; un bon capteur dit ce qui est
 | ESLint | pièges du langage, promesses oubliées, code mort | `npx eslint .` | secondes |
 | Prettier | le formatage, donc le bruit dans les diffs | `npx prettier --check .` | secondes |
 | Vitest | le comportement chiffré | `npx vitest run` | secondes |
-| `@cucumber/cucumber` | le contrat métier (f1, f2) | `npx cucumber-js` | secondes |
+| `@cucumber/cucumber` | le contrat métier (f1, f2) | `npm run bdd` | secondes |
 | gitleaks | une clé qui s'apprête à partir dans le dépôt | `gitleaks detect` | secondes |
 | `npm audit` + Semgrep | dépendance vulnérable ; faille dans *votre* code | `npm audit` · `semgrep --config p/default` | minutes |
 
@@ -798,7 +798,7 @@ Même consigne, même agent : « Ajoute la pénalité de retard au comptoir. 
 | | Dépôt nu | Dépôt équipé |
 |---|---|---|
 | Ce que l'agent écrit | `frais.ts` **plus** un `frais.test.ts` à sa façon | le code, et rien d'autre |
-| Ce qui le contredit | rien | `npx cucumber-js` : 2 scénarios rouges (cas week-end, plafond) |
+| Ce qui le contredit | rien | `npm run bdd` : 2 scénarios rouges (cas week-end, plafond) |
 | Ses itérations | 6, à deviner votre intention | 2, en lisant attendu / reçu |
 | Votre temps | 45 min à relire du code qui « a l'air bien » | 10 min, rien à relire |
 | Verdict rendu | « les tests passent » - 14 tests, 0 assertion utile | vert, et ce vert veut dire quelque chose |
@@ -915,7 +915,7 @@ Un hook local se contourne avec `git commit --no-verify` : **husky est une poli
     "requireModule": ["tsx/cjs"] } }
 ```
 
-- Le script `check` agrège la porte locale : `npm test && npx cucumber-js && npx tsc --noEmit && npx eslint . --max-warnings 0`.
+- Le script `check` agrège la porte locale : `npm test && npm run bdd && npx tsc --noEmit && npx eslint . --max-warnings 0`.
 - L'emboîtement sous `"default"` n'est pas décoratif : sans lui, Cucumber 13 lit `paths`, `import`, `requireModule` comme trois *noms de profils*.
 - Résultat : sortie 0, aucun step definition chargé, `34 steps (34 undefined)`, le rouge muet que le contrôle A1 refuse.
 
@@ -1040,7 +1040,7 @@ Service de prêt municipal (vélos et matériel). Node 24, TypeScript
 strict, SQLite via `node:sqlite` : ne pas ajouter de dépendance SQLite.
 
 ## Commandes
-npm test · npx cucumber-js · npx tsc --noEmit
+npm test · npm run bdd · npx tsc --noEmit
 npx eslint . --max-warnings 0 · gitleaks detect
 npm run check      # les portes d'un coup : avant de dire « fini »
 
@@ -1201,7 +1201,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v4      # node-version: 24, cache: npm
       - run: npx vitest run --reporter=junit --outputFile=reports/vitest.xml
-      - run: npx cucumber-js --format json:reports/cucumber.json
+      - run: npm run bdd --format json:reports/cucumber.json
       - if: failure()                    # l'artefact n'existe que quand c'est rouge
         uses: actions/upload-artifact@v4
 ```
@@ -1383,7 +1383,7 @@ Dans `features/retards.feature` (ch. 02), enlevez ce qui la rendait précise :
 - Supprimez le scénario qui fixe les dates du week-end.
 
 ```bash
-npx cucumber-js && npx vitest run
+npm run bdd && npx vitest run
 git push && gh run watch
 ```
 

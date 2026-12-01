@@ -34,15 +34,17 @@ Un service Node / TypeScript, et **rien d'autre** : pas de tests, pas de `tsconf
 | `src/db.ts` et `src/schema.sql` | la couche SQLite fournie, en mémoire - on n'y touche pas |
 | `src/config.ts` | les paramètres, avec **une clé fictive plantée** pour l'atelier A2 |
 | `cucumber.mjs` | la seule configuration fournie : le chargement TypeScript des scénarios |
-| `package.json` | le strict minimum : rien à installer au départ |
+| `package.json` | seulement ce qui lit les scénarios (cucumber, tsx) : le reste est à toi |
 
 ## A1 - Les capteurs qui parlent (20 min)
 
 Le but : que chaque forme de sortie ait un capteur, et que chaque capteur dise quelque chose d'exploitable.
 
 1. **Vitest.** Installe `vitest` et `@vitest/coverage-v8`, ajoute un script `test`, puis écris **un** test chiffré sur la pénalité (contrat f1 : 1,50 € par jour ouvré, plafond 15 €). Vérifie : `npx vitest run`. *Pourquoi :* c'est le capteur du comportement chiffré - un montant, pas une impression.
-2. **Cucumber.** Installe `@cucumber/cucumber@^12.9.0` et `tsx`. La configuration de chargement est fournie. Vérifie : `npm test`. *Pourquoi :* c'est le capteur du contrat, celui qui parle la langue du client. *Pourquoi la version épinglée :* cucumber 13 exige Node 22 ou plus ; la 12.9 accepte `20 || 22 || >=24`, donc elle tourne partout, y compris sur un poste pas encore à jour.
+2. **Cucumber.** Installe `@cucumber/cucumber@^12.9.0` et `tsx`. La configuration de chargement est fournie. Vérifie : `npm run bdd`. *Pourquoi :* c'est le capteur du contrat, celui qui parle la langue du client. *Pourquoi la version épinglée :* cucumber 13 exige Node 22 ou plus ; la 12.9 accepte `20 || 22 || >=24`, donc elle tourne partout, y compris sur un poste pas encore à jour.
 3. **Le trio de lecture.** ESLint, Prettier, `tsc --noEmit` avec `strict`, `noUncheckedIndexedAccess` et `exactOptionalPropertyTypes`. Vérifie : `npx eslint .`, `npx prettier --check .`, `npx tsc --noEmit`. *Pourquoi :* c'est le capteur des formes - il attrape ce qui compile mal avant que ça ne devienne un bug.
+   Ajoute enfin un script `check` qui enchaîne les portes : `"check": "npm test && npm run bdd && npx tsc --noEmit && npx eslint . --max-warnings 0"`.
+   *Pourquoi :* c'est la commande unique que l'agent et la CI lanceront, et celle que ton `AGENTS.md` déclarera à l'exercice EX-B.
 
 > **Contrôle A1**
 >
@@ -71,7 +73,7 @@ Retiens la différence : un hook local se contourne avec `git commit --no-verify
 
 ## Avant de rendre, cochez
 
-- [ ] A1 : `npm test` affiche au moins un rouge avec attendu / reçu.
+- [ ] A1 : `npm run bdd` affiche au moins un rouge avec attendu / reçu.
 - [ ] A1 : `npx tsc --noEmit` et `npx eslint .` sortent propres, ou avec une liste que je sais expliquer.
 - [ ] A2 : je sais dire où était le secret, et pourquoi gitleaks l'a vu même si le code ne s'en sert plus.
 - [ ] A2 : je peux nommer les quatre jobs et dire ce que chacun attrape.

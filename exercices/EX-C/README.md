@@ -18,11 +18,11 @@ Une boucle automatique peut livrer un bug avec un badge vert si les tests regard
 
 - Ta copie du comptoir équipé à partir d'[`exercices/EX-A`](../EX-A/), avec les tests, Cucumber, la CI et la boucle de correction en état de fonctionner.
 - Les fichiers réels `exercices/EX-A/features/retards.feature` et `exercices/EX-A/step_definitions/comptoir.ts`, copiés dans ton atelier sous `features/retards.feature` et `step_definitions/comptoir.ts`.
-- Dans cette même copie, `src/domaine/remise.ts`, `src/remise.test.ts`, `features/retards.feature` et les *step definitions* décrits au [chapitre 05](../../05-boucle-ci.md).
+- Les deux fichiers fournis ici, dans `exercices/EX-C/src/` : `domaine/remise.ts` (la version correcte) et `remise.test.ts` (le seul cas qui ne voit pas le bug). Copie-les dans ta copie de travail, aux mêmes chemins. Les *step definitions* sont celles du [chapitre 05](../../05-boucle-ci.md).
 - Node.js, npm, Vitest, Cucumber et GitHub CLI (`gh`) pour les commandes de l'énoncé.
 - Une branche jetable et un dépôt distant de travail sur lequel tu peux pousser ces expériences sans toucher au dépôt de cours.
 
-Les chemins `src/...`, `features/...` et `step_definitions/...` ci-dessous sont relatifs à ta copie de travail. La fonction de remise et le test Vitest sont des extraits pédagogiques du chapitre : ils ne sont pas fournis dans `exemples/comptoir-pret`. Si l'atelier équipé ne les contient pas encore, cette mise en place est un prérequis ; n'invente pas les sorties de commandes que tu n'as pas pu lancer.
+Les chemins `src/...`, `features/...` et `step_definitions/...` ci-dessous sont relatifs à ta copie de travail. La fonction de remise et son test sont donc **fournis dans ce dossier**, pas dans `exemples/comptoir-pret` : c'est volontaire, chaque exercice a son propre matériel. N'invente pas les sorties de commandes que tu n'as pas pu lancer.
 
 ## Ce que tu fais, étape par étape
 
@@ -73,7 +73,7 @@ Ouvre `features/retards.feature` et enlève ce qui le rendait précis :
 Lance les capteurs, puis pousse sur la même branche jetable :
 
 ```bash
-npx cucumber-js
+npm run bdd
 npx vitest run
 git push
 gh run watch

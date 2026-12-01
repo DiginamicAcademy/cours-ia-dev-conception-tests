@@ -92,7 +92,7 @@ Quelques repères concrets, pour que la boucle tourne :
 ```bash
 npm ci                 # installer exactement les versions épinglées
 npx vitest run         # les tests unitaires (remise, pénalité…)
-npx cucumber-js        # la spec Gherkin exécutable
+npm run bdd        # la spec Gherkin exécutable
 npx tsc --noEmit       # les types, en strict
 gitleaks detect    # la porte qui débusque le secret du .env
 ```

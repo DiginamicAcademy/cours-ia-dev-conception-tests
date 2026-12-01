@@ -62,7 +62,7 @@ Sept capteurs, un ordre. Le tableau d'abord — on le reprend un par un, avec **
 | ESLint | pièges du langage, promesses oubliées, code mort | `npx eslint .` | secondes |
 | Prettier | le formatage, donc le bruit dans les diffs | `npx prettier --check .` | secondes |
 | Vitest | le comportement chiffré | `npx vitest run` | secondes |
-| `@cucumber/cucumber` | le contrat métier (f1, f2) | `npx cucumber-js` | secondes |
+| `@cucumber/cucumber` | le contrat métier (f1, f2) | `npm run bdd` | secondes |
 | gitleaks | une clé qui s'apprête à partir dans le dépôt | `gitleaks detect` | secondes |
 | `npm audit` + Semgrep | dépendance vulnérable ; faille dans *votre* code | `npm audit` · `semgrep --config p/default src/` | minutes |
 
@@ -125,7 +125,7 @@ After(function () {
 ```
 
 ```bash
-$ npx cucumber-js
+$ npm run bdd
 Failures:
 
 1) Scenario: Un jour de retard en semaine coûte 1,50 €
@@ -311,7 +311,7 @@ export interface DepotDePrets {
 
 ```bash
 $ npx vitest run        # le test de penaliteRetard ne touche aucune base
-$ npx cucumber-js       # les scénarios, eux, prennent un :memory: neuf
+$ npm run bdd       # les scénarios, eux, prennent un :memory: neuf
 ```
 
 Trois bénéfices, et les trois sont pour l'IA :
@@ -464,7 +464,7 @@ Même consigne, deux états du dépôt « Comptoir de prêt », même agent :
 | | Dépôt nu | Dépôt équipé |
 |---|---|---|
 | Ce que l'agent écrit | `frais.ts` **plus** un `frais.test.ts` à sa façon | le code, et rien d'autre |
-| Ce qui le contredit | rien | `npx cucumber-js` : 2 scénarios rouges (cas week-end, plafond) |
+| Ce qui le contredit | rien | `npm run bdd` : 2 scénarios rouges (cas week-end, plafond) |
 | Ses itérations | 6, à deviner votre intention | 2, en lisant attendu / reçu |
 | Votre temps | 45 min, dont l'essentiel à relire du code qui « a l'air bien » | 10 min, dont presque rien à relire |
 | Verdict rendu | « les tests passent » — 14 tests, 0 assertion utile | vert, et ce vert veut dire quelque chose |
@@ -482,7 +482,7 @@ Le but n'est pas d'écrire le métier : c'est de monter le panneau de capteurs 
 **Checkpoint A1 — les capteurs qui parlent (20 min)**
 
 1. Vitest : `npm install --save-dev vitest @vitest/coverage-v8`, puis un script `test`. Écrivez **un** test chiffré sur la pénalité (f1). Vérifiez : `npx vitest run`.
-2. Cucumber : `npm install --save-dev @cucumber/cucumber tsx` (la config de chargement TypeScript est fournie). Vérifiez : `npx cucumber-js`.
+2. Cucumber : `npm install --save-dev @cucumber/cucumber tsx` (la config de chargement TypeScript est fournie). Vérifiez : `npm run bdd`.
 3. Le trio de lecture : ESLint, Prettier, `tsc --noEmit` en strict. Vérifiez : `npx eslint .`, `npx prettier --check .`, `npx tsc --noEmit`.
 
 > **Contrôle A1 :** les scénarios du TD doivent tourner **rouges** — c'est le point de contrôle, pas un problème. Mais ce rouge doit être **exploitable** : attendu, reçu, règle. Un rouge muet = l'étape n'est pas finie.
@@ -498,7 +498,7 @@ Le but n'est pas d'écrire le métier : c'est de monter le panneau de capteurs 
 **Interdits :** ne réécrivez pas la plomberie SQLite fournie ; ne modifiez **aucun** `.feature` — le contrat ne se négocie pas par celui qui code.
 
 🎯 **Avant de rendre, cochez :**
-- [ ] A1 : `npx cucumber-js` affiche au moins un rouge avec attendu / reçu.
+- [ ] A1 : `npm run bdd` affiche au moins un rouge avec attendu / reçu.
 - [ ] A1 : `npx tsc --noEmit` et `npx eslint .` sortent propres, ou avec une liste que je sais expliquer.
 - [ ] A2 : je sais dire où était le secret, et pourquoi gitleaks l'a vu même si le code ne s'en sert plus.
 - [ ] A2 : je peux nommer les 4 jobs et dire ce que chacun attrape.
@@ -524,7 +524,7 @@ Configuration de référence — c'est *une* façon correcte de monter le pannea
     "lint": "eslint .",
     "fmt": "prettier --check .",
     "types": "tsc --noEmit",
-    "check": "npm test && npx cucumber-js && npx tsc --noEmit && npx eslint . --max-warnings 0",
+    "check": "npm test && npm run bdd && npx tsc --noEmit && npx eslint . --max-warnings 0",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -602,7 +602,7 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci
       - run: npx vitest run
-      - run: npx cucumber-js
+      - run: npm run bdd
 
   audit:
     name: audit (dépendances npm)
@@ -702,7 +702,7 @@ Pourquoi pas les autres : aucun empilement de hooks locaux ne devient obligatoi
 
 Pourquoi pas les autres : pas besoin de remplacer SQLite par un conteneur, `node:sqlite` est intégré à Node 24 ; la lenteur est un désagrément mineur face à la perte de déterminisme ; et fixer l'ordre ne répare ni la dépendance entre scénarios, ni l'impossibilité du parallèle, ni le message d'échec qui ne parle plus du métier.
 
-**6 — Réponse : D.** Il n'a aucun moyen de savoir qu'il a tort. Sur le dépôt équipé, la même consigne prend deux itérations et dix minutes, parce que `npx cucumber-js` le contredit avec attendu et reçus : le gain ne s'achète pas dans la formulation du prompt mais dans les vingt minutes de réglage du dépôt. Environnement > prompt.
+**6 — Réponse : D.** Il n'a aucun moyen de savoir qu'il a tort. Sur le dépôt équipé, la même consigne prend deux itérations et dix minutes, parce que `npm run bdd` le contredit avec attendu et reçus : le gain ne s'achète pas dans la formulation du prompt mais dans les vingt minutes de réglage du dépôt. Environnement > prompt.
 
 Pourquoi pas les autres : la consigne était claire et la tâche à sa taille, c'est le dépôt qui manquait de capteurs ; il n'y a pas d'intention là-dedans, l'agent écrit simplement des tests à sa façon ; et la couverture mesure ce qui a été exécuté, pas ce qui a été vérifié — `expect(f).toBeDefined()` est toujours vrai.
 

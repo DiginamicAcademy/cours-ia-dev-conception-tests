@@ -69,7 +69,7 @@ inventer jamais. Si un chiffre manque, demande-le.
 ## Commandes
     npm install
     npm test                     # vitest run
-    npx cucumber-js              # scénarios Gherkin
+    npm run bdd              # scénarios Gherkin
     npx tsc --noEmit             # types seuls, ne produit pas de JS
     npx eslint . --max-warnings 0
     npm run fmt                  # prettier --check . (le --write est appliqué
@@ -112,7 +112,7 @@ Le script agrégé qu'il invoque se déclare une fois dans `package.json` :
 
 ```json
 "scripts": {
-  "check": "npm test && npx cucumber-js && npx tsc --noEmit && npx eslint . --max-warnings 0"
+  "check": "npm test && npm run bdd && npx tsc --noEmit && npx eslint . --max-warnings 0"
 }
 ```
 
