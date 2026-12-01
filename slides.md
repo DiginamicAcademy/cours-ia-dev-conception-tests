@@ -618,7 +618,7 @@ Feature: Caution sur le prêt de matériel
 
 # 03 - Les portes de qualité
 
-Avant / après projetés en captures, pas en démo
+Confier la vérification à une commande, pas à votre œil
 
 - Une porte de qualité, c'est un capteur qui parle
 - Ce que chaque forme de sortie vous coûte
