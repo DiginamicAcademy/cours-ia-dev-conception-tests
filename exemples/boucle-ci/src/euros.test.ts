@@ -9,3 +9,4 @@ describe('eurosVersCents', () => {
     expect(eurosVersCents(19.99)).toBe(1999);
   });
 });
+
