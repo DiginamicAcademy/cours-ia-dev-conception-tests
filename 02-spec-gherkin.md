@@ -41,6 +41,10 @@ Un conseil : bloquez-vous sur chaque mot flou. « En retard », *retard par r
 
 ## Étape 2 — Correction : les trois types de lignes (10 min, collectif)
 
+On reprend la demande du comptoir, une fois le contrat fixé avec le client :
+
+> **Contrat (f1 — retards).** La pénalité est de **1,50 € par jour de retard**, où un « jour de retard » est un **jour ouvré (lundi–vendredi) écoulé entre la date de retour attendue et la date de rendu, les deux bornes exclues** — donc le week-end ne compte jamais. **Plafond : 15 € par prêt.**
+
 Vos listes se ressemblent, et pour cause. Elles contiennent trois sortes de lignes, qu'on ne nomme pas encore :
 
 | Ce que fait votre ligne | Le mot qu'on va lui donner |
@@ -56,10 +60,6 @@ Et les décisions que vous avez notées « pour trancher » ? Gardez-les pré
 ## Étape 3 — Le cours (15 min)
 
 ### 2.1 La syntaxe, complète, sur un exemple vrai
-
-On reprend la demande du comptoir, une fois le contrat fixé avec le client :
-
-> **Contrat (f1 — retards).** La pénalité est de **1,50 € par jour de retard**, où un « jour de retard » est un **jour ouvré (lundi–vendredi) écoulé entre la date de retour attendue et la date de rendu, les deux bornes exclues** — donc le week-end ne compte jamais. **Plafond : 15 € par prêt.**
 
 En Gherkin, ça s'écrit dans un fichier `.feature` :
 
