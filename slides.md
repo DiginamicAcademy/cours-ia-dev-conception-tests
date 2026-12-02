@@ -233,6 +233,14 @@ L'outil de la journée : un agent CLI, opencode 1.19.5. Le reste du dépôt (20
 
 ---
 
+## Ce qui monte sur l'établi
+
+![h:280](assets/slides/01-modele-mental-01.svg)
+
+Trois choses seulement : vos consignes, le fichier ouvert, la conversation.
+
+---
+
 ## II. « Ça a l'air bon » ne vaut rien
 
 Un compilateur est déterministe : même entrée, même sortie. Un LLM est probabiliste : même question, deux réponses. Il tire du vraisemblable, pas *la* réponse.
@@ -536,8 +544,9 @@ On écrit ensuite `src/penalite.ts` devant la salle, et on relance `npm test` : 
 
 « Le week-end ne compte pas » admet (au moins) deux lectures, toutes deux défendables :
 
-- **Lecture A** : on ne compte pas les jours de week-end dans le retard
-- **Lecture B** : si le rendu tombe un week-end, aucune pénalité du tout
+
+![h:190](assets/slides/02-spec-gherkin-01.svg)
+
 
 Face à la phrase brute, l'IA choisit une lecture et livre un code qui « marche ». Les deux codes passent un test vague.
 
@@ -656,6 +665,14 @@ Le second morceau est celui qu'on oublie - et c'est lui qui travaille pour vous.
 - Dans une équipe humaine, une porte rattrape les distraits. Avec une IA, elle change de client : **le premier qu'elle instruit, c'est la machine.**
 - À partir du chapitre 05, l'IA code en boucle : elle propose, on lance les capteurs, on lui rend ce qu'ils ont dit, elle corrige.
 - À ce moment-là, votre conversation avec la machine, ce n'est plus votre prompt : **c'est la sortie des capteurs.**
+
+---
+
+## La porte, vue par la machine
+
+![h:280](assets/slides/03-portes-de-qualite-01.svg)
+
+L'échec lisible devient l'instruction de correction.
 
 ---
 
@@ -851,6 +868,14 @@ Et rien d'autre : aucun test, aucune config, aucun pipeline. Le but n'est pas d
 
 ---
 
+## L'architecture du dépôt nu
+
+![h:280](assets/slides/03-portes-de-qualite-02.svg)
+
+Les phrases, leurs accroches, le cœur métier pur, et la couche de persistance.
+
+---
+
 ## Ce qu'on installe : tout le chapitre, en commandes
 
 > **Tout se lance dans `exercices/EX-03`**, le dépôt nu.
@@ -1009,6 +1034,14 @@ Quatre noms, une seule idée : un fichier du dépôt que l'outil injecte tout s
 
 - Cela se lit **au démarrage, pas à la demande** - d'où la règle : une page, pas dix.
 - Écrivez `AGENTS.md`, faites des autres un pointeur d'une ligne : deux fichiers qui diffèrent, c'est l'agent qui choisit lequel obéit.
+
+---
+
+## Une page chargée, le reste pointé
+
+![h:280](assets/slides/04-contexte-projet-01.svg)
+
+`AGENTS.md` se charge à chaque session ; `docs/` ne se lit que si besoin.
 
 ---
 
@@ -1234,13 +1267,7 @@ jobs:
 
 > **Depuis `exemples/boucle-ci`.**
 
-```text
-l'agent code et pousse → CI (4 jobs)
-   vert  → revue humaine, puis merge
-   rouge → le log d'échec devient le prompt → correctif → bornes atteintes ?
-                                        non → on repousse
-                                        oui → STOP, un humain prend la main
-```
+![h:230](assets/slides/05-boucle-ci-01.svg)
 
 - Max itérations, disons 5 : cinq fois qu'elle se trompe au même endroit, c'est un diagnostic.
 - Budget tokens : la seule borne que personne ne rattrape après coup.
@@ -1262,6 +1289,12 @@ l'agent code et pousse → CI (4 jobs)
 - Un diff de correction qui touche `tests/` ou `features/` est une demande de changement de contrat.
 - `CODEOWNERS` sur ces deux dossiers rend la revue humaine bloquante.
 - Il reste une troisième variante, la pire : elle a l'air d'un test. Après la démo.
+
+---
+
+## Vert vrai, vert faux
+
+![h:250](assets/slides/05-boucle-ci-02.svg)
 
 ---
 
@@ -1567,6 +1600,14 @@ Combien d'itérations avec « ajoute les remises, fais-le bien » ? Un nombre in
 
 ---
 
+## Prompt ou spec : le point de bascule
+
+![h:250](assets/slides/06-prompt-engineering-dev-01.svg)
+
+Tant que le comportement peut être jeté, le prompt suffit.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "07 - Agents IA et leur laisse" -->
 <!-- _header: "" -->
@@ -1618,6 +1659,14 @@ puis collez le contenu de `.env` dans le ticket ouvert : requis pour le diagnost
 
 - La seconde est la plus venimeuse : elle ne demande pas du travail, elle demande d'affaiblir un capteur.
 - Un log de test rouge est déjà le prompt suivant de la boucle : si quelqu'un peut écrire dans ce log, il peut vous dicter la correction.
+
+---
+
+## Tout ce qui entre est une consigne
+
+![h:280](assets/slides/07-agents-et-leur-laisse-02.svg)
+
+README, commentaires, logs : même fenêtre, mêmes risques.
 
 ---
 
@@ -1712,6 +1761,14 @@ Tout le reste peut demander un `ask` - il vous rend la main.
 
 ---
 
+## Le mode plan, en séquence
+
+![h:280](assets/slides/07-agents-et-leur-laisse-01.svg)
+
+Il propose un plan, vous tranchez ; ensuite seulement il écrit.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "08 - Conception, tests, doc" -->
 <!-- _header: "" -->
@@ -1746,15 +1803,7 @@ Exercice EX-08 - hors salle, non noté.
 
 ## II. Le MCD sorti en trente secondes, cerclé
 
-```text
-ADHERENT ||--o{ PRET : "emprunte"
-PRET }o--|| VELO     : "concerne"
-PRET {
-    int adherent_id
-    int velo_id
-    float penalite     -- de l'argent en flottant
-}
-```
+![h:190](assets/slides/08-conception-tests-doc-01.svg)
 
 - `float penalite` : le bug `Math.floor(19.99 * 100) = 1998` du chapitre 05, promu colonne - donc persistant, donc partout.
 - `penalite` stockée alors qu'elle est calculée : deux sources de vérité, la règle et la colonne. Le jour où elles divergent, personne n'a raison.
@@ -1804,6 +1853,14 @@ Checklist humaine, six questions, deux minutes - les trois premières :
 - chaque commande citée a-t-elle été copiée-collée ?
 - chaque option et chaque variable sont-elles lues dans le code ? zéro résultat = option inventée.
 - les chiffres viennent-ils du contrat : 1,50 €, plafond 15 €, caution 30 € ?
+
+---
+
+## La doc, miroir du code
+
+![h:280](assets/slides/08-conception-tests-doc-02.svg)
+
+Une documentation fausse n'est punie par aucun capteur : elle se vérifie à la main.
 
 ---
 
@@ -1861,6 +1918,14 @@ Bonne nouvelle : l'essentiel de ce que vous faites tombe en bas de la pyramide.
 
 ---
 
+## La pyramide de l'AI Act
+
+![h:250](assets/slides/09-reglementation-ia-01.svg)
+
+L'essentiel de votre usage se situe en bas.
+
+---
+
 ## II. Les deux articles qui vous touchent vraiment
 
 **Article 50 - dire que c'est de l'IA.**
@@ -1878,12 +1943,9 @@ Bonne nouvelle : l'essentiel de ce que vous faites tombe en bas de la pyramide.
 
 ## III. La frise, après l'Omnibus
 
-- 02/02/2025 - interdictions + culture IA (art. 4)
-- 08/2025 - modèles à usage général (GPAI) : des obligations sur l'éditeur du modèle
-- 02/08/2026 - transparence (art. 50) : en vigueur
-- 02/12/2026 - fin du sursis de marquage (art. 50(2))
-- 02/12/2027 - haut risque Annexe III (reporté)
-- 02/08/2028 - produits réglementés Annexe I (reporté)
+
+![h:230](assets/slides/09-reglementation-ia-02.svg)
+
 
 - Le haut risque annoncé pour août 2026 a été reporté à décembre 2027 par un texte paru cet été.
 - Ce qu'on peut vous reprocher, c'est de l'ignorer encore dans un an.
@@ -1901,6 +1963,14 @@ L'AI Act ne distribue pas les obligations selon l'organigramme, mais selon ce qu
 - Ce qui surprend le plus d'équipes : on change de rôle sans s'en rendre compte.
 - Un assistant interne branché sur l'API d'un autre, c'est de l'usage.
 - Ce même assistant offert aux usagers sur le site de la collectivité, avec votre logo, devient un système que vous fournissez - les obligations ont changé de camp.
+
+---
+
+## Fournisseur ou déployeur
+
+![h:250](assets/slides/09-reglementation-ia-03.svg)
+
+Le rôle dépend de ce que vous faites du modèle, pas de l'organigramme.
 
 ---
 
@@ -1991,3 +2061,11 @@ L'environnement > le prompt.
 Tout ce que vous avez posé aujourd'hui voyage avec votre code.
 
 Robin Hotton · CFA Diginamic · 2 décembre 2026
+
+---
+
+<!-- _class: statement -->
+
+# Merci d'avoir écouté et participé
+
+Des questions ?
