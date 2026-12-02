@@ -20,17 +20,17 @@ On ne donne pas une phrase floue à un junior : il va « faire au mieux » et
 
 La parade est la même que pour le junior, mais elle devient ici une pièce mécanique : **écrire ce qu'on veut si clair qu'un robot peut le vérifier.** C'est la *spec*. Et le langage qu'une IA lit sans ambiguïté, lisible par le client qui l'a dictée, exécutable par la CI, c'est **Gherkin**.
 
-> Ce chapitre se vit en **TD** : on commence par un exercice *sans le cours*, on corrige ensemble (ce qui fait naître les mots), puis on formalise, puis on refait seul sur un autre cas. Les mains d'abord, le vocabulaire ensuite.
+> Ce chapitre se vit en **TD** : on commence par un exercice *sans la partie cours*, on corrige ensemble (ce qui fait naître les mots), puis on formalise, puis on refait seul sur un autre cas. Les mains d'abord, le vocabulaire ensuite.
 
 **Pourquoi cet exercice.** Une demande de client laisse des choix ouverts qu'une IA comblera sans te prévenir. Tu vas faire émerger les règles implicites, puis les transformer en scénarios exécutables qui donnent à la machine un vrai critère d'arrêt.
 
-## Étape 1 — Découverte : le client a parlé (15 min, en binômes, sans le cours)
+## Étape 1 — Découverte : le client a parlé (15 min, en binômes, sans la partie cours)
 
 Voici la demande, telle qu'elle est arrivée au comptoir de prêt municipal (vélos et matériel), de la bouche du responsable :
 
 > « Quand quelqu'un rend un vélo en retard, il doit payer une pénalité. Mais le week-end, ça ne compte pas. Et on ne veut pas que ça explose. »
 
-**Votre tâche, sans ouvrir le cours :** écrivez **la liste des étapes qu'un ordinateur pourrait exécuter, sans vous relancer, pour vérifier ce comportement** — assez précises pour qu'on puisse les confier à une machine.
+**Votre tâche, sans lire la suite du chapitre :** écrivez **la liste des étapes qu'un ordinateur pourrait exécuter, sans vous relancer, pour vérifier ce comportement** — assez précises pour qu'on puisse les confier à une machine.
 
 Un conseil : bloquez-vous sur chaque mot flou. « En retard », *retard par rapport à quoi, à partir de quelle heure ?* « Une pénalité », *combien ?* « Le week-end ne compte pas », *le week-end du rendu ? du retard ?* « Que ça explose », *à partir de combien, c'est « trop » ?* Chaque flou que vous levez est une décision — et c'est exactement là que l'IA, elle, ne vous demandera rien.
 
@@ -121,12 +121,12 @@ Un `.feature` n'est pas un document : c'est un **programme**. Le chaînon entre
 
 ```
 features/retards.feature        ← ce que lit le client
-step_definitions/retards.ts     ← ce que lit la machine (l'accroche)
+step_definitions/comptoir.ts    ← ce que lit la machine (l'accroche)
 src/penalite.ts                 ← le code qui calcule (ce que l'IA va écrire)
 ```
 
 ```ts
-// step_definitions/retards.ts
+// step_definitions/comptoir.ts
 import { Given, When, Then } from '@cucumber/cucumber';
 import assert from 'node:assert/strict';
 import { penalite } from '../src/penalite.js';
@@ -140,8 +140,9 @@ Et on lance — c'est ça, la commande qui compte :
 
 ```bash
 $ npm run bdd
-1 scenario (1 failed)
-expected 1.5 but got undefined      # rouge : src/penalite.ts n'existe pas encore
+9 scenarios (9 failed)
+32 steps (9 failed, 5 skipped, 18 passed)
+undefined !== 1                     # rouge : le métier n'est pas encore écrit
 ```
 
 **Ce rouge est normal, et voulu.** Vous venez de rendre le comportement *exécutable* avant même d'écrire le code. C'est le harnais du chapitre 01, version spec : la machine sait maintenant dire « non » avant que l'IA n'arrive, et « oui » seulement quand c'est vrai.
@@ -232,8 +233,6 @@ Feature: Caution sur le prêt de matériel
 Le cas limite est la ligne à surveiller : vendredi → lundi, seuls samedi et dimanche se sont écoulés, **0 jour ouvré**, donc **0 € retenu** et caution rendue entière. Un code qui compterait les jours *calendaires* (2 jours) retiendrait 3 € — c'est exactement le bug qu'un scénario concret empêche l'IA de livrer.
 
 </details>
-
----
 
 ---
 
